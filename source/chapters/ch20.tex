@@ -1,0 +1,242 @@
+% =====================================================================
+%  Chapter 20
+%  Body file inserts this with:
+\chapter{What Breaks First}\label{ch:failure}
+%    \input{chapters/ch20}
+% =====================================================================
+
+A plant is defined by the way it fails. The Mark-series concept is a
+machine that moves a thousand tonnes of abrasive powder through a
+700-degree heat exchanger in vacuum, and the published literature describes
+its mass, its power and its throughput with real precision and its failure
+modes with almost none.
+
+This chapter closes the hazard sequence by taking the failure modes in the
+order they would actually occur, and by being explicit about which of them
+have a measurement behind them and which do not. The last group is the
+important one.
+
+\section{The order of failure}
+
+\subsection{First: the things that wear}
+
+The regolith is glass-bonded, angular and cohesive, and the 1988 and 1993
+designs both assume that the plant can handle it. The first things to
+fail will be the parts that move against it.
+
+Four places in the plant see regolith in relative motion: the bucket-wheel
+excavator teeth and cutting drum, the elevating conveyors that lift
+material between modules, the screw conveyor that moves it into the
+fluidised bed, and the fluidised bed walls themselves, where the bed
+moves at 15\,cm/s. The electrostatic sizer that performs the beneficiation
+also sees the full feed, and the sieve ahead of it.
+
+None of these has a wear figure. There is no primary measurement of the
+abrasivity of returned lunar soil against a steel or ceramic surface in
+the literature this book draws on, and no seal or bearing failure study.
+That is not a criticism of the engineers; it is a statement about what has
+been measured, and it is the largest single hole in the plant cost model.
+
+The reason it matters so much is arithmetic rather than dramatic. A Mark II
+miner capital cost is \$21.6 billion at today delivery price, and its
+annual revenue is \$618 million at today helium-3 price. If a component
+has to be replaced every lunar season, the spares alone change the
+business. If it lasts ten years, the spares are a rounding error. The
+wear rate is the difference between those two answers, and it is not
+known.
+
+\subsection{Then: the things that clog}
+
+The second failure mode is not wear but blockage, and it is the one the
+literature actually warns about.
+
+The 1993 study is explicit that electrostatic separation of lunar minerals
+requires further research and testing, because pristine grains of fine
+regolith in the lunar environment may tend to agglomerate, and the
+distribution of agglutinates in the raw soil is ill defined.
+
+Agglutinate is the mechanism by which the whole problem exists. It is a
+glassy, vesicular, iron-bearing particle formed by micrometeorite impacts,
+and it is where the solar-wind gases are locked. It is also sticky, in the
+electrostatic sense that Chapter~\ref{ch:dust} described. A beneficiation
+train that works on loose soil in an Earth laboratory may not work on
+agglutinate-rich fines that have been sitting in a vacuum for four billion
+years.
+
+And the fines are what the plant is processing. Below $50\,\mu\mathrm{m}$ the
+material carries about 81 per cent of the helium in 45 per cent of the
+mass, so the entire economics of the plant rests on separating and moving
+the fraction that is most likely to agglomerate.
+
+\subsection{Then: the things that stop for want of power}
+
+The third failure mode is not mechanical at all, and it is the one most
+likely to be the first to be encountered in operation: the plant stops
+because the Sun went down, or because a heat pipe failed, or because the
+cryogenerator that the separation depends on could not be restarted.
+
+The 1993 mobile-mining concept has an explicit answer to this, and it is
+the right one. Each module of the mining train performs a single or
+multiple processing functions --- excavation, beneficiation, preheating,
+main heating, gas extraction, heat recovery --- and each has independent
+mobility. The whole assembly can be moved between mining sites as a unit,
+or individual modules can be recalled to a lunar base for maintenance or
+replacement.
+
+That is a modular, maintainable design, and it is a design that came from
+the same group that costed the plant. The 1990s literature is better on
+this question than on most others, and it deserves credit for it.
+
+\subsection{Last: the things that fail once and end the plant}
+
+\begin{itemize}
+\item \textbf{A radiator structure failure.} The radiator field is the
+largest structure on the site and it must stand in one-sixth gravity while
+holding a temperature differential. A structural failure there is not a
+maintenance event.
+\item \textbf{A heat-pipe cascade failure.} Twenty-one thousand heat
+pipes in 91 stages carry heat from 700\,deg C down to a
+radiator temperature. The cascade depends on every stage working.
+\item \textbf{A containment failure on the gas path.} The design holds
+15\,kPa of evolved solar-wind hydrogen internally. The gas path is
+hydrogen, carbon monoxide and methane, which is a combustion hazard in
+the oxygen of an inhabited base or a pressurised habitat.
+\item \textbf{The plant, abandoned.} The 1990s studies costed a plant
+with a 20-year life and an assumption that the helium-3 market would
+exist. If the market does not appear, the plant is a structure on the Moon
+with no operator, and that is an outcome the studies did not cost.
+\end{itemize}
+\section{The failure mode that is not on anybody list}
+
+There is one more failure mode that the published design does not mention
+at all, and it follows directly from the hardware the design uses.
+
+The Mark-series design runs the regolith at 15\,kPa of evolved solar-wind
+hydrogen, and separates the hydrogen with a palladium diffuser. Palladium
+is the classic hydrogen-through-membrane material, and it is also the
+classic hydrogen-embrittlement material. Hydrogen permeates into steel,
+and it can make a steel component brittle. A process that deliberately
+keeps hydrogen at 15\,kPa inside a pressure boundary, in a machine whose
+structural members are steel, in a service where a failure is not
+repairable, is a hydrogen-embrittlement risk that the cost model does not
+contain.
+
+I want to be careful here. This is an inference from a design parameter to
+a materials concern, not a reported failure, and the published literature
+does not analyse it. But it is the kind of gap the book is for: a
+consequence of the published design that follows from the published design
+and that no one has written down.
+
+The generalisation is worth stating, because it applies to the whole
+hazard sequence. The 1990s studies are strong on mass, weak on failure,
+and silent on the interactions between the operating environment of a
+machine and the materials it is made of. They are a cost study and a
+concept design, not a safety case, and the book has said so.
+
+\begin{keytakeaways}
+\item The first things to fail are the parts that move against regolith:
+the excavator teeth, the conveyors, the screw conveyor, the bed walls,
+the sizer.
+\item The second are the things that clog: the beneficiation train, which
+has to separate an agglomerate-prone fine fraction in vacuum.
+\item The third is power loss, and the 1993 modular design has a credible
+answer to it, with independently mobile modules that can be recalled for
+replacement.
+\item The fourth is the radiator and heat-pipe structure, and that is not
+a maintenance event.
+\item Not one of these has a measured wear rate. The largest single
+uncertainty in the operating cost of the plant is also the least studied.
+\end{keytakeaways}
+
+\section{What would have to be measured}
+
+This chapter is deliberately short on answers, because the honest position
+is that the answers do not exist. It is worth being specific about what
+would settle them, in the same ranked order as the roadmap in
+Chapter~\ref{ch:roadmap}.
+
+\begin{enumerate}
+\item \textbf{Abrasivity of returned soil.} Run a standard abrasion test
+--- scratch hardness, or an ASTM or ISO abrasion test --- on returned lunar
+soil and on simulant, and report the wear rate of candidate blade and
+liner materials against both. This is a bench experiment, and it
+converts the largest unknown operating cost of the plant into a number.
+\item \textbf{Agglomeration in vacuum.} Measure the tendency of lunar
+fines to clump under vacuum, under vibration, and under the electrostatic
+fields the sizer applies, and measure the gas permeability of the resulting
+bed. If the bed will not fluidise, the Mark-series heat exchanger does not
+work, and no amount of radiator or separation design rescues it.
+\item \textbf{Seal and bearing life.} Run the bearings and seals of the
+machine against returned soil, in vacuum, at temperature, for as long as the
+test can be run.
+\item \textbf{Hydrogen embrittlement.} Expose the candidate structural
+and pressure-boundary materials to the design hydrogen pressure at
+temperature, and measure the loss of tensile strength. If the published
+operating pressure embrittles the steel, the plant needs a different
+material or a different pressure, and either change has a mass.
+\item \textbf{Heat-pipe performance with regolith present.} The cascade
+is the transport between the bed and the radiator. Its behaviour with
+realistic feed, rather than a clean simulant, has not been measured.
+\end{enumerate}
+
+\begin{deeper}{The cost of not knowing}
+The temptation in a design study is to price the uncertainty into the
+capital cost as a contingency. The 1990s studies did exactly that, and it
+is one of the reasons their numbers are difficult to use.
+
+\textbf{The failure is not a cost, it is an output.} If a wear rate is
+unknown, the correct response is not to add a percentage to the capital
+cost; it is to determine whether the plant can meet its yield at all. A
+plant that cannot process a thousand tonnes an hour because its conveyors
+clog is not a plant with a higher cost. It is a plant with no product, and
+its capital cost is entirely sunk.
+
+That is why the roadmap in Chapter~\ref{ch:roadmap} puts the bench
+experiments first. The bench experiments are not preliminary work to a
+costed design. They are the tests that decide whether the costed design
+is a design at all.
+\end{deeper}
+
+\section{What survives all of it}
+
+The last question a hazard chapter has to answer is whether the plant is
+worth building at all, given everything above.
+
+The answer, on the evidence, is that the engineering case survives and the
+commercial case does not --- but that the engineering case survives more
+weakly than the 1990s literature claims.
+
+Everything in the hazard sequence is a rate problem rather than a
+threshold problem. Nothing here says a lunar helium-3 plant is
+impossible. Dust, vacuum, cold and abrasion are all severe and all
+tractable, and NASA has flown an electrodynamic dust shield on the lunar
+surface, so even the dust has a hardware answer. What the sequence does
+say is that the cost model of the plant rests on wear rates and yields
+that nobody has measured, and that the first three items in the failure
+order would be found in the first months of operation rather than the
+first decades.
+
+That is the case for the roadmap in Chapter~\ref{ch:roadmap}, and it is
+the case for the closing position of this book: the helium-3 is real, the
+extraction is tractable, and the things that would actually stop it are
+cheap to find out and have never been looked for.
+
+\begin{commonmyths}
+\item \textbf{Regolith will destroy the machinery, so the plant is
+not buildable.} Possibly, at some rate nobody has measured. Regolith is
+not an acid and not a plasma; it is glass-bonded sand, and machines handle
+glass-bonded sand.
+\item \textbf{The plant has too many components to be reliable.} The
+1993 modular concept was designed for maintainability, with independently
+mobile modules that can be swapped out. That is the right answer, and it
+was in the literature in 1993.
+\item \textbf{Failure modes are a reason to delay.} They are a
+reason to measure. Four of the five measurements this chapter asks for
+are bench experiments that cost less than the design study that precedes
+the mine.
+\item \textbf{The hazards are why nobody has done this.} No. The
+hazards are tractable and partly solved. The reason nobody has done this
+is that the market is 1.5 kilograms a year and the landing price is \$1.2
+million a kilogram, and Chapter~\ref{ch:cost} and Chapter~\ref{ch:market}
+have said so at length.
+\end{commonmyths}

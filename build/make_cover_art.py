@@ -59,14 +59,37 @@ def scrim(plate, stops):
 
 # Front: the sky is already dark, so the top needs almost no help; the foot
 # gets a scrim so the credits read over the foreground trench.
-FRONT_STOPS = [(0.00, 0.72), (0.90, 0.66), (1.70, 0.44), (2.40, 0.14),
-               (3.20, 0.00), (9.00, 0.00)]
+FRONT_STOPS = [(0.00, 0.90), (1.00, 0.86), (1.80, 0.64), (2.30, 0.54),
+               (2.85, 0.26), (3.50, 0.00), (9.00, 0.00)]
 
 # Back: the whole plate carries a scrim, heaviest where the blurb runs.
 BACK_STOPS = [(0.00, 0.90), (2.60, 0.88), (5.40, 0.86), (7.40, 0.88),
               (8.10, 0.92), (9.00, 0.94)]
 
+def side_patch(plate, x0, x1, y0, y1, alpha):
+    """Darken a rectangle of the plate so that a text block reads over it.
+
+    The front plate carries the plant and the rover at the foot of the page,
+    which is exactly where the credits go. The global ramp is not enough
+    there, so a soft patch is baked under the text column.
+    """
+    a = np.asarray(plate).astype('float32')
+    hh, ww = a.shape[:2]
+    ys = (1.0 - np.arange(hh) / hh) * 9.0        # inches from the foot
+    xs = np.arange(ww) / float(ww) * 6.0         # inches from the left
+    ay = np.zeros(hh, dtype='float32')
+    ax = np.zeros(ww, dtype='float32')
+    ay = np.clip((ys - y0) / 0.28, 0.0, 1.0) * np.clip((y1 - ys) / 0.28, 0.0, 1.0)
+    ax = np.clip((xs - x0) / 0.30, 0.0, 1.0) * np.clip((x1 - xs) / 0.30, 0.0, 1.0)
+    m = (ay[:, None] * ax[None, :]) * alpha
+    m = m[:, :, None]
+    ink = np.array(INK, dtype='float32')[None, None, :]
+    out = a * (1.0 - m) + ink * m
+    return Image.fromarray(out.clip(0, 255).astype('uint8'))
+
+
 front = scrim(im.resize((W, H), Image.BICUBIC), FRONT_STOPS)
+front = side_patch(front, 0.0, 3.60, 0.20, 2.35, 0.80)
 front.save(FIG / 'cover_front_art.jpg', 'JPEG', quality=90, optimize=True,
            progressive=True, subsampling=1)
 

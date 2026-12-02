@@ -1,0 +1,298 @@
+% =====================================================================
+%  Chapter 19
+%  Body file inserts this with:
+\chapter{Cold, Cryogenics and Tritium}\label{ch:cryo}
+%    \input{chapters/ch19}
+% =====================================================================
+
+The last two chapters in the hazard sequence are the two that a reader
+might expect to be about machinery, and are not. One is about a
+temperature ladder that ends four degrees above absolute zero and a
+separation that has to work at that temperature in vacuum on a world with
+no atmosphere to carry heat away. The other is about a fuel cycle that does
+not exist yet, and a safety consequence that has never been analysed.
+
+\section{How cold is cold on the Moon}
+
+The number that organises the whole cryogenic\idx{cryogenic separation} end of the plant is the
+helium-3 boiling point\idx{boiling point of helium-3}: about 4.2\,K at one atmosphere, and lower at lower
+pressure. Everything else in the temperature ladder follows from it.
+
+This is worth pausing on, because 4.2\,K is not merely cold. It is four
+degrees above absolute zero, which is roughly a tenth of a degree above
+the temperature of the coldest place in the solar system that anyone has
+measured. Water at that temperature is a solid, and so is neon, and so is
+hydrogen. The only things that are still gas are helium-4\idx{helium-4} and helium-3.
+
+That is the physical basis of the separation. Cool the evolved gas enough
+and everything condenses out except the two helium isotopes, and the
+problem becomes a separation problem between two chemically identical
+elements that differ in mass by one part in four.
+
+\begin{keytakeaways}
+\item The separation ladder runs from 700\,\({}^{\circ}\mathrm{C}\) at the bed to
+4.2\,K at the boil-off point of helium-3, and then to 1.5\,K for the final
+enrichment. That is a range of nearly 700 degrees.
+\item The superleak\idx{superleak} stage works at 2.2\,K, below the lambda\idx{lambda temperature} temperature of
+helium-4, and relies on the two isotopes behaving differently in a
+superfluid state.
+\item A lunar natural sink is about 100\,K. The cryogenic end of the
+plant is therefore 70\,K below anything the environment provides, and
+must be manufactured.
+\item Tritium\idx{tritium} is a hazard of the fuel cycle, not of the mine. The mine
+produces helium-3; the reactor that consumes it produces tritium, and
+that is where the safety case lives.
+\end{keytakeaways}
+
+\section{The temperature ladder}
+
+The 1988 design study is the most explicit published account of the
+process, and it is worth following in order because each step is
+temperature-motivated.
+
+The regolith is heated to 700\,\({}^{\circ}\mathrm{C}\), which is the design
+point for the whole plant and the temperature at which roughly three
+quarters of the helium-3 has been released from the Apollo samples. The
+evolved gas is then compressed for storage and subjected to a
+cooling-and-condensation process that liquefies it and separates the
+species.
+
+The 1988 sequence has hydrogen removed first, then cooling to 55\,K for
+preliminary isotopic separation, then a cryogenerator down to 1.5\,K for
+maximum concentration. The 1993 study reaches the same place by a
+slightly different route: everything except the helium isotopes condenses
+as the gas is cooled, and the isotopes must ultimately be liquefied to
+below 4\,K for isotopic separation.
+
+The order matters. Removing hydrogen before cooling is not a convenience:
+hydrogen is the gas that carries the most energy per mole, it has the
+highest condensation temperature of the major constituents after water, and
+it is the gas that makes the separation train's own heat load worst. The
+1988 study also notes the operating pressure of 15\,kPa of evolved
+solar-wind hydrogen held internally, which is the design's way of keeping
+that hydrogen from escaping before it is captured.
+
+\subsection{The superleak}
+
+The first stage of the isotopic separation is a superleak apparatus, and it
+is the cleverest single piece of the plant.
+
+A superleak is a membrane with very fine pores. At 2.2\,K, below the
+lambda temperature of helium-4, the helium-4 becomes a superfluid and
+flows through the filter. Liquid helium-3 at the same temperature is a
+normal fluid and does not flow through it, so it accumulates on the feed
+side. The isotopes are separated by exploiting a quantum-mechanical
+difference in behaviour at a temperature a few degrees above absolute zero.
+
+The 1993 study notes that the technique functions regardless of the
+gravitational environment, which matters because almost everything else
+about this plant is harder in one-sixth gravity. It also notes the
+enrichment achieved is from below 1 part per million of helium-3 in
+helium-4 up to about 1 per cent --- a factor of about a thousand --- and
+that the final purification to 99 per cent plus is done by cryogenic
+distillation\idx{cryogenic distillation}.
+
+The 1993 study then makes a point that the plant's economics depend on and
+that is easy to miss. The characteristics of the distillation columns change
+in low gravity, because they rely on density differences in a refluxing
+column. So at a particular enrichment value, yet to be determined, the
+final purification may be more effectively done after delivery to Earth.
+
+That is a real engineering concession in the middle of the design, and it
+is the kind of thing that gets lost in a summary.
+
+\section{The radiator problem, restated cold}
+
+Chapter~\ref{ch:vacuum} gave the radiator area: about 830\,m$^2$ for one
+kilogram of helium-3 per lunar month, and about 6.9\,times10$^5$\,m$^2$
+for ten tonnes a year. The cryogenic end is where that number comes from,
+and the arithmetic is worth doing.
+
+Radiation is the only way to reject heat on the Moon. A radiator at
+temperature \(T_{\mathrm{rad}}\), rejecting to a sink at \(T_{\mathrm{sink}}\)
+with emissivity \(\varepsilon\), carries a heat flux of
+
+\begin{equation}
+Q_{\mathrm{rad}} = \varepsilon \sigma A \left( T_{\mathrm{rad}}^{4} - T_{\mathrm{sink}}^{4} \right),
+\label{eq:radiator}
+\end{equation}
+
+and the area needed follows directly:
+
+\begin{equation}
+A = \frac{Q}{\varepsilon \sigma \left( T_{\mathrm{rad}}^{4} - T_{\mathrm{sink}}^{4} \right)} .
+\label{eq:radiatorarea}
+\end{equation}
+
+The fourth power is the whole difficulty. To halve the radiator area you
+have to raise the radiator temperature by a factor of about 1.19, and to do
+that you must keep the working fluid in the heat pipes from boiling ---
+which is why the Mark-series design cascades four working fluids, from
+water through mercury and potassium to sodium, across 21,500 heat pipes in
+91 stages.
+
+It is also why the sink temperature matters even less than it first
+appears. Going from a sink at 3\,K to one at 100\,K changes the
+denominator in Equation~\ref{eq:radiatorarea} by a factor of about ten in
+the \(T_{\mathrm{sink}}^{4}\) term --- and that term is already
+negligible at these temperatures. The radiator is set by the heat and the
+radiator temperature, not by the sink. The sink is essentially free.
+
+The consequence for the cryogenic end is that it cannot be cooled by the
+environment below about 100\,K. A distillation column at 4\,K, or a
+superleak at 2.2\,K, is running 70 to 100 degrees below anything the lunar
+surface provides, and that gap is closed with a cryogenerator --- which is
+a machine with a moving part, on the Moon, in a plant that cannot be
+serviced except in daylight.
+
+\begin{deeper}{Why the night does not solve the cold end}
+The 1993 study says that liquefaction\idx{liquefaction} \emph{can} be done during the long
+lunar night, when the surface temperature falls to about \(-102\,\mathrm{K}\),
+which is 171\,K. That is a genuinely useful ambient sink: it removes the
+need to reject heat to space for the bulk condensation step.
+
+But it does not reach the separation step. A superleak needs 2.2\,K and a
+cryogenerator needs 1.5\,K, and no natural sink on the Moon is within
+eighty degrees of either. The bulk of the gas can be condensed for free in
+the dark; the last per cent of the separation cannot.
+
+This is why the radiator area does not collapse when the separation is
+moved to the night, and it is why the 1993 study still calls for
+\emph{large radiator surfaces}: radiation is the only method of
+dissipating heat on the lunar surface, so the heat still has to go
+somewhere, and where it goes is a structure.
+\end{deeper}
+
+\section{Storage, and what happens at 4.2\,K}
+
+One kilogram of helium-3 is 7,432 litres of gas at standard temperature and
+pressure, and about 8 litres of liquid at 4.2\,K. The volume is small, and
+that is the only good news.
+
+Liquid helium-3 at 4.2\,K sits about 2.6\,K below its own boiling point at
+one atmosphere, which sounds comfortable and is not: the saturation
+pressure of helium-3 at 4.2\,K is a few tens of millibar, so a tank of it
+is a pressure vessel with a very large pressure ratio across its
+construction. Any warmer, and it boils. Any colder, and the heat load on
+the refrigerator rises.
+
+There is a standard solution to this problem and it is used on Earth:
+superheating. Hold the liquid a few degrees above its boiling point and
+the tank is at essentially no pressure, at the cost of the latent heat
+needed to keep it there. The cost of superheating in space is the power to
+run the cryogenerator continuously, for as long as the tank is in service.
+
+For a plant with a 14-day night and a 14-day day, the cryogenerator is
+either running always or the tank is on a slow boil for half of every
+month. Neither is free, and the second one has a helium-3 loss rate
+attached to it that nobody has published.
+
+The heat leak into a cryogenic tank on the Moon is dominated by
+conduction along the supports and by radiation, and both are worse than on
+Earth in one respect and better in another. There is no atmosphere to
+convect, so conduction and radiation dominate rather than convection.
+The supports are in vacuum, which removes convective heat transfer along
+them. What remains is radiation from the lunar surface, which at
+100\,K is small, and conduction through a support system that has to carry
+the tank's weight in one-sixth gravity.
+
+\subsection{The helium-4 problem}
+
+There is a piece of this plant that has no solution in the published
+record, and it is the reason the separation is done on the Moon at all.
+
+The gases evolved from the regolith have a helium-4 to helium-3 ratio of
+about 2,500 to 1. Every kilogram of helium-3 that leaves the plant carries
+with it 2,500 kilograms of helium-4. The 1993 study says this plainly: very
+large amounts of inert helium-4 would be transported for each small
+quantity of helium-3, and such delivery would only be economical if a
+large terrestrial market developed for helium-4.
+
+That is a hard constraint on the plant's mass. At 2,500 to 1, the crude
+helium stream is 99.96 per cent helium-4. Shipping that to Earth for a
+market that does not exist is exactly the kind of economic mistake that
+made the 1990s studies wrong about helium-3 and right about the
+engineering.
+
+It is also the reason the separation must be done on the Moon, and the
+reason the cryogenic plant --- with its 830\,m$^2$ radiators and its
+cryogenerator and its 1.5\,K --- is not optional. The alternative ---
+shipping the crude stream and separating on Earth --- is ruled out by the
+mass, and that is what forces the whole cold end of the plant onto the
+Moon's surface.
+
+\section{Tritium: the hazard that has not been analysed}
+
+The mine produces helium-3. It does not produce tritium. Tritium enters
+the picture one step downstream, in the fusion reactor that consumes the
+helium-3, and it is worth being clear about that boundary, because the
+hazard literature on lunar helium-3 and the hazard literature on tritium
+are usually different documents and are rarely read together.
+
+\subsection{The breeding argument}
+
+The 1988 workshop volume contains a section on using helium-3 as a tritium
+breeding material, and the argument is worth stating because it is one of
+the few places where helium-3's properties are a genuine advantage rather
+than a liability.
+
+Neutrons from the fusion reaction are captured in a breeding blanket and
+the blanket's job is to produce tritium. A lithium blanket does this, and
+it has a known property that engineers dislike: the tritium it produces is
+also present in the blanket in a chemically bound form, and some of it can
+be released in an accident. Using helium-3 as the breeding material changes
+the chemistry of the blanket in a way the 1988 volume describes as
+eliminating that bound tritium, at the cost of needing more helium-3 than
+a lithium blanket would.
+
+Whether that trade is worth making is a question for the fusion
+programme, not for the mine. For the mine, it means one thing: the demand
+for helium-3 could in principle be larger than the demand for helium-3 as
+fuel.
+
+\subsection{Why the safety case does not exist yet}
+
+The 1988 volume also records the reason the safety argument has not been
+closed, and it is not a technical objection: the workshop was told that
+there are several questions that need to be addressed regarding mining
+operations on the Moon and production of helium-3, and the first four on
+the list are about the resource itself --- the concentration as a function
+of depth, the correlation with titanium dioxide, the prediction from soil
+maturity, and whether higher concentrations occur in the ancient highlands
+regolith.
+
+The questions about the mining were asked at a workshop on mining and fusion
+in 1988, and they are still open. That is the most striking thing in the
+whole 1980s literature: not that the engineering was wrong, but that the
+first four questions on the list were never answered.
+
+\subsection{Tritium on the Moon, specifically}
+
+If a fusion plant is operated on the Moon, then the Moon has a tritium
+inventory, a tritium processing chain and a tritium release pathway in a
+place with no hydrosphere, no ocean and no biosphere to dilute a release.
+The terrestrial regulatory framework for tritium assumes a large biosphere
+into which a release disperses. There is no such framework for the Moon.
+
+None of this affects the mine. It affects the case for building a mine to
+feed a fusion plant on the Moon rather than on Earth, and it is a reason
+the case has not been made.
+
+\begin{commonmyths}
+\item \textbf{"Helium-3 is dangerous, so mining it is dangerous."} The
+mine handles helium-3, which is stable and chemically inert. It also
+handles hydrogen, carbon monoxide and other evolved gases, all of which
+are ordinary industrial hazards. Tritium is a different substance produced
+by a different machine in a different place.
+\item \textbf{"Separating isotopes at 2\,K must be very difficult."} It
+is difficult, and it has been done in laboratories on Earth for fifty
+years. The difficulty is not the physics; it is doing it in vacuum, on the
+Moon, with no way to service it for fourteen days at a time.
+\item \textbf{"Shipping the crude helium stream to Earth would be
+simpler."} It would ship 2,500 kilograms of helium-4 for every kilogram
+of helium-3. The 1993 study calls that uneconomic unless a large
+terrestrial helium-4 market exists, and none does.
+\item \textbf{"The lunar night provides the cold for free."} It
+provides about 171\,K. The separation needs 2.2\,K and the final
+enrichment needs 1.5\,K. The gap is closed with a cryogenerator.
+\end{commonmyths}

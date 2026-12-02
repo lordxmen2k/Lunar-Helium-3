@@ -1,347 +1,246 @@
 % =====================================================================
 %  Chapter 18
 %  Body file inserts this with:
-\chapter{The Dust You Are Standing In}\label{ch:dust}
+\chapter{The Fourteen-Day Night}\label{ch:night}
 %    \input{chapters/ch18}
 % =====================================================================
 
-\section{What the dust actually is}
+A lunar plant does not run on a day/night\idx{the lunar night} cycle the way a reader of the
+word \emph{day} expects. It runs on a cycle of about 29.5 Earth days, of
+which roughly 14 are light\idx{daylight hours} and 14 are dark, and every subsystem in the
+design is either sized for one of those halves or has to bridge between
+them.
 
-Lunar dust is not a powder of minerals. It is a bonded, glass-bearing,
-vesicular granular material, and almost every one of its engineering
-consequences follows from that single fact. Agglutinates --- the "A" in the
-term NASA uses for these particles --- are "comminuted rock, mineral, and
-glass fragments bonded together with glass", characteristically heterogeneous
-with dark-brown flow banding, and they "contain many vesicles ranging in size
-from less than a micron to 1 cm and many minute, submicroscopic metallic Fe
-grains" (NASA 2026). Those glass bonds and those vesicles are the mechanism
-by which solar-wind gases are locked into the regolith and held for
-billions of years. They are also the reason the material is abrasive: the
-grains are angular and glass-bonded, with no rounded, abraded population
-mixed in among them.
+This is the single largest structural difference between a lunar mine and
+any industrial plant on Earth, and it is worth being precise about why it
+bites, because the popular treatment of lunar resources tends to treat the
+night as an inconvenience rather than as a design constraint that shapes
+the machine.
 
-Size follows from the same grinding. Grains below 50~$\mu$m are about
-45~wt\% of the soil but carry roughly 81~per cent of the helium, and
-grains below 100~$\mu$m are 63~wt\% of the soil and carry about
-86~per cent (Li and Wittenberg 1993). The fine fraction that carries the
-helium is exactly the fraction that carries the hazard.
+\section{What the night actually is}
 
-The toxicology literature has characterised that fraction directly. Working
-from Apollo 14 sample 14003, NASA's Lunar Airborne Dust Toxicity Assessment
-Group prepared respirable dust by flow and cyclone separation, and by
-grinding a coarser fraction in a ball mill or a jet mill. The volumetric
-mean diameters of the three preparations were 2.1, 1.8 and
-2.5~$\mu$m respectively, and dust particles in the native fraction were
-rare below about 30~nm (James 2014). So the material in question is
-sub-micron, sharp, and glass-bearing.
+The Moon rotates once in about 29.5 Earth days --- the synodic month --- and
+the Earth moves around the Sun in the same time, which is why the lunar
+day and the lunar month are the same length. A solar-thermodynamic plant at
+the equator sees the Sun for about 14.7 Earth days and then not for about
+14.1. The length of the day at higher latitude is longer, and at the poles
+the Sun is low in the sky for most of it.
 
-\section{What it does to lungs and eyes}
+Three consequences follow, and they are the whole of this chapter.
 
-The Apollo crew gave the first data and the first reason for doubt.
-"Exposures of astronauts during their missions did not seem to cause any
-apparent harm, although the dust was reported to be irritating, especially
-when large quantities became airborne after liftoff from the lunar surface."
-Those exposures were brief, and therefore "inconclusive as far as setting a
-standard for long-term exposures" (James 2014).
+The first is that a thermal plant is a daylight plant. The Mark-series
+design in Chapter~\ref{ch:excavation} uses a 110\,m heliostat feeding a 10\,m
+collector, and that collector works only while the Sun is up. The 1990
+design study put it plainly: the miner would excavate for 3,942 hours a
+year, in daylight, and the 14-day night was for cooling and storage\idx{storage}.
 
-NASA reopened the question in 2005, in a letter dated 29 November 2005 from
-the Chief Health and Medical Officer challenging LADTAG to determine risk
-criteria and develop a permissible exposure standard, with ocular and dermal
-studies run in partnership with NIOSH in Morgantown, West Virginia. The
-first meeting quantified the gap brutally: the uncertainty in setting a
-lunar-dust exposure standard was three hundred-fold (James 2014).
+The second is that the night is a gift to the cold end of the plant. The
+surface temperature falls to about 100\,K --- the 1993 mining study wrote
+it as \(-102\,\mathrm{K}\) in the context of a lunar surface that reaches
+that figure, which is \(171\,\mathrm{K}\) --- and the design takes
+advantage of it. Cooling and condensation of the evolved gas can be done in
+the dark, radiators rejecting into space, at no cost in power\idx{power for the night}.
 
-The experiments that closed it are worth describing in the order they were
-run, because the order is the argument. Reference dusts came first:
-titanium dioxide and quartz, whose permissible exposure limits differ by
-fifty-fold, and whose occupational limits differ by about a hundred-fold
-when the stricter ACGIH and NIOSH values are used (James 2014). Rats were
-then instilled intratracheally with three lunar dust preparations at
-1, 2.5 and 7.5~mg, and exposed nose-only by inhalation to target
-concentrations of 20 and 60~mg/m$^3$ for six hours a day, five days a week
-for four weeks. When mild toxic effects appeared at 20~mg/m$^3$, two lower
-groups were added at 2 and 7~mg/m$^3$. The achieved gravimetric
-concentrations were 2.1, 6.8, 20.8 and 60.6~mg/m$^3$, and 6.8~mg/m$^3$ was
-taken as the no-observed-adverse-effect level.
-
-Three independent routes were then used to turn that into an exposure
-limit, and they agree.
-
-\begin{table}[t]
-  \centering
-  \caption{The three routes to a lunar-dust safe exposure estimate, as
-  reported by LADTAG. All values are time-weighted averages in
-  mg~m$^{-3}$. The recommended figure is 0.3~mg~m$^{-3}$, derived from the
-  inhalation no-observed-adverse-effect level.}
-  \label{tab:see}
-  \begin{tabularx}{\textwidth}{L{0.30\textwidth}XX}
-    \toprule
-    Route & Result & Notes \\
-    \midrule
-    No-observed-adverse-effect level from rat inhalation
-      & minimum 0.3
-      & 6.8~mg~m$^{-3}$ NOAEL; rat-to-human factor 3, 1.33 for exposure
-        duration, 6 for one month to six months; overall safety factor 24 \\
-    Benchmark dose modelling
-      & 0.2 to 0.7
-      & lower confidence bound 5.8 and benchmark dose 16.6~mg~m$^{-3}$,
-        each divided by a safety factor of 24 \\
-    Comparative benchmark dose against reference dusts
-      & 0.3 to 0.5
-      & 0.5~$\pm$0.2 jet-milled, 0.4~$\pm$0.2 ball-milled, 0.3~$\pm$0.1
-        native dust \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
-
-The eyes were handled separately and in two tiers. A 100~mg sample of
-respirable jet-milled dust was applied to cultured human keratinocytes in
-the standard in-vitro procedure, and showed minimal irritancy; because that
-result was not strong enough to stand alone, the in-vivo tier applied
-\emph{non-respirable} dust, of mass mean diameter 51~$\mu$m, to the eyes
-of three rabbits, 70~mg to the right eye of each (James 2014). In other
-words, the eye risk that has to be managed mechanically is not the
-respirable one.
-
-One point about gravity is easy to overlook and materially reassuring. Lung
-deposition depends on sedimentation and therefore on the gravity vector.
-Parabolic-aircraft work with 0.5 and 1~$\mu$m particles showed that
-deposition is proportionally more distal in reduced gravity but that the
-absolute amount deposited is substantially less (Darquenne and Prisk 2008).
-No correction factor for one-sixth gravity was applied, and none was
-needed (James 2014).
-
-\section{Does an occupational limit exist?}
-
-Yes, and it is a recommendation rather than a regulation. LADTAG's
-recommended safe exposure estimate is \textbf{0.3~mg~m$^{-3}$ as an
-eight-hour time-weighted average}, set for missions of up to six months,
-with a defensible range of 0.2 to 0.7~mg~m$^{-3}$ from the benchmark-dose
-route (James 2014). The same report states that seven days of continuous
-exposure to a time-weighted average of 1.6~mg~m$^{-3}$ would be considered
-safe against a one-month no-observed-adverse-effect level of 120 hours at
-2.3~mg~m$^{-3}$.
-
-It is worth placing that number against terrestrial practice rather than
-against zero. The lunar-dust limit is about seventeen times tighter than the
-OSHA permissible limit for titanium dioxide at 5~mg~m$^{-3}$, and about
-three times looser than the 0.1~mg~m$^{-3}$ permissible limit for quartz
-(James 2014). Lunar dust sits between an industrial powder and a
-silica-dust hazard, and that is a much more useful statement for a plant
-designer than the fact that Apollo came home.
-
-The limit is not yet a NASA standard. It is the output of a gap-closure
-report, and the standard that governs the operation contains the monitoring
-requirements rather than the number: NASA-STD-3001 Volume 2 Revision D
-requires contamination monitoring and alerting for toxic releases, systems
-leaks and externally originated events, with local and remote crew
-alerting, and it now carries explicit celestial dust monitoring
-requirements (NASA 2022).
-
-\section{Why simulant is not toxicologically equivalent to real dust}
-
-This is the point where bench work most often goes wrong, and the LADTAG
-report is unusually clear about it. Lunar dust surfaces are irradiated by
-solar-wind protons, by X-rays from solar flares and by cosmic rays, and
-these radiations "have the potential to render the surface of dust reactive,
-and since there is no atmosphere on the moon, this surface reactivity will
-persist until a meteorite impacts the lunar surface and melts the dust into
-larger glassy beads or agglomerates". The geologists on the team "were
-unable to settle on which available, earth-based, laboratory processes could
-adequately simulate the nature of dust activation on the lunar surface".
-Grinding was chosen as the best available proxy, and jet-milled dust was used
-for the inhalation studies and the in-vitro ocular testing (James 2014).
-
-Grinding is a proxy, not an equivalent, and the report shows where it
-diverges. The native respirable fraction "has a far greater portion of
-nanophase iron ... than oxidized iron when compared to the portion in
-larger particles", so the native dust has a relatively higher content of
-metallic iron than respirable particles produced by grinding larger grains
-(James 2014). The nanophase iron is the reactive surface.
-
-Two further limits apply. The test material was a single Apollo 14 sample,
-generally considered a mixture of mare and highland soils and therefore
-reasonably representative of much of the visible surface, but unlikely to be
-representative of dust "mined" from well below the surface or from the
-bottom of polar craters that never see sunlight --- which is precisely the
-material a mining plant would process (James 2014). And the same objection
-applies to implanted simulant: the Solar Wind Implanter conditions "only
-replicate a portion of the solar wind energy spectrum and the surface
-structure of the JSC-1A regolith simulant used cannot fully replicate the
-surface conditions of real lunar regolith" (Olson 2021).
-
-One caution against over-reading the surface-reactivity argument. LADTAG's
-toxicologists concluded that any enhancement of toxicity through surface
-reactivity would be secondary to the primary processes causing toxicity,
-because there was no correlation between the three dusts' ability to
-generate reactive oxygen species in the terephthalate assay and their
-respiratory toxicity, and because quartz --- highly toxic to the respiratory
-system --- produced low reactivity in the same assay (James 2014). The
-mechanism is real; the dose-response did not show it dominating.
-
-\section{Abrasion, adhesion and electrostatics}
-
-Remove the atmosphere and the two everyday protections against particulate
-intrusion disappear at once. There is no liquid or film lubrication, and
-there is no atmospheric charge bleed, so electrostatic attraction and van der
-Waals adhesion dominate and fines adhere to every surface they touch
-(Kenniss and Harris 1993). Regolith is "composed almost entirely of silicate
-minerals and glass, which tend to be dielectric, nonconducting materials",
-so "lunar dust readily accumulates an electric charge and tends to maintain
-this charge, especially in the vacuum of the lunar surface" (Abel et al.
-2022). Measured conductivity runs from $10^{-13}$ to $10^{-16}$~1/($\Omega$~m)
-and the charging is driven by ultraviolet radiation during the day and by
-electrons during the night, with the nightside plasma sheath extending up
-to a kilometre above the surface (NASA 2024).
-
-The consequences run through every subsystem. NASA classes the affected
-hardware as mechanisms, electronics and connectors, seals, softgoods, and
-human health (John 2022). Dust accumulates in connector threads and in
-waveguide cavities and flange faces, and it "can easily cause damage by
-accumulating in connector threads" (Abel et al. 2022). Apollo astronauts
-encountered abraded visors, compromised seals, clogged mechanisms and
-reduced rover range (NASA 2024), and marked degradation of performance in
-heat rejection systems on the lunar roving vehicle and the science packages
-(John 2022).
-
-Brushing, the primary Apollo mitigation, does not work on the fine
-fraction. It was thought a nylon brush would clear the rover's radiator
-surfaces, but "under lunar conditions the brush did not remove the very
-fine particles, and as a result the thermal performance of the radiator
-surfaces was degraded significantly in spite of brushing" (Gaier 2008).
-The alternatives are active: NASA's Electrodynamic Dust Shield removed
-regolith from multiple surfaces during Firefly's Blue Ghost Mission 1 in
-2025 (NASA 2025), using high-voltage, low-current electrodes to polarise and
-repel the dust. Dust control for surface habitats was identified as a
-research gap in 1993 and has not closed since (Kenniss and Harris 1993).
-
-\section{Operating in vacuum: no dispersion}
-
-On Earth, a release dilutes. On the Moon there is no atmosphere to receive
-it, so a released gas either contaminates the surfaces it touches or enters
-a habitat and displaces oxygen, and nothing in between happens. The scale
-is set by the process itself. Thermal extraction liberates roughly
-10,000~kg of co-product gas for every kilogram of helium-3: per kilogram of
-$^3$He, 6,100~kg of hydrogen, 3,100~kg of helium-4, 3,300~kg of water,
-1,900~kg of carbon monoxide, 1,700~kg of carbon dioxide, 1,600~kg of
-methane and 500~kg of nitrogen (Olson 2021). A plant making 66~kg of
-$^3$He a year liberates on the order of 660 tonnes of gas a year, close to
-two tonnes a day, and it has to go somewhere on every shift.
-
-The Mark-series miner responds by never releasing the gas into the
-regolith at all: the process runs at an internal pressure of 15~kPa of
-evolved solar-wind hydrogen inside the heat-pipe exchanger (Olson 2021), and
-the 1993 mining study proposed gas-tight enclosures around each conveyor
-module (Li and Wittenberg 1993). The detection side is a standard
-requirement rather than a design choice, because NASA-STD-3001 Volume 2
-Revision D demands contamination monitoring and alerting for toxic releases,
-systems leaks and externally originated events, with both local and remote
-crew alerting (NASA 2022).
-
-There is one real mitigation available on the surface itself, and it is
-worth knowing because it bounds the problem. The lunar vacuum may be
-temporarily affected by extraction, but "due to the low gravity level, most
-of the gas atoms will leave the surface of the Moon during the lunar day"
-(NASA 1990). The atmosphere does not accumulate over months; it disperses
-by ballistic hops within a lunar day. That is genuine relief, and it is
-also exactly why the near-surface working volume around a plant cannot be
-assumed clean at the start of the next shift.
-
-\section{The thermal margin with dust on the radiator}
-
-The radiator is the plant's heat rejection path to a three-kelvin sink, and
-it is also the largest exposed surface the plant owns. The measured
-degradation is severe and it is not linear in the obvious direction.
-
-Applied to a white thermal-control paint (AZ-93) and a second-surface mirror
-(Ag/FEP) in a simulated lunar environment, simulant dust degraded the
-performance of both. "As little as 12 percent dust coverage can degrade the
-$\alpha$ by as much as 50 percent." Dust also affects emissivity, contrary
-to earlier studies: it lowered $\varepsilon$ by as much as 16 per cent on
-AZ-93 at 54 per cent coverage, and raised it by as much as 11 per cent on
-Ag/FEP at 35 per cent coverage. Measured as the ratio $\alpha/\varepsilon$,
-the degradation rose linearly with coverage regardless of coating or
-substrate, and extrapolated to a factor of three at full coverage
-(Gaier 2008). The pristine paint had $\alpha = 0.173 \pm 0.029$ and
-$\varepsilon = 0.886 \pm 0.024$.
-
-Mechanically the dust layer does two things at once. It raises the solar
-absorptance, so the radiator absorbs more heat from the Sun, and it adds
-thermal resistance between the fluid and the surface, so the radiator runs
-hotter and rejects less (Gaier 2008; NASA 2024). For a heat-rejection
-system, both effects run the wrong way, and they run it wrong exactly when
-the plant most needs the margin.
-
-The place where this bites hardest is not the electronics but the
-cryogenics. The separation chain requires a refrigerator operating between
-the liquid helium reservoir and the radiator temperature (Li and Wittenberg
-1993). A fouled radiator therefore does not merely overheat a box of
-electronics; it degrades the isotopic separation that the entire business
-depends on. The same dust that obscures the collector mirrors (John 2022)
-is the dust that will land on the radiator.
-
-\begin{deeper}{Why an eight-hour average is the right unit for a habitat}
-The most useful idea in the LADTAG report is not the number; it is the
-unit. Standards for airborne pollutants inside a spacecraft assume the
-exposure is continuous for as long as the occupant is inside. A lunar
-habitat is nothing like that. Dust arrives on suits, on surface samples and
-on hardware brought back for repair, so airborne concentration spikes after
-each extravehicular activity and is then swept down: high-efficiency
-particulate air filters were assumed to remove the dust over no more than
-six to eight hours, returning the habitat to a low baseline.
-
-NASA's working assumption was that astronauts need weekends off, so their
-exposures "will be very much like workers in an earth-based industrial
-workplace" (James 2014). That is the right model, and it is the reason the
-recommended limit is a time-weighted average over a shift rather than a
-peak concentration. A plant engineer should take it further: the thing to
-control is the integral of concentration over time after each dusty
-operation, which is a filter and housekeeping specification, not a
-materials specification.
-
-It also reframes where the risk sits. The acute scenario --- a large
-release of dust into a pressurised volume --- was considered, and the
-credibility of exposing human subjects to it was questioned, so acute
-exposures were never initiated (James 2014). The credible failure is not
-the explosion; it is the slow accumulation across hundreds of shifts.
-\end{deeper}
-
-\begin{commonmyths}
-\item \textbf{"Apollo astronauts handled lunar dust for two weeks and were
-fine, so it is not toxic."} They were exposed briefly, and the dust was
-reported to be irritating when large quantities became airborne at liftoff
-(James 2014). Brief exposure is not the exposure a plant produces.
-\item \textbf{"Simulant is regolith for toxicology purposes."} No
-laboratory process was judged adequate to simulate lunar surface activation,
-so grinding was used as a proxy, and the native respirable fraction carries
-proportionally more metallic iron than the milled material (James 2014).
-\item \textbf{"Dust is like beach sand."} It is glass-bonded, vesicular
-and angular, it is charged and it holds that charge in vacuum, and it will
-not be blown off (Abel et al. 2022).
-\item \textbf{"A dusty radiator is still a radiator."} Twelve per cent
-coverage can raise solar absorptivity by half, and full coverage degrades
-$\alpha/\varepsilon$ by a factor of three (Gaier 2008).
-\end{commonmyths}
+The third is that anything the plant has to \emph{keep} must survive being
+cold, and anything it has to \emph{do} must fit inside a 14-day daylight
+window or be powered from storage.
 
 \begin{keytakeaways}
-\item Apollo's dust produced no apparent harm, but the exposures were brief
-and the dust was irritating when large quantities went airborne at liftoff
-(James 2014). The credible hazard is chronic accumulation, not one event.
-\item LADTAG's recommended safe exposure estimate is 0.3~mg~m$^{-3}$ as an
-eight-hour time-weighted average for a six-month mission, with a
-benchmark-dose range of 0.2 to 0.7~mg~m$^{-3}$ and a comparative range of
-0.3 to 0.5~mg~m$^{-3}$ (James 2014).
-\item No Earth-based laboratory process reproduces lunar surface
-activation, so grinding was used as a proxy and simulant cannot stand in
-for returned soil in an inhalation study (James 2014).
-\item In vacuum the dust is charged, holds that charge, and adheres
-electrostatically and by van der Waals force; brushing, the Apollo method,
-did not remove the fine fraction (Gaier 2008).
-\item Twelve per cent dust coverage can raise a radiator's solar
-absorptivity by fifty per cent, and full coverage degrades $\alpha/\varepsilon$
-by a factor of three (Gaier 2008).
-\item There is no dispersion: the process liberates about 10,000~kg of
-co-product gas per kilogram of helium-3 (Olson 2021), so containment is a
-design requirement and NASA-STD-3001 mandates contamination alerting and
-celestial dust monitoring (NASA 2022).
+\item The lunar cycle is about 29.5 Earth days: roughly 14 of light and 14
+of dark. Every subsystem is sized for one half or bridges between them.
+\item The night is a benefit at the cold end. Cooling and condensation are
+done in the dark, with radiators rejecting into space, at no power cost.
+\item The night is a liability at the power end. A 12.3\,MW thermal plant
+produces nothing for half of every month, so the plant's output is not a
+steady 33\,kg a year --- it is a burst.
+\item The night sets the yield arithmetic, because the design point of
+33\,kg a year is already computed over daylight hours only.
 \end{keytakeaways}
+
+\section{The problem with a burst}
+
+A Mark II miner is credited with 33\,kg of helium-3 a year. The
+arithmetic behind that number is worth unpacking, because it is the first
+place where the lunar night stops being scenery and becomes an engineering
+constraint with a price attached.
+
+The 1988 design study is explicit: the machine excavates about 1,258
+tonnes of regolith an hour and works 3,942 hours a year, in daylight. So the
+annual figure is not \(33\,\mathrm{kg}/\mathrm{yr}\) in any smooth sense. It
+is the product of a throughput and a window, and the window is half a
+month.
+
+That has three practical implications.
+
+\subsection{Storage is sized on the burst, not the average}
+
+If the plant makes helium-3 during the 14 days of sunlight and must hold
+it until the next window opens to ship it, the storage system is sized on
+the 14-day production, not on the annual average. A Mark II at 33\,kg a
+year produces about 1.8\,kg a day, so the buffer is on the order of a
+kilogram or two of helium-3 --- which is about 12,000 litres of gas at
+standard temperature, or about 16 litres of liquid at 4.2\,K. The volume is
+not the problem. The \emph{loss rate} over 14 days is.
+
+Helium-3 decays. The half-life of tritium is 12.3 years, and helium-3 is
+the decay daughter of tritium, but the gas that matters for the separation
+train is the whole inventory: helium-4, helium-3 and hydrogen, all of which
+adsorb and are absorbed onto surfaces at cryogenic\idx{cryogenic separation} temperature. Holding
+cryogenic hardware for 14 days on the Moon is a material problem before it
+is a mass problem.
+
+\subsection{Everything downstream of the plant must be able to wait}
+
+The customer for helium-3 is on Earth. A 14-day wait on the Moon is a
+14-day wait on the Moon, and a plant that produces in bursts every 29.5
+days produces 12 bursts a year, which is a supply profile no fusion plant
+wants and no cryogenics laboratory wants either.
+
+This is why the 1993 study's observation matters: partial separation of the
+helium isotopes \emph{at the lunar facility} was recommended, because the
+gases evolved from the regolith have a helium-4 to helium-3 ratio of about
+2,500 to 1, and shipping that much inert helium-4 to Earth for every
+kilogram of helium-3 is not economic unless a large terrestrial market for
+helium-4 exists. Separating the isotopes on the Moon means shipping
+helium-3 and a small helium-4 tail, which is a fraction of the mass.
+
+\subsection{The night is when the plant can cool, and that is a resource}
+
+Here the design is elegant, and it is worth seeing why before seeing why it
+is fragile.
+
+The evolved gas from the 700\,\({}^{\circ}\mathrm{C}\) bed is a mixture of
+hydrogen, water, carbon monoxide, carbon dioxide, methane, nitrogen and
+the two helium isotopes. The 1988 design cools it during the lunar night, to
+use the ambient cold: hydrogen is removed first, then the gas is cooled to
+55\,K for preliminary isotopic separation and then through a cryogenerator
+to 1.5\,K for maximum helium-3 concentration.
+
+That is a clever use of the environment. It is also the only part of the
+plant that has no redundancy: it runs on the night, and the night is a
+single 14-day window with no second attempt.
+
+\section{What the night costs in mass}
+
+Radiation is the only way to reject heat on the Moon, and a radiator\idx{radiator} in
+shadow works only as well as its temperature differential allows. This is
+where the 1988 numbers in Chapter~\ref{ch:vacuum} come from, and they are
+the ones that make the night expensive.
+
+The design study gives a radiator area of roughly 830\,m$^2$ --- 29\,m on
+a side --- to cool and condense the solar-wind volatiles, without hydrogen,
+for one kilogram of helium-3 per lunar month. To supply ten tonnes of
+helium-3 a year it gives about 6.9\,times10$^5$\,m$^2$, which is 833\,m on
+a side: a square field of radiator 833\,m across, on the lunar surface, at
+a place where the Sun is up for half of every month.
+
+That last clause is the problem. A radiator field of that size is a
+structure, and structures on the Moon are not self-supporting without
+foundations, and foundations are mass that has to be landed. The radiator
+field is not a detail of the plant. It is a large fraction of the plant's
+mass, and it is the part of the plant that can only be repaired in
+daylight.
+
+\begin{deeper}{Why the radiator area is so hard to reduce}
+The radiator area follows from the blackbody balance at a given sink
+temperature, and the sink temperature on the Moon is not free either. A
+radiator in direct sun is not a radiator; it is a solar collector\idx{solar-thermal collector} pointed
+at a vacuum. So the radiator must be shaded, which means it must be built
+above the regolith, which means it must be strong enough to hold its own
+shape in one-sixth gravity, which means it must be stiff, which means
+mass.
+
+The published design handles this with 21,500 heat pipes in 91 stages of
+118 pipes each, 5\,m long, using water, mercury, potassium and sodium as
+working fluids in turn, so that heat is carried from the 700\,\({}^{\circ}\mathrm{C}\)
+bed out to a radiator that can be at a few hundred kelvin without boiling
+the working fluid.
+
+The alternative --- do the separation cold, using the lunar night as the
+cold sink --- is what the design already does for the volatiles. The
+remaining heat that has to be radiated at a high temperature is the heat
+that recuperation failed to recover. That is why the difference between a
+12.3\,MW collector with 85 per cent recuperation and an 82\,MW collector
+without it is not a detail but a change of plant: the radiator area scales
+with the unrecovered duty.
+\end{deeper}
+
+\section{Power: the fourteen-day problem}
+
+A plant that only works in sunlight needs power for the dark half. There
+are exactly three ways to get it, and all three have been costed.
+
+The first is a nuclear generator, which works regardless of the Sun. The
+1988 workshop volume is a fusion workshop volume, and the trade it
+discusses is the obvious one: a fission\idx{fission power source} reactor on the Moon, or a fusion
+reactor fed by the helium-3 the plant is producing. The second is a large
+battery\idx{battery storage}, and the arithmetic is unforgiving: the Mark II's electrical draw
+is about 350\,kW, and carrying that through 14 days needs roughly
+420\,MWh of stored energy. At a plausible cell-level specific energy, that
+is thousands of tonnes.
+
+The third is to make the plant's own product carry the night. Helium-3
+fed into a fusion reactor would do it, and the 1988 volume has a section
+on using helium-3 as a tritium breeding material. But that is a plant
+producing the fuel for a plant that produces the fuel, and it presupposes
+the fusion machine exists.
+
+So the honest engineering statement is this: the Mark-series design
+implicitly assumes a fission reactor, or an enormous battery, and its
+published capital estimate should be read with that assumption attached.
+
+\subsection{And a thermal plant on the Moon has a second problem}
+
+Even in daylight, a solar-thermal plant does not deliver constant power.
+The Sun's elevation changes; a heliostat\idx{heliostat} has to track it; and the collector
+output at low sun angles falls as the cosine. The 1993 study noticed the
+same thing about a different subsystem: liquefaction during the lunar
+daylight is possible but the radiators must be shaded.
+
+A plant with a 14-day on/off cycle, a sun-angle-dependent output during
+the on cycle, and a cryogenic separation step that can only run in the
+dark, is not a plant with an availability figure. It is a plant with a
+schedule, and the schedule has to be designed.
+
+\section{What would have to be true}
+
+This chapter is mostly diagnostic, so it is worth stating what would make
+the night less of a problem.
+
+\begin{itemize}
+\item \textbf{A nuclear power source.} A fission generator of a few
+hundred kilowatts electrical removes the storage problem entirely and
+makes the plant's output continuous. It adds mass that has to be landed
+and, on the Moon, a regulatory and political problem that a helium-3 mine
+does not otherwise have.
+\item \textbf{A different radiator architecture.} If the separation could
+be done at temperatures that the night itself provides --- and the
+superleak stage works at 2.2\,K, which is colder than the lunar surface by
+a factor of seventy --- then much of the radiator area disappears. The
+published design already runs the cold end of the process at 1.5\,K, which
+requires a cryogenerator because no natural sink on the Moon is that
+cold.
+\item \textbf{Accepting a bursty product.} If the helium-3 is consumed
+on the Moon, in a fusion plant or a laboratory, then a bursty supply is
+not a problem at all. This is the strongest argument for the fusion-on-the-Moon
+architecture, and it is an argument about the customer, not about the
+resource.
+\end{itemize}
+
+\begin{commonmyths}
+\item \textbf{"The lunar night is cold, so it is free energy."} The
+night is a cold \emph{sink}, which helps at one end of the plant and
+hurts at the other. It is not a heat source, and it does not generate
+power.
+\item \textbf{"A plant can run at night on stored heat."} Storing heat
+for fourteen days at the temperatures this plant works at is a mass
+problem of the same order as the plant itself.
+\item \textbf{"Solar power works on the Moon, so power is not a
+constraint."} Solar power works for half of every month, and the
+difference between a power source that works for half the time and one
+that works for all of it is the difference between a plant and a
+campaign.
+\item \textbf{"The 33\,kg a year figure is a steady rate."} It is the
+product of a daytime throughput and a 3,942-hour window. The plant
+delivers it in about fourteen bursts a year, not as a trickle.
+\end{commonmyths}

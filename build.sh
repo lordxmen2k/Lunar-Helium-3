@@ -35,8 +35,8 @@ for f in files:
     t = re.sub(r"\s+", " ", t)
     words += len([w for w in t.split() if re.search(r"[A-Za-z0-9]", w)])
 pathlib.Path("source/generated.tex").write_text(
-    chr(92)+chr(92)+"newcommand{"+chr(92)+chr(92)+"bookPages}{PLACEHOLDER_PAGES}" + chr(10) +
-    chr(92)+chr(92)+"newcommand{"+chr(92)+chr(92)+"bookWords}{PLACEHOLDER_WORDS}" + chr(10),
+    chr(92)+"newcommand{"+chr(92)+"bookPages}{PLACEHOLDER_PAGES}" + chr(10) +
+    chr(92)+"newcommand{"+chr(92)+"bookWords}{PLACEHOLDER_WORDS}" + chr(10),
     encoding="utf-8")
 pathlib.Path("source/.wordcount").write_text(str(words), encoding="utf-8")
 print("body word count:", words)
@@ -57,7 +57,7 @@ WORDS=$(cat .wordcount 2>/dev/null || echo 0)
 python3 - "$PAGES" "$WORDS" <<'PY'
 import sys, pathlib
 pages, words = sys.argv[1], int(sys.argv[2])
-B = chr(92)+chr(92)
+B = chr(92)
 pathlib.Path("generated.tex").write_text(
     B + "newcommand{" + B + "bookPages}{" + pages + "}" + chr(10) +
     B + "newcommand{" + B + "bookWords}{" + format(words, ",") + "}" + chr(10),
