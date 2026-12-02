@@ -14,10 +14,19 @@ cp fonts/Outfit-*.ttf "$HOME/.fonts/" 2>/dev/null || true
 fc-cache -f >/dev/null 2>&1 || true
 
 # 1. figures, all computed from code/model.py
-python3 build/make_figures.py >/dev/null || echo "WARNING: make_figures.py failed"
+# The figure generator refuses to save a figure it cannot lay out
+# cleanly, so a failure here must stop the build rather than leave the
+# book with stale figures.
+python3 build/make_figures.py >/dev/null || {
+  echo "FAILED: make_figures.py could not lay out every figure cleanly"
+  exit 1
+}
 
 # 2. covers: the front plate is page 1 and the back plate is the last page.
-./build/make_covers.sh >/dev/null || echo "WARNING: make_covers.sh failed"
+./build/make_covers.sh >/dev/null || {
+  echo "FAILED: make_covers.sh"
+  exit 1
+}
 
 # 3. word count from the book's own source text
 python3 - <<'PY'

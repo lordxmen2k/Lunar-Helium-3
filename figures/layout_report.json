@@ -1,0 +1,13 @@
+{
+  "figures": {
+    "fig_concentration": [],
+    "fig_inventory": [],
+    "fig_mass_amplification": [],
+    "fig_breakeven": [],
+    "fig_energy_balance": [],
+    "fig_market": [],
+    "fig_yield_gap": [],
+    "fig_coproducts": []
+  },
+  "all_clean": true
+}

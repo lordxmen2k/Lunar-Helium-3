@@ -88,6 +88,15 @@ INVENTORY_KG = {
     'li2022_implied':      (1.6e9, 'Li et al. 2022, implied by glass-bubble He'),
 }
 
+# Published ranges, where the source gives one rather than a point. The
+# Monte Carlo draws the point estimates; the figures show the range, so
+# that the plotted spread is the spread the sources actually claim.
+INVENTORY_RANGE_KG = {
+    # Li et al. 2022 give 1 to 2.6e9 kg implied by the glass-bubble
+    # helium; the point estimate used above is the midpoint.
+    'li2022_implied': (1.0e9, 2.6e9),
+}
+
 # Delivered prices, US dollars per kilogram of helium-3.
 PRICE_USD_PER_KG = {
     'market_research_2025': (18.7e6, 'Vendor quote $2,000-2,500/L at STP, 2025'),

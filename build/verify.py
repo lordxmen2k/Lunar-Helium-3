@@ -156,6 +156,24 @@ gate('figure files present', len(figs) >= 6, f'{len(figs)} figures')
 img_count = text.count('Figure ')
 gate('figures referenced in the text', img_count >= 6, f'{img_count} references')
 
+# --- 13b. the figures are laid out cleanly ------------------------
+# A figure whose text overlaps another piece of text, runs outside the
+# plot area, or puts a remark on top of the data is a defect the reader
+# sees immediately. The generator writes a report and refuses to save a
+# figure it cannot lay out; the build gate checks the report.
+import json
+
+report = ROOT / 'figures' / 'layout_report.json'
+gate('figure layout report present', report.exists(), str(report))
+if report.exists():
+    data = json.loads(report.read_text(encoding='utf-8'))
+    dirty = {k: v for k, v in data.get('figures', {}).items() if v}
+    gate('every figure lays out cleanly', not dirty,
+         '; '.join('%s: %s' % (k, v[0]) for k, v in list(dirty.items())[:4]))
+    gate('the layout report covers every figure',
+         len(data.get('figures', {})) >= len(figs),
+         '%d of %d' % (len(data.get('figures', {})), len(figs)))
+
 # --- 13c. the shipped model and the DOI ---------------------------
 model = ROOT / 'code' / 'model.py'
 gate('the model is shipped', model.exists(), str(model))
