@@ -1,0 +1,213 @@
+% =====================================================================
+%  Chapter 11
+% =====================================================================
+\chapter{The Capital Cost}
+\label{ch:capital}
+
+The 1990s studies costed this project carefully. They costed the wrong
+things, and they costed them against assumptions that no longer hold, and the
+gap between what they costed and what the modern designs imply is three
+orders of magnitude. This chapter is about that gap, because it is the
+reason the project is not commercial and because it is the part of the story
+that the popular account omits entirely.
+
+\section{What the primary studies actually costed}
+
+And here the first correction: the enormous figures in circulation are
+\emph{resource values at an assumed price\idx{price per kilogram}}, not extraction capital\idx{capital cost} costs.
+The 1990s primary sources costed three things --- the transport of the
+plant, the operating\idx{operating cost} cost of the operation, and the value of the resource
+produced --- and the third is the one that got quoted as if it were the
+first.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{What the 1990s primary studies costed. The last column is the
+source of the figure.}
+\label{tab:1990s}
+\begin{tabularx}{\textwidth}{@{}L{0.40\textwidth}L{0.34\textwidth}L{0.14\textwidth}@{}}
+\toprule
+\textbf{Item} & \textbf{Figure} & \textbf{Source} \\
+\midrule
+Maximum launch mass per miner & $<150\,\mathrm{t}$ & NASA 1990 \\
+Transport of a 25\,t/yr mining system & "well under \$30 billion" & NASA 1990 \\
+Operating cost of the lunar operation & "well under \$1 billion per year" & NASA 1990 \\
+Implied fuel cost at \$1,000/g & 9.18 mills/kWh & NASA 1990 \\
+Resource value at \$1,000--2,000 per gram & $\text{\$}10\times10^{3}$--$\text{\$}10\times10^{6}$ trillion & 1990s studies \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Note that \$1,000 per \emph{gram} is \$1 million per kilogram. The
+transport figure implies \$1,000 per kilogram to the surface, which is the
+assumption that Chapter~\ref{ch:cost} will hold against the actual
+delivery price.
+
+\section{What the 1990s studies did not cost}
+
+Three omissions, each of which matters.
+
+\subsection{They did not cost the yield, because they did not distinguish
+it from the design}
+
+The Mark\idx{Mark II miner} II design produces 33\,kg of helium-3 a year from an 18-tonne
+unit (Kulcinski and others, 1996). That is a yield of
+$1.83\times10^{-3}$\,kg per kilogram of landed mass per year.
+
+A modern excavator design, reported in 2026, yields \textbf{25 to 30
+grams} of helium-3 per year per unit --- roughly a thousand times less
+(Belfer Center, 2026).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig_yield_gap.pdf}
+  \caption{The yield gap. The 1996 Mark II design and the 2026 modern
+  excavator differ by about three orders of magnitude in helium-3 produced
+  per unit of landed hardware per year, and nothing in the public record
+  reconciles them.}
+  \label{fig:yieldgap}
+\end{figure}
+
+Figure~\ref{fig:yieldgap} is the most consequential figure in the money
+half of this book, and it is the one that is hardest to explain, because the
+two numbers are not obviously describing the same machine.
+
+The 1990s capital cost structure assumes the Mark II figure. The 2026
+per-kilogram extraction cost estimates of \$20 to 100 million assume the
+modern figure. A book chapter that quotes the 1990s capital cost without
+quoting the modern yield is quoting a dead design.
+
+\subsection{They did not cost the landing price, because it did not exist}
+
+The 1990s assumed \$1,000 per kilogram to the lunar surface. The measured
+price from NASA's commercial task orders in 2023 was about \textbf{\$1.2
+million per kilogram} (NASA OIG, IG-24-013), with individual missions
+ranging from about \$538,000 to \$883,000 per kilogram.
+
+That is a factor of 1,200 against the assumption, and it is the single
+largest cost error in the 1990s work.
+
+\subsection{They did not cost the things that are hard}
+
+The things that are hard --- beneficiation of a cohesive powder in vacuum, a
+solar-thermal collector holding a moving bed at 700 degrees, cryogenic
+separation at 5\,K on a world with a fourteen-day night --- are exactly the
+things the 1990s costings were optimistic about, because they were written
+before any of it had been built at scale\idx{scale of the operation}.
+
+\section{The modern economics, computed}
+
+Now the arithmetic, with the modern inputs. The model shipped with this book
+does it; here is what it says.
+
+\section{The in-situ unit at today's prices}
+
+An 18-tonne Mark II-class unit, landed at \$1.2 million per kilogram:
+
+\begin{itemize}
+\item \textbf{Capital:} 18,000\,kg $\times$ \$1.2$\times10^{6}$/kg = \textbf{\$21.6 billion}.
+\item \textbf{Annual revenue:} 33\,kg $\times$ \$18.7 million/kg = \textbf{\$618 million}.
+\item \textbf{Lifetime\idx{lifetime} revenue} over ten years at a 10 percent discount\idx{discount rate} rate: \textbf{\$3.79 billion}.
+\item \textbf{Break-even\idx{break-even} landed mass} at that price: \textbf{about 3.2 tonnes}.
+\end{itemize}
+
+So the plant has to land for less than about three tonnes, or the modern
+delivery price has to fall to about \$160 per kilogram for an 18-tonne unit
+to work.
+
+At the 1990s assumed price of \$3,000 per kilogram, the same unit costs
+\$54 million to land against \$3.79 billion of lifetime revenue --- a
+seventy-fold margin, which is why the case worked on paper in 1993.
+
+\section{The modern unit at today's prices}
+
+Now the 2026 excavator, yielding 25 to 30 grams a year:
+
+\begin{itemize}
+\item \textbf{Annual revenue:} 0.025\,kg $\times$ \$18.7 million/kg = \textbf{\$468,000}.
+\item \textbf{Lifetime revenue} over ten years: \textbf{\$2.87 million}.
+\item \textbf{Break-even landed mass:} \textbf{about 2.4 kilograms}.
+\end{itemize}
+
+A machine that has to land for less than about two and a half kilograms is
+not a lunar mining machine. It is a small rover with a gas retort on it.
+
+\section{What this means}
+
+The gap between the two designs is not a factor that engineering closes. It
+is a factor that determines whether the concept is a power plant, a pilot
+demonstration, or a curiosity.
+
+\begin{quote}
+\small
+The Mark II class of design is \emph{capital-intensive and plausible}: at
+1990s launch prices it worked, and at today's prices it is three tonnes
+away from working. The modern class of design is \emph{light and marginal}:
+it could land today, and it cannot pay for itself.
+\end{quote}
+
+Neither of those is \emph{impossible}. Both are far from the popular image,
+in which a machine digs holes and the fuel appears.
+
+\begin{deeper}{Why nobody has reconciled the two numbers}
+It would be easy to assume that the modern figure is an error, or a
+different unit of measurement, or a deliberately pessimistic presentation by
+an organisation arguing against lunar mining. The corpus does not say.
+
+What can be said is that the two numbers describe different things. The
+Mark II is a \emph{mining} design: 1,630 tonnes excavated per hour, 556
+tonnes heated, 5 million tonnes a year, advancing 23\,m/hr behind a
+one-square-kilometre footprint. It is a machine that moves a great deal of
+soil quickly and takes what it needs from the flow.
+
+A design yielding 25 grams a year is not that machine. It is either a
+different kind of machine --- a bench-scale extractor, a proof of concept
+with a small footprint, an apparatus for a specific deposit rather than a
+general mine --- or it is a Mark II whose yield has been re-estimated
+downwards for reasons that have not been published.
+
+The consequence for a book is the same as the consequence for a business
+plan. \textbf{You cannot cost the project until you know which machine you
+are costing}, and the public record currently contains two machines, three
+orders of magnitude apart, with no published reconciliation.
+
+This is the sort of gap that a book about this subject should spend a
+chapter on rather than a footnote, and this one does.
+\end{deeper}
+
+\begin{keytakeaways}
+\item The 1990s studies costed the plant's transport and operating cost.
+The \emph{trillions} figures in circulation are resource values at an assumed
+price, not extraction capital costs.
+\item They costed transport at \$1,000 per kilogram to the surface. The
+measured 2023 commercial delivery price is about \$1.2 million per kilogram
+--- a factor of 1,200 against the assumption.
+\item The Mark II design yields 33\,kg of helium-3 a year from 18 tonnes
+of hardware\idx{landed hardware}. A 2026 excavator design yields 25 to 30\,g. The gap is about
+three orders of magnitude and nothing in the public record reconciles it.
+\item At today's landing price, an 18-tonne Mark II-class unit costs
+\$21.6 billion to land and would need to land for less than about 3.2
+tonnes to work.
+\item At today's landing price, a modern 25\,g-per-year unit has to land
+for less than about 2.4\,kg to break even, which is not a mining machine.
+\item At the 1990s assumed price the same 18-tonne unit had a
+seventy-fold margin. That is why the case worked on paper.
+\item You cannot cost this project until you know which machine you are
+costing, and the public record contains two.
+\end{keytakeaways}
+
+\begin{commonmyths}
+\item \textbf{"Extraction plants cost trillions."} No primary source
+costs an extraction plant at trillions. The primaries cost transport and
+operations, and separately assign a value to the resource.
+\item \textbf{"Launch costs fell, so the case got better."} Launch costs
+to low Earth orbit fell by a factor of about ten. The price of getting mass
+\emph{to the lunar surface} went from an assumption to a measurement, and
+the measurement is 1,200 times the assumption.
+\item \textbf{"The yield gap must be a units error."} It might be. Nobody
+has published the reconciliation, and the book does not invent one.
+\item \textbf{"A lighter design is always better here."} A lighter design
+at 1,000 times the yield is a better design. A lighter design at the modern
+yield is a demonstration, not a business.
+\end{commonmyths}

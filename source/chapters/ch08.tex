@@ -1,0 +1,176 @@
+% =====================================================================
+%  Chapter 8
+% =====================================================================
+\chapter{Capture, Separation and Storage}
+\label{ch:capture}
+
+Separating helium-3 from a stream of solar-wind volatiles is a hard
+cryogenic\idx{cryogenic separation} problem, and it is worth being clear about why it is hard, because
+the popular account treats it as a detail.
+
+\section{What comes off the bed}
+
+The gas evolved from heated lunar regolith is not a helium-3 stream. It is a
+mixture, and the published release ratios per kilogram of helium-3 are:
+hydrogen 6,100\,kg, water 3,300\,kg, helium-4 3,100\,kg, carbon monoxide
+1,900\,kg, carbon dioxide 1,700\,kg, methane 1,600\,kg and nitrogen
+500\,kg (NASA 1990; Olson 2021).
+
+Two of those are awkward in opposite directions.
+
+\subsection{Hydrogen is a safety problem, not just a separation problem}
+
+Hydrogen at 6,100\,kg per kilogram of product is, in volume terms, an
+enormous quantity of flammable gas, and in vacuum it does not disperse. It
+also diffuses through almost anything, and it is the classic hydrogen-
+embrittlement agent for steels.
+
+This is the reason the primary corpus describes the process as \emph{pyrolysis}
+rather than simply heating. In a pyrolysis step, the gas is deliberately
+burned --- oxidised with the carbon dioxide and carbon monoxide in the
+stream --- so that what leaves the bed is a reduced gas dominated by
+hydrogen and helium rather than by the carbon species. The carbon is
+deposited as a solid in the exchanger and the hydrogen is burnt to water.
+
+\subsection{Water is a product and a problem}
+
+Water at 3,300\,kg per kilogram of helium-3 is the most valuable
+co-product and also the most awkward. It is the reason the Mark II's
+radiator requirement is quoted in the hundreds of square metres per kilogram
+of helium-3 per lunar month: in vacuum, the only way to reject heat\idx{heat exchangers} is to
+radiate it, and the heat has to go somewhere the water vapour does not
+recondense onto.
+
+\section{The separation train}
+
+The primary sources describe the sequence, and it is elegant.
+
+\subsection{Cooling below five kelvin}
+
+Cool the gas below \textbf{5\,K}. At that temperature everything in the
+stream \emph{except} helium condenses --- hydrogen, neon, argon, carbon
+dioxide, water, ammonia, everything --- and the helium remains as a gas. This
+is the single most important step in the plant, and it works because helium's
+boiling point is extraordinarily low: about 4.2\,K at one atmosphere, and
+lower at lower pressure.
+
+\subsection{Superleak separation}
+
+A superleak\idx{superleak separation} is a membrane that passes helium and rejects almost everything
+else. It is the classic laboratory technique for making ultra-high-purity
+helium, and it is what separates the helium-3 from the helium-4 that comes
+with it.
+
+The difficulty is quantitative rather than conceptual. The solar-wind ratio
+is $(4.47\pm0.13)\times10^{-4}$, so to deliver a stream enriched in
+helium-3 at all, the superleak must reject helium-4 with a selectivity high
+enough to matter --- and a superleak that passes helium-3 and helium-4 with
+any discrimination at all will also pass some of the other noble gases that
+condensed alongside. The separation train is a cascade, and the number of
+stages depends on the purity that the end use requires.
+
+For a fuel, the requirement is on the order of a few per cent of helium-3 in
+the delivered stream, which is a relaxation of the laboratory standard by
+orders of magnitude. That is the one piece of good news in this chapter:
+\emph{fuel does not need the purity that a physics experiment does}.
+
+\section{Storage and transport}
+
+Once separated, the helium-3 is a cryogenic liquid, and it has to be stored
+on the surface for months between production and use, and then transported to
+wherever it is going.
+
+\subsection{The cold end}
+
+Helium-3 boils at 4.2\,K at one atmosphere. Storing it as a liquid at
+ambient pressure requires a temperature below that, which in practice means
+a liquid-helium cryostat at around 4.2\,K with the saturation pressure
+handled by a pressure vessel, or a superfluid-hydrogen-temperature
+cryostat. Both are laboratory technologies at industrial scale.
+
+The parasitic heat load is the issue. A cryostat on the lunar surface has one
+advantage over one on Earth: no atmosphere, and therefore no conduction or
+convection heat load. It has one enormous disadvantage, which is the
+fourteen-day night, and the cryostat has to survive it.
+
+\subsection{Scale}
+
+The volumes are small enough to be interesting. One kilogram of helium-3 is
+about 7,432 litres of gas at standard temperature and pressure, and as a
+liquid at 4.2\,K the density is about 125\,kg/m$^3$, so a kilogram is about
+8 litres of liquid. A Mark II's annual output of 33\,kg is therefore a
+cumulative volume of some 264 litres over a year --- a few hundred litres,
+not thousands of cubic metres.
+
+That is worth dwelling on, because it inverts an intuition. The helium-3
+business is not a gas business. It is a very small, very cold, very
+valuable liquid, and the plant is not a chemical plant but a bulk-solids
+plant with a cryogenic tail.
+
+\subsection{What the helium-3 is worth at the other end}
+
+If the product is destined for a fusion plant on Earth, then it must be
+launched. And here the arithmetic from Chapter~\ref{ch:cost} is favourable
+in a way that the regolith arithmetic is not: returning \emph{one kilogram}
+of helium-3 from the Moon costs, at a \$10,000 per kilogram delivery price,
+\textbf{\$10,000} --- which is 0.05 percent of its \$18.7 million per
+kilogram value.
+
+\begin{deeper}{The asymmetry that makes in-situ work}
+This is the cleanest single statement of the whole engineering case, and it
+is worth isolating.
+
+Moving regolith from the Moon to Earth is impossible: it would take 84,700
+tonnes of launch per kilogram of helium-3, and the break-even launch price
+is about \$0.22 per kilogram of regolith, which is three to four orders of
+magnitude below the best launch price ever achieved.
+
+Moving helium-3 from the Moon to Earth is trivial: one kilogram costs
+\$10,000 to deliver and is worth \$18.7 million.
+
+The asymmetry is total. Everything the plant does must happen \emph{before}
+the separation, on the Moon, in the dirt. After separation, the product is
+small enough that Earth can be the customer.
+
+This is why the architecture question in Chapter~\ref{ch:architectures} has
+only one viable answer, and why the interesting engineering is all in the
+soil-handling end.
+\end{deeper}
+
+\begin{keytakeaways}
+\item The evolved gas is a mixture: 6,100\,kg of hydrogen, 3,300\,kg of
+water and 3,100\,kg of helium-4 per kilogram of helium-3, plus the carbon
+species.
+\item Pyrolysis burns the hydrogen and deposits the carbon, so what leaves
+the bed is a reduced gas. In vacuum, hydrogen does not disperse and it
+embrittles steel.
+\item Cooling below 5\,K condenses everything except helium, and a
+superleak membrane then separates helium-3 from helium-4.
+\item Fuel needs far less purity than a physics experiment, which relaxes
+the separation train by orders of magnitude. That is the good news in this
+chapter.
+\item One kilogram of helium-3 is about 7,432\,L of gas, or about 8 litres
+of liquid. This is a small, very cold, very valuable liquid, not a gas
+business.
+\item Returning helium-3 to Earth costs about \$10,000 per kilogram at a
+\$10,000 per kilogram delivery price --- 0.05 percent of its value.
+Delivering the \emph{regolith} would cost about \$221 per kilogram of
+soil. The asymmetry decides the architecture.
+\end{keytakeaways}
+
+\begin{commonmyths}
+\item \textbf{"The separation is a standard industrial process."} The
+individual steps are standard laboratory techniques. Doing them at
+157\,kg/s of a corrosive, abrasive, cohesive powder feed, in vacuum, for
+years, is not.
+\item \textbf{"Helium-3 and helium-4 are easy to separate."} They are
+separated by a membrane that must discriminate two isotopes that differ by
+one neutron, in a stream that also contains neon and argon.
+\item \textbf{"We could just send the whole gas stream to Earth."} You
+could, and it would be cheaper than sending soil, but you would be sending
+water, carbon dioxide, hydrogen and nitrogen to pay for the privilege --- and
+the separation has to happen somewhere regardless.
+\item \textbf{"Storage\idx{cryogenic storage} is easy because it is so small."} Small volumes are
+easy to \emph{handle}; they are not easy to \emph{keep cold} on a world with
+a fourteen-day night.
+\end{commonmyths}

@@ -1,0 +1,156 @@
+% =====================================================================
+%  Chapter 10
+% =====================================================================
+\chapter{The Mass Amplification}
+\label{ch:amplification}
+
+This chapter does one thing: it puts a single number on the screen and then
+follows it everywhere it goes. That number is the mass of regolith that
+must be processed to obtain one kilogram of helium-3.
+
+\section{The number}
+
+Equation~\ref{eq:massamp} in Chapter~\ref{ch:concentration} is
+unremarkable arithmetic:
+
+\begin{equation}
+m_{\text{regolith}} = \frac{1}{C \times 10^{-9}},
+\label{eq:massamp2}
+\end{equation}
+
+with \$C\$ in parts per billion. Across the full measured range of
+concentrations, from 2.4 to 26\,ppb, the answer runs from 417,000 tonnes\idx{regolith per kilogram}
+to 38,500 tonnes per kilogram. The Monte Carlo median is 91,000 tonnes.
+
+Figure~\ref{fig:massamp} shows the ladder again, because it is the single
+most important figure in the book and it should be looked at more than once.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig_mass_amplification.pdf}
+  \caption{Regolith processed per kilogram of helium-3, for every published
+  concentration estimate. The narrowest case in the record still implies
+  38,500 tonnes of soil per kilogram of product.}
+  \label{fig:massamp2}
+\end{figure}
+
+\section{What the number is not}
+
+Three arguments in the popular literature quietly change what the number
+means, and all three should be closed off before the arithmetic continues.
+
+\subsection{It is not a mass that has to be launched}
+
+The regolith stays on the Moon. Equation~\ref{eq:massamp2} is a
+\emph{throughput} requirement, not a logistics requirement. It says the plant
+must excavate and process 91,000 tonnes for every kilogram it delivers.
+
+That is still an enormous number, but it is an enormous number of
+\emph{soil movements}, and soil movements are cheap compared to launch
+movements. The Mark II moves 5 million tonnes a year with an 18-tonne
+machine.
+
+\subsection{It is not the mass that has to be heated}
+
+If beneficiation works, only a fraction of that mass reaches the furnace.
+The Mark II excavates 1,630 tonnes an hour and heats 556. The number that
+matters for the thermal plant is the heated mass, not the excavated mass,
+and the two differ by a factor of three.
+
+\subsection{It is not the mass that has to be stored}
+
+The product is small. Thirty-three kilograms a year, eight litres of liquid
+per kilogram, and a storage volume in the hundreds of litres over a
+decade.
+
+\section{What the number does control}
+
+It controls three things, and each of them is decisive.
+
+\section{It sets the plant scale}
+
+At the median concentration, a plant delivering one kilogram a year processes
+91,000 tonnes. At the Mark II's 5 million tonnes a year, that is 55
+kilograms a year --- which is within a factor of two of the design yield of
+33\,kg, and the difference is a question of what the actual concentraton is
+on the ground where the trench happens to be.
+
+In other words, \textbf{the Mark II's yield and the mass amplification\idx{mass amplification} are
+the same number seen from two ends}, and they agree to within a factor of
+about 1.7 at the Apollo mean concentration and to within a factor of 1.4 at
+the modelled peak of 24\,ppb. That is not a coincidence; it is the design
+consistent with itself.
+
+\section{It sets the thermal plant size}
+
+The Mark II heats 556 tonnes an hour to deliver 33\,kg a year. The
+collector must supply 12.3\,MW with recuperation. That figure scales with
+the mass heated, and the mass heated scales with the concentration, and the
+concentration is what the site is.
+
+Which produces the site-selection criterion: \textbf{a helium-3 plant's size
+is set by the local concentration, not by the global average}. A site at 24
+ppb needs about half the plant of a site at 11.8\,ppb. This is why
+Equation~\ref{eq:fa jin} and the titanium mapping of the maria are
+operationally important and not merely academic.
+
+\section{It sets the launch mass, once you work backwards}
+
+The requirement is not just a throughput. It is a mass that has to be landed
+before any of that throughput exists, and the landing has to be paid for.
+
+\begin{equation}
+m_{\text{landed}} = \frac{m_{\text{throughput}}}{y},
+\label{eq:landmass}
+\end{equation}
+
+where \$y\$ is the yield per unit of landed mass per year. The Mark II gives
+$y = 33/18000 = 1.83\times10^{-3}$\,kg per kilogram of landed mass per
+year.
+
+Now invert it. What can be landed, and what does it have to deliver? This is
+Chapter~\ref{ch:capital}, and it is the chapter where the modern numbers
+stop being comfortable.
+
+\begin{deeper}{The argument in one paragraph}
+Helium-3 is not scarce. The Moon holds between 220,000 tonnes and 2.6 billion
+tonnes, and the useful fraction of any of those estimates is ordinary for a
+planetary resource. What the resource is not is \emph{concentrated}: at a few
+parts per billion\idx{parts per billion}, the tonnes of soil needed per kilogram of product run to
+five figures. That figure is not a cost --- the soil never leaves the Moon ---
+but it is a throughput, and throughput is a plant size. A plant that must
+move 91,000 tonnes a year to deliver one kilogram is not a small machine, and
+Chapter~\ref{ch:capital} shows that its size, multiplied by the cost of
+landing it, is the number that decides whether any of this is a business.
+\end{deeper}
+
+\begin{keytakeaways}
+\item The mass amplification runs from 38,500 to 417,000 tonnes per
+kilogram of helium-3, with a Monte Carlo median of 91,000 tonnes.
+\item It is a throughput requirement, not a launch requirement, and not a
+mass-heating requirement --- beneficiation removes about two-thirds of the
+mass before the furnace.
+\item It sets the plant scale, and therefore the thermal plant size and the
+landing mass, because yield per unit of landed mass is just the
+amplification read backwards.
+\item The Mark II's design yield and the measured mass amplification agree
+to within a factor of about 1.7 at the Apollo mean concentration. The 1996
+design is internally consistent with the measurements.
+\item A plant's size is set by the \emph{local} concentration, which is
+why the titanium mapping that identifies candidate sites is operationally
+important rather than academic.
+\item The design is consistent with itself. That is a point in its favour,
+and it is also the warning: a consistent 1996 design is not evidence about
+2026 hardware costs.
+\end{keytakeaways}
+
+\begin{commonmyths}
+\item \textbf{"We would have to move 91,000 tonnes to Earth."} No. The
+soil stays. The number is a throughput.
+\item \textbf{"A bigger plant is just more of the same."} A bigger plant
+is a bigger thing to land, and the landing is priced per kilogram. The plant
+scale and the landing mass are the same problem.
+\item \textbf{"Site selection is a detail for later."} The concentration
+at the site sets the throughput, which sets the plant size, which sets the
+landing mass, which is most of the capital cost.
+\end{commonmyths}

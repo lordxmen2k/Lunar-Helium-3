@@ -1,0 +1,231 @@
+% =====================================================================
+%  Chapter 4
+% =====================================================================
+\chapter{The Concentration Problem}
+\label{ch:concentration}
+
+Everything in Chapter~\ref{ch:inventory} rests on one number: how much
+helium-3 there is in a given quantity of lunar soil. This chapter deals with
+that number, because it is the one that is most often quoted and most often
+wrong.
+
+\section{The measurement}
+
+The concentration\idx{concentration} of helium-3 in returned lunar regolith has been measured
+repeatedly, and the measurements are consistent.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Measured helium-3 concentrations in returned lunar regolith. All
+figures are parts per billion by mass.}
+\label{tab:concentration}
+\begin{tabularx}{\textwidth}{@{}L{0.34\textwidth}L{0.44\textwidth}r@{}}
+\toprule
+\textbf{Source} & \textbf{Sample\idx{Apollo samples}} & \textbf{ppb} \\
+\midrule
+USGS Circular 1507 (2023) & Apollo samples, full range & 2.4--26 \\
+Olson (2021) & Apollo 11 bulk sample 10084, mean & 11.8 \\
+Olson (2021) & same sample, range & 9.22--17.9 \\
+Olson (2021) & design value for the miner concept & 10 \\
+Li and Wittenberg (1993) & effective value after losses & 7.1 \\
+Crawford (2014) & global average across returned samples & 4.2 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Three things stand out.
+
+\subsection{The global average is four parts per billion}
+
+The 4.2\,ppb global average (Crawford 2014) is the number to use for
+planning a global operation, and it is a factor of three below the Apollo 11
+bulk-sample mean. The samples were taken in the maria, which are the
+\emph{good} ground for helium-3, because they are titanium-rich and
+mature. A rover that landed in a highland anorthosite would find a very
+different number.
+
+\subsection{The spread within one sample is a factor of two}
+
+The Apollo 11 bulk sample ranged from 9.22 to 17.9\,ppb across its
+subsamples. That is a factor of two within a single sample from a single
+site. The spatial and vertical heterogeneity of the resource is not a
+second-order effect; it is comparable to the difference between a good site
+and a bad one.
+
+\subsection{There is a modelling relationship, and it is useful}
+
+Fa and Jin (2007) give a formula for concentration in terms of the soil's
+titanium\idx{titanium oxide} dioxide content, its maturity\idx{regolith maturity} and the solar-wind fluence:
+
+\begin{equation}
+C[\mathrm{ppb}] = 0.56\,S(\mathrm{TiO_2})\,
+\left(\frac{F}{OMAT}\right) + 1.62,
+\label{eq:fa jin}
+\end{equation}
+
+where \$S\$ is the titanium dioxide weight fraction, \$F\$ is the fluence and
+\$OMAT\$ is the maturity index. The intercept, 1.62\,ppb, is the contribution
+that does not scale with the solar wind --- the indigenous component that no
+extraction process can reach.
+
+Equation~\ref{eq:fa jin} has a practical use. Given an orbital titanium
+map, a maturity map and a fluence model, it produces a concentration map over
+the whole Moon. That map is the input to a siting decision, and it is how
+Grimaldi, Riccioli and Mare Moscoviense come to be named as candidate
+sites: the model puts the peak above 20\,ppb over roughly two million
+square kilometres of the titanium-rich maria.
+
+The model is also the whole basis of the risk. Every one of its inputs is
+remote-sensing-derived, and none of them has been checked against a
+ground measurement of helium-3.
+
+\section{Where the popular figure comes from}
+
+Figure~\ref{fig:concentration} shows the ladder.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig_concentration.pdf}
+  \caption{The concentration ladder. The familiar \emph{40\,ppm} figure is
+  the total helium content of mare soil, not the helium-3 content; the
+  helium-3 is at parts per billion. The single most consequential error in
+  the popular account is the confusion between the two.}
+  \label{fig:concentration}
+\end{figure}
+
+The confusion is easy to understand and it has been made by serious people.
+Solar-wind helium is implanted into the regolith at a few tens of nanometres
+depth and is retained with a particular efficiency. The total amount of
+helium in a mature mare soil is genuinely in the range of 5 to 50\,ppm\idx{the 40 ppm claim}, and
+in the ilmenite-rich high-titanium material it reaches 180\,ppm
+(Ehrenberg and others, 1972). Those numbers are right.
+
+What is wrong is applying them to helium-3. The solar wind is
+$(4.47\pm0.13)\times10^{-4}$ helium-3 by number relative to helium-4
+(Heber, Baur and Wieler, 2003). Multiply the total helium\idx{total helium} content by that
+ratio and the answer comes out in the parts per billion\idx{parts per billion}.
+
+A reader who carries the two figures in the same mental slot will make every
+downstream calculation wrong by four orders of magnitude. That is not a
+presentational quibble. It is the difference between a kilogram of regolith
+and a hundred thousand tonnes of it.
+
+\section{The Monte Carlo}
+
+The estimates in Table~\ref{tab:concentration} and Chapter~\ref{ch:inventory}
+are a set of independent readings of the same underlying quantity, made with
+different instruments and different assumptions. The natural way to combine
+them is not to average them but to sample over them.
+
+The model shipped with this book does that. It draws the inventory and the
+concentration independently from log-normal distributions fitted through the
+published sets, and propagates them. The result, over 20,000 samples:
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Monte Carlo over the published inventory and concentration
+estimates, 20,000 samples, seed 20261202. The spread is inherited from the
+inputs, not produced by the sampling.}
+\label{tab:mc}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Quantity} & \textbf{5th percentile} & \textbf{Median} & \textbf{95th percentile} \\
+\midrule
+Inventory (kg) & $1.71\times10^{8}$ & $6.94\times10^{8}$ & $2.80\times10^{9}$ \\
+Concentration (ppb) & 3.15 & 10.95 & 39.19 \\
+Regolith per kg He-3 (t) & 25,519 & 91,330 & 317,743 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The median regolith requirement of about 91,000 tonnes per kilogram sits
+between the value implied by the Apollo 11 mean (85,000 tonnes) and the
+value implied by the global average (240,000 tonnes), which is what one
+would expect and is a useful check on the sampler.
+
+\begin{deeper}{What the Monte Carlo cannot do}
+The sampler has one job: to show that the uncertainty in the resource is
+dominated by the inputs rather than by anything a better calculation would
+fix. It succeeds at that, and it should not be asked for more.
+
+It cannot narrow the spread, because the spread is the honest width of the
+published record. It cannot tell you the concentration at a specific site,
+because no site has been sampled. And it cannot be used to compute a
+probability of commercial success, because the thing that decides
+commercial success is not the resource; it is the market, and the market is
+not a random variable.
+
+What it does establish is that a business case resting on the upper
+percentile of the inventory, or on the upper percentile of the
+concentration, or on both, is a business case resting on the least likely
+combination of published estimates, and that the resulting cost estimate is
+optimistic by a factor that can be computed rather than guessed.
+\end{deeper}
+
+\section{The mass amplification, which is the number that matters}
+
+Combining the concentration with the requirement of one kilogram of product
+gives the figure that governs everything in Part III:
+
+\begin{equation}
+m_{\text{regolith}} = \frac{1}{C \times 10^{-9}}
+\label{eq:massamp}
+\end{equation}
+
+where \$C\$ is the concentration in parts per billion.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig_mass_amplification.pdf}
+  \caption{Regolith that must be processed per kilogram of helium-3, for
+  every published concentration estimate. Even the most optimistic
+  measurement in the record implies 38,000 tonnes of soil per kilogram of
+  product.}
+  \label{fig:massamp}
+\end{figure}
+
+Figure~\ref{fig:massamp} shows the result. The range is from 38,000 tonnes
+at the high end of the measured concentration to 417,000 tonnes at the low
+end, and the median from the Monte Carlo is 91,000.
+
+This is the number to carry through the rest of the book. It is worth
+pausing on what it means physically: a lunar mining operation producing one
+kilogram of helium-3 has to move, sieve, heat and dispose of a quantity of
+soil comparable to a small mountain, and every kilogram of product is
+accompanied by roughly 3,300\,kg of water, 6,100\,kg of hydrogen and
+3,100\,kg of helium-4 as co-products (NASA 1990; Olson 2021).
+
+\begin{keytakeaways}
+\item Measured helium-3 concentrations are 2.4 to 26\,ppb by mass, with a
+global average of 4.2\,ppb and an Apollo 11 bulk-sample mean of 11.8\,ppb.
+\item The familiar \emph{40\,ppm} figure is total helium, not helium-3.
+Multiplying the total by the solar-wind ratio $(4.47\times10^{-4})$ gives
+the truth.
+\item Concentration varies by a factor of two within a single Apollo sample,
+so spatial heterogeneity is comparable to the difference between good and
+poor sites.
+\item Equation~\ref{eq:fa jin} maps titanium content, maturity and fluence
+onto concentration, and is how candidate sites are chosen --- entirely from
+orbital proxies, never checked against a ground measurement.
+\item The Monte Carlo gives a median of about 91,000 tonnes of regolith per
+kilogram of helium-3, with a 5th-to-95th range of 25,500 to 318,000 tonnes.
+\item Every kilogram of product brings about 3,300\,kg of water and
+6,100\,kg of hydrogen with it.
+\end{keytakeaways}
+
+\begin{commonmyths}
+\item \textbf{"The concentration is 40\,ppm."} That is total helium.
+Helium-3 is three to four orders of magnitude lower.
+\item \textbf{"The samples settle the question."} The samples settle the
+question for the samples. Every one is a near-side, low-latitude mare
+sample, and the operation would happen at a pole.
+\item \textbf{"A Monte Carlo narrows the uncertainty."} It describes it.
+The uncertainty is in the published record and only a measurement on the Moon
+will reduce it.
+\item \textbf{"Higher concentration means proportionally more helium-3."} It
+does, but the number of tonnes of soil moves inversely, so a factor of two in
+concentration is a factor of two in plant scale --- and the plant scale is
+what the economics in Part III are about.
+\end{commonmyths}

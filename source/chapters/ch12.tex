@@ -1,0 +1,204 @@
+% =====================================================================
+%  Chapter 12
+% =====================================================================
+\chapter{Delivered Cost per Kilogram}
+\label{ch:cost}
+
+This chapter assembles the budget the owner of the project asked for: the
+complete chain\idx{the cost chain} from a kilogram of helium-3 in the ground to a kilogram of
+helium-3 delivered\idx{delivered cost per kilogram}, with every assumption visible.
+
+\section{The chain}
+
+There are six terms, and they multiply rather than add.
+
+\begin{enumerate}
+\item \textbf{Mass amplification.} Tonnes of regolith per kilogram of
+product: 38,500 to 417,000, median 91,000.
+\item \textbf{Beneficiation enrichment.} The fraction of that mass
+reaching the furnace: about one third in the Mark design. Enrichment ratio:
+unmeasured.
+\item \textbf{Energy.} Heat to drive the process: about 5.2\,GWh per
+kilogram of product with recuperation.
+\item \textbf{Plant mass.} The hardware that has to be landed to deliver
+the throughput: 18\,t per unit at the 1996 design.
+\item \textbf{Landing price.} \$1.2 million per kilogram to the lunar
+surface in 2023; \$3,000 per kilogram assumed in 1990.
+\item \textbf{Product.} 33\,kg per unit per year, over a ten-year life.
+\end{enumerate}
+
+\section{The budget, with the modern prices}
+
+The model shipped with this book computes this directly, and the numbers are
+worth stating plainly because they are not what a reader expects.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{The delivered cost of a kilogram of helium-3 under three landing
+assumptions, using the Mark II reference design. The capital term dominates
+and moves with the landing price; the energy term is negligible by
+comparison.}
+\label{tab:budget}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Term} & \textbf{1990 price} & \textbf{Target} & \textbf{2023 CLPS} \\
+ & (\$3,000/kg) & (\$1,000/kg) & (\$1.2M/kg) \\
+\midrule
+Landed plant mass & 18\,t & 18\,t & 18\,t \\
+Capital cost & \$54\,M & \$18\,M & \$21.6\,B \\
+Lifetime product & 330\,kg & 330\,kg & 330\,kg \\
+\rowcolor{panel}
+Capital per kg of product & \$164\,k & \$55\,k & \$65\,M \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Read the last row twice.
+
+At the 1990s assumption of \$3,000 per kilogram to the surface, the capital
+cost of a kilogram of helium-3 is about \$164,000 --- against a helium-3
+price of \$18.7 million. The plant costs about 0.9 percent of the revenue\idx{revenue}.
+The 1990s case worked.
+
+At the 2023 commercial delivery price of \$1.2 million per kilogram, the
+capital cost of a kilogram of helium-3 is about \$65 million --- against
+the same \$18.7 million price. The plant costs about \textbf{three and a
+half times the revenue}. The case does not work, and it does not work by a
+factor that can be closed by better engineering.
+
+\section{What that means for the buyer}
+
+A buyer does not pay \$18.7 million per kilogram for fuel. The current
+research-grade price is a scarcity price for litre quantities. Even at the
+1990s base case of \$1 million per kilogram, the capital cost above consumes
+\$55,000 to \$65,000 of every kilogram, and the delivered fuel cost would
+be well above the cost of D-T fuel, which breeds its own tritium on site
+from lithium and therefore carries almost no fuel cost at all.
+
+\section{The crossover}
+
+The economically interesting number is the one at which D-T and D-He-3
+compete on fuel cost, and the primary literature puts it at \$2.5 to \$3.5
+million per kilogram (Li and Wittenberg, 1993).
+
+At \$3 million per kilogram, a 1\,GWe fusion plant consumes about 134\,kg
+of helium-3 a year at 40 percent net efficiency, and the fuel bill is about
+\$403 million a year, or about 4.6 cents per kilowatt-hour. For a plant
+whose capital cost is in the billions, a fuel bill of 4.6 cents per kilowatt-hour
+is not the binding constraint. The binding constraint is the capital cost of
+the plant that produces the fuel, and that is a lunar mining problem.
+
+\section{The three architectures, costed}
+
+Let us put all three side by side, because the asymmetry is the whole point.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Cost per kilogram of helium-3 delivered, by architecture, at the
+Apollo 11 mean concentration of 11.8\,ppb. The Earth-return rows are dead
+at any launch price; the in-situ row is capital-limited.}
+\label{tab:threeways}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Architecture} & \textbf{Falcon 9} & \textbf{Starship} & \textbf{CLPS 2023} \\
+ & (\$6,868/kg) & (\$100/kg) & (\$1.2M/kg) \\
+\midrule
+Raw regolith to Earth & $\text{\$}5.8\times10^{8}$ & $\text{\$}8.5\times10^{6}$ & $\text{\$}1.0\times10^{11}$ \\
+\rowcolor{panel}
+Concentrate to Earth & $\text{\$}5.8\times10^{6}$ & $\text{\$}8.5\times10^{4}$ & $\text{\$}1.0\times10^{9}$ \\
+In situ, Mark II & --- & --- & \$65\,000{,}000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The concentrate row assumes an enrichment factor of 100, which --- as
+Chapter~\ref{ch:beneficiate} says --- no published source establishes. It is
+shown because it is the strongest possible version of the argument that
+survives, and it is still three orders of magnitude away from the in-situ
+row.
+
+\section{Where the money actually is}
+
+Three observations, and they are the commercial content of this chapter.
+
+\subsection{The co-products may be the business}
+
+Per kilogram of helium-3 the Mark II design produces 3,300\,kg of water. A
+unit producing 33\,kg of helium-3 a year produces 109\,tonnes of water a
+year.
+
+Chapter~\ref{ch:market} shows that the entire global helium-3 market is
+about 1.5\,kg a year. Meanwhile a lunar base camp's propellant and life
+support needs are measured in \emph{tonnes}. The plant that is uneconomic as
+a helium-3 mine is, on the same mass flow, a water plant of some
+considerable size.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig_coproducts.pdf}
+  \caption{The co-products released per kilogram of helium-3 by the Mark II
+  design, on a logarithmic scale. Water and hydrogen dominate the mass. The
+  helium-3 itself is not on this chart, because at one kilogram it would be
+  invisible beside them.}
+  \label{fig:coproducts}
+\end{figure}
+This is not a cute argument. It is how the primary studies framed it ---
+Olson's concept paper is explicitly about \emph{ISRU synergies} --- and it
+is the most likely way a first lunar extraction unit would actually be
+financed.
+
+\subsection{The demonstration is worth more than the product}
+
+A pilot that demonstrates 66\,kg of helium-3 over a year is worth more as
+a \emph{proof} than as a fuel supply. Nobody is buying 66\,kg. The
+commercial value of a demonstration is the value of the de-risking it
+provides to the next party, and that value is real even though the product
+is not.
+
+\subsection{The buyer is a research laboratory, not a power station}
+
+The people who buy helium-3 today buy litres. They are running neutron
+detectors, dilution refrigerators, polarised-nucleus magnetic resonance
+experiments and quantum-computing cryostats, and they pay \$2,000 to
+\$2,500 per litre because there is no alternative.
+
+A lunar operation that produced a few hundred kilograms a year would be
+supplying a market measured in kilograms, at a price that would fall as
+supply rose, into a market with no elastic demand and no fusion plant at
+the end of it.
+
+\begin{keytakeaways}
+\item The budget\idx{cost budget} multiplies: mass amplification, enrichment, energy, plant
+mass, landing price, product.
+\item At the 1990s assumed landing price the capital cost of a kilogram of
+helium-3 is about \$164,000 --- about 0.9 percent of the product's price.
+That is why the case worked.
+\item At the 2023 commercial landing price the same calculation gives about
+\$65 million per kilogram --- about three and a half times the product's
+price. The case does not work.
+\item At the D-T crossover\idx{crossover price} of \$2.5 to \$3.5 million per kilogram, the
+fuel bill of a 1\,GWe plant is about 4.6 cents per kilowatt-hour. Fuel
+cost is not the binding constraint; the mining plant's capital cost is.
+\item Of the three architectures, only in-situ processing is not excluded by
+arithmetic, and it is capital-limited rather than excluded.
+\item The co-products --- 3,300\,kg of water per kilogram of helium-3 ---
+may be worth more than the product, and a demonstration may be worth more
+than either.
+\end{keytakeaways}
+
+\begin{commonmyths}
+\item \textbf{"Delivery is the expensive part."} Delivery of the product is
+0.05 percent of its value. Delivery of the plant is most of the cost.
+\item \textbf{"If the price were higher it would work."} At any price
+above about \$1.5 million per kilogram the in-situ Mark II clears, and the
+price is set by a 1.5\,kg-per-year research market.
+\item \textbf{"The concentrate option is the answer."} It is the best
+version of an architecture\idx{costed architectures} that the arithmetic excludes, and it rests on an
+enrichment ratio nobody has measured.
+\item \textbf{"Fusion would make helium-3 valuable."} Fusion would make it
+\emph{needed}, at about 134\,kg a year for a gigawatt. That is a real
+market --- and it is thirty years away, and it needs the fuel at a
+thousandth of today's quoted price.
+\end{commonmyths}

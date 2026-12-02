@@ -1,0 +1,12 @@
+{
+  "requests": [
+    {
+      "aspect_ratio": "2:3",
+      "area": "4K",
+      "n": 1,
+      "output_format": "jpeg",
+      "output_file": "cover_art",
+      "prompt": "Art deco poster artwork, 1920s atomic-age streamline moderne, geometric and strongly symmetrical. A lunar regolith extraction plant on the Moon: a low angular processing platform on the left, a vast field of flat rectangular heliostat mirrors for solar-thermal heating stretching to the horizon on the right, a deep straight trench cut across the regolith in the foreground, and a small six-wheeled rover working beside the trench. A large low sun sits on the horizon behind the mirror field, rendered as a set of concentric geometric rays. The lunar surface is rendered as clean layered chevrons and stepped ziggurat terraces in bone white, deep charcoal and a single burnt-gold accent, with long hard-edged shadows. Fine engraved linework, flat colour fields, symmetrical composition, wide empty sky in the upper third for typography. No text, no lettering, no numbers, no logos, no badges, no watermark, no signatures, no people, no border or frame."
+    }
+  ]
+}

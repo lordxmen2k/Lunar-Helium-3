@@ -1,0 +1,222 @@
+% =====================================================================
+%  Chapter 7
+% =====================================================================
+\chapter{Getting It Out}
+\label{ch:release}
+
+At some point the regolith has to be heated, and the behaviour of the trapped
+gases as the temperature\idx{release temperature} rises is what determines the design of the thermal
+plant. This chapter is about that behaviour, because it is measured --- from
+returned samples, on the ground, in the 1970s and again in the 1980s --- and
+because it is the most reliable part of the entire engineering corpus.
+
+\section{The Apollo bench work}
+
+No helium-3 extraction experiment was ever flown. Everything known about
+releasing the gas comes from heating returned lunar soil in vacuum
+furnaces on Earth, and the corpus is small and careful.
+
+\subsection{Step-wise vacuum heating}
+
+Pepin and others (1970) heated Apollo 11 sample 10086 in steps under vacuum
+and measured the gas evolved at each step. The results that matter:
+
+\begin{itemize}
+\item Helium-3 evolution begins above roughly \textbf{200\,degrees Celsius}.
+\item \textbf{50 percent} of the helium-3 is released by \textbf{500\,degrees}.
+\item \textbf{75 percent} is removed by \textbf{600\,degrees}.
+\item \textbf{86 percent} of the helium-3, and 84 percent of the hydrogen\idx{hydrogen},
+is released by \textbf{700\,degrees}.
+\item \textbf{95 percent} is released by \textbf{800\,degrees} (Olson 2021,
+reporting Apollo sample 10084).
+\end{itemize}
+
+\subsection{Continuous heating}
+
+Gibson and Johnson (1971) ran a continuous-heating version and found the
+same qualitative picture with a different detail worth having: the gases do
+not all come out at the same temperature. Hydrogen and helium are evolved
+from about 200\,degrees; carbon monoxide\idx{carbon monoxide} and nickel follow between 600 and
+1,200\,degrees; carbon dioxide between 700 and 1,300\,degrees; and hydrogen
+sulfide and sulfur dioxide between 800 and 900\,degrees.
+
+That ordering is an engineering gift, because it means a plant can be
+\emph{selective}. Run the bed\idx{moving bed} to 500 degrees and collect helium and
+hydrogen; run it to 700 and collect the carbon monoxide and carbon dioxide
+as well, in a second pass. Each stage has a hotter radiator and a colder
+one, and the heat that leaves one stage is the heat that enters the next.
+
+\subsection{Pyrolysis and the other routes}
+
+Camer and others (1987) did vacuum pyrolysis\idx{pyrolysis} at \textbf{900\,degrees for
+three minutes}. Meek and others (1986, 1987) investigated
+\textbf{microwave sintering} of simulants at \textbf{2.45\,GHz} --- and
+the interest in it is obvious: microwaves heat from the inside out, which for
+a powder bed means the thermal gradient is the wrong way round and the
+material does not need to be conveyed through a hot zone at all.
+
+\section{Design point}
+
+The design point that the primary sources converge on is \textbf{600 to 700
+degrees Celsius} (NASA 1990). The Mark-series miner heats its beneficiated
+fraction to 700\,degrees from an inlet of 30 degrees, with 85 percent heat
+recuperation\idx{recuperation} between the hot product and the cold feed.
+
+Why 700 and not 500, if 500 releases half the helium? Three reasons.
+
+The first is throughput. A plant that stops at 500 degrees has to process
+more material to get the same helium, and the cost of a plant is very
+roughly proportional to the mass it heats. Halving the temperature and
+doubling the throughput is a bad trade.
+
+The second is that the second and third passes collect the co-products,
+which per Chapter~\ref{ch:excavation} are worth more than the helium-3
+itself in water terms.
+
+The third is simply margin: 700 degrees gives 86 percent release\idx{gas release curve} rather than
+50 percent, and a plant designed for 86 percent does not have to be
+re-designed.
+
+\section{The energy, stated properly}
+
+The specific heat capacity of lunar regolith is not a single number, because
+it is a function of temperature. An independent measurement by differential
+scanning calorimetry on Apollo 17 sample 70161 gives
+$0.573\pm0.018$\,J\,g$^{-1}$\,K$^{-1}$ at 210\,K, rising to
+$0.814\pm0.024$ at 366\,K. The Mark-series design implies a design value
+of about 0.78\,kJ\,kg$^{-1}$\,K$^{-1}$, which sits comfortably inside
+that range.
+
+The energy to heat a tonne of regolith from 30 to 700 degrees is therefore
+
+\begin{equation}
+Q = m\,c_p\,\Delta T = 1000 \times 780 \times 670
+= 5.2\times10^{8}\ \mathrm{J} = 146\ \mathrm{kWh}
+\label{eq:heattonne}
+\end{equation}
+
+per tonne, before any losses.
+
+At the global-average concentration of 4.2\,ppb, a kilogram of helium-3
+requires 238,000 tonnes of regolith, so the gross heating energy is about
+\textbf{34.7\,GWh}. With 85 percent recuperation, the electrical input
+falls to about \textbf{5.2\,GWh}. Against the 163\,GWh of fusion energy
+that the same kilogram of helium-3 would release, that is a payback ratio of
+about \textbf{31 to 1}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig_energy_balance.pdf}
+  \caption{Extraction heat against fusion energy recovered, for three
+  concentrations. With the 85 percent heat recuperation of the Mark-series
+  design the extraction costs a small fraction of what the fuel is worth.
+  The heat is not the constraint.}
+  \label{fig:energybalance}
+\end{figure}
+
+\section{The plant that has to do it}
+
+The Mark-series design solves the thermal problem with a
+\textbf{moving-bed counter-flow heat exchanger} with a \textbf{solar thermal
+heat source}, using staged heat pipes.
+
+The numbers are large, and they are the numbers the book's economics depend
+on. To heat 157\,kg/s of regolith from 30 to 700 degrees with 85 percent
+recuperation, the collector\idx{solar-thermal collector} must supply \textbf{12.3\,MW}. Without
+recuperation it would need \textbf{82\,MW}.
+
+Eighty-two megawatts of solar thermal on the lunar surface is a heliostat\idx{heliostat}
+field of a scale that has been proposed for other purposes and never built.
+Twelve megawatts is a large field but a plausible one. The difference between
+the two is entirely the heat exchanger, and it is the single most valuable
+piece of engineering in the design.
+
+\subsection{Why recuperation matters so much}
+
+The physics is worth stating because it is counter-intuitive. Heating a solid
+to 700 degrees and then dumping that solid is an enormous waste. Recovering
+the heat from the hot product to pre-heat the cold feed is what turns an
+82\,MW problem into a 12.3\,MW one, and the recuperated fraction is
+bounded by the process temperature ratio.
+
+For a feed at 30 degrees and a discharge at 700 degrees, the theoretical
+limit on recuperation is high --- the hot stream can in principle pre-heat
+the cold stream almost to the discharge temperature --- and 85 percent is a
+realistic figure against that limit rather than a heroic one.
+
+The staged heat pipe arrangement is what makes it work. A counter-flow
+exchanger recovers heat at every point along the bed, so the temperature
+difference driving the transfer is small everywhere, which is exactly what
+makes high recuperation possible.
+
+\subsection{What the heat exchanger has to survive}
+
+And here the dust problem of Chapter~\ref{ch:beneficiate} returns, in its
+worst form. The exchanger handles 157\,kg/s of abrasive, cohesive,
+electrostatically charged powder at temperatures from 30 to 700 degrees,
+in vacuum, for years.
+
+The 2021 study on the concept notes a detail that deserves more attention
+than it has received: the Helium Extraction and Acquisition Testbed was
+designed to test exactly this, and the authors report that the regolith was
+\emph{not heated above room temperature} in the reported tests --- the
+helium released corresponded to what would be evolved at 500 degrees, but the
+hardware itself was never run hot. The measurement of \emph{why} the gas
+releases is solid; the measurement of \emph{whether the machine survives
+doing it} has not been made.
+
+\begin{deeper}{Why 500 degrees may be the most interesting number in the
+book}
+If half the helium-3 is released by 500 degrees, and if the gas that comes
+out first is the helium and the hydrogen, then a plant that runs its first
+stage at 500 degrees does most of what matters at a temperature where
+ordinary materials --- including most steels, and certainly including the
+lithium-bearing ceramics used in fusion machines --- would still be
+serviceable.
+
+And there is a second reading of the same physics. The 2021 study observed
+that \emph{agitation alone} released helium corresponding to what would be
+evolved at 500 degrees --- without the soil being heated above room
+temperature at all. If mechanical agitation can do it, then the
+glass-bubble mechanism of Chapter~\ref{ch:beneficiate} and the agitation
+observation of this chapter are the same finding seen twice: the energy in
+a gas bubble is stored in a strained surface, and breaking the surface
+releases it without heating the bulk.
+
+That is the most interesting engineering possibility in the corpus, and it
+points at a plant with no furnace in it. Nobody has designed such a plant.
+\end{deeper}
+
+\begin{keytakeaways}
+\item The release data is measured, from returned samples: helium-3 begins
+to evolve above 200\,degrees, half is released by 500, 75 percent by 600,
+86 percent by 700, and 95 percent by 800.
+\item The design point is 600 to 700 degrees, chosen for throughput, for
+co-product recovery, and for margin.
+\item Heating a tonne of regolith from 30 to 700 degrees costs about
+146\,kWh; at the global-average concentration the gross cost per kilogram of
+helium-3 is 34.7\,GWh and about 5.2\,GWh with recuperation.
+\item The energy payback is about 31 to 1. Heat is not the constraint, and
+a book that treats it as the constraint has misread the physics.
+\item The Mark collector must supply 12.3\,MW with recuperation, or
+82\,MW without. The heat exchanger is the most valuable single component in
+the design.
+\item The gases separate by temperature, so a plant can be staged: helium
+and hydrogen first at 500 degrees, then carbon monoxide and carbon dioxide
+at 700.
+\item The bench hardware has never been run hot, and mechanical agitation
+alone released the gas that 500 degrees would have released.
+\end{keytakeaways}
+
+\begin{commonmyths}
+\item \textbf{"You have to heat it to 1,000 degrees."} The design point is
+700, and 500 releases half the helium. The high temperatures in the corpus
+come from the earliest pyrolysis work.
+\item \textbf{"Heating the regolith is where all the energy goes."} It is
+about 3 percent of the value of the product. The energy goes into moving
+soil.
+\item \textbf{"The gases all come out together."} They come out in a
+temperature order, and the order is exploitable.
+\item \textbf{"The concept has been demonstrated end to end."} The release
+chemistry has. The plant that does it, hot, for years, has not.
+\end{commonmyths}

@@ -1,0 +1,347 @@
+% =====================================================================
+%  Chapter 22
+% =====================================================================
+\chapter{What Would Have to Be True}\label{ch:conditions}
+
+Chapter~\ref{ch:verdict} stated the verdict and, in its second half, the
+conditions attached to it. This chapter takes those conditions apart one
+by one, attaches a status\idx{status of each condition} to each, says what evidence would move it, and
+then does the arithmetic that the verdict rests on: which single number,
+moved by how much, would change the conclusion\idx{the conclusion}. It ends with what would
+\emph{not} change it, which is the part most likely to save a reader
+wasted effort.
+
+\section{The four conditions}
+
+All four are required. Any one of them alone does nothing.
+
+\subsection{Condition one: a fusion plant that buys fuel commercially}
+
+Not a fusion\idx{fusion plant} programme --- a plant, with net electrical output, buying
+helium-3 on a commercial basis and running on a D--\textsuperscript{3}He
+fuel cycle.
+
+\textbf{Status.} No device has demonstrated net electrical energy from
+any fusion fuel, helium-3 included. The most recent milestone of any
+kind is a company announcement from February 2026 claiming a
+privately developed machine had demonstrated measurable D-T fusion and
+reached a plasma temperature of 150 million degrees Celsius (Helion
+2026); that is a plasma milestone in the D-T cycle, a company claim, and
+an independent project tracker records that no Helion machine has yet been
+reported to produce electricity, let alone net electricity
+(Power Inflection 2026). The programmatic position is a fusion pilot plant
+in the 2030s, D-T dominant, with the tritium breeding blanket as the
+critical path (DOE 2026) --- and D-T needs no helium-3 at all. The only
+documented action in the fusion sector involving a helium-3 supply is a
+strategic agreement between TAE Technologies and Black Moon Energy filed
+with the Securities and Exchange Commission on 5 August 2026 (SEC 2026).
+
+\textbf{What would count as evidence.} A device reporting net electrical
+output on a D--\textsuperscript{3}He fuel cycle, published in a peer
+reviewed venue or in a form that an independent party can audit, together
+with a fuel supply agreement at tonne scale rather than litre scale.
+
+\subsection{Condition two: a delivery price of a few hundred thousand dollars a tonne}
+
+\textbf{Status.} The measured commercial price\idx{price as the flipping input} for delivery to the lunar
+surface is about \$1.2 million per kilogram, on 2023 task orders under
+the Commercial Lunar Payload Services programme, and NASA's own earlier
+estimate was \$1 million per kilogram; the audited series has gone the
+wrong way (NASA 2024). The 1990s studies assumed \$3,000 per kilogram
+(NASA 1990). Prices to low Earth orbit are a separate matter and are far
+better: about \$3,246 per kilogram on a dedicated Falcon 9 and about
+\$6,868 on a rideshare, on 2025 list prices. The gap between a
+low-Earth-orbit price of a few thousand dollars and the surface price the
+business needs is the cost of the last, hardest few hundred kilometres,
+and it is not a mining problem.
+
+\textbf{What would count as evidence.} A commercial lunar delivery
+contract priced at or below about \$200 per kilogram to the surface ---
+which is \$200 million a tonne --- with a demonstrated reduction in cost
+per kilogram against the 2023 task-order record rather than an announced
+target.
+
+\subsection{Condition three: a reconciled yield}
+
+\textbf{Status.} The Mark II design produces 33\,kg of helium-3 per
+year from 18\,t of landed hardware (Kulcinski and others 1996). The
+modern excavator design produces 25 to 30 grams per year per unit
+(Belfer Center 2026; Interlune 2026). The two differ by about a factor of a thousand in
+yield\idx{yield as the flipping input} per unit of landed mass, and nothing in the public record reconciles
+them. The gap is plotted in \figref{fig:yieldgap}. The reconciliation is not a matter of finding a better number: the
+modern design's regolith throughput is not published, so the two yields
+cannot even be compared per unit of mass. They are two different
+quantities.
+
+\textbf{What would count as evidence.} One design, one set of units:
+throughput in tonnes per hour, regolith grade in parts per billion, and
+helium-3 recovered in kilograms per year, all from the same source, with
+the recovery fraction from heating stated. A bench campaign on returned
+soil would also serve, because it measures the recovery fraction directly
+--- and the recovery fraction is the number that turns a throughput into a
+yield.
+
+\subsection{Condition four, or a different product entirely}
+
+\textbf{Status.} The co-products are large and have a local buyer. Per
+kilogram of helium-3 the process liberates 3,300\,kg of water and
+6,100\,kg of hydrogen (NASA 1990; Olson 2021), and a fleet of eight
+Mark II miners would deliver about 1,700 tonnes of liquid hydrogen
+alongside 262\,kg of helium-3 (Kornuta and others 2020). Lunar-made
+propellant is put at about \$500 per kilogram at the surface against
+roughly \$36,000 per kilogram delivered from Earth, in NASA's 2018
+commercial lunar propellant architecture study. The
+causality runs the wrong way for a helium-3 business case: the propellant
+is worth more, and the propellant does not need the helium-3.
+
+\textbf{What would count as evidence.} A signed offtake for
+lunar-manufactured propellant at a price that covers the capital, and a
+demonstration that delivers the propellant --- not the helium-3 --- to
+someone who wants it.
+
+\section{Which single input, moved by how much, flips the conclusion}
+
+This is the arithmetic the verdict rests on, and it is worth doing
+explicitly because the answer is sharper than the verdict suggests.
+
+Take the Mark II reference machine --- 18\,t of landed hardware,
+33\,kg of helium-3 per year --- landed at the measured 2023 surface price
+of \$1.2 million per kilogram, and sell the product at the 2025 research
+price of \$18.7 million per kilogram. The capital cost is
+
+\[
+  C = 18{,}000\ \mathrm{kg} \times \text{\$}1.2\times10^{6}\ \mathrm{kg^{-1}}
+    = \text{\$}2.16\times10^{10} .
+\]
+
+The revenue is 33\,kg per year at 1.87 times ten to the seven dollars per
+kilogram, or \$617 million a year. Capitalised over a ten-year life at a ten
+per cent discount rate, with an annuity factor of 6.1446, that is
+
+\[
+  R = \text{\$}6.17\times10^{8} \times 6.1446 = \text{\$}3.79\times10^{9} .
+\]
+
+The machine is short by a factor of
+
+\[
+  \frac{C}{R} = \frac{2.16\times10^{10}}{3.79\times10^{9}}
+    = 5.70 .
+\]
+
+Now the useful part. The model is linear in each of the three quantities
+involved, so the deficit factor of 5.70 can be closed in three
+mathematically equivalent ways, and \emph{exactly one of them} has to
+move. \tabref{tab:flips} states the three.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{The three ways to close the 5.70 deficit, and the status of the
+lever in each case.}
+\label{tab:flips}
+\begin{tabular}{p{0.26\textwidth}p{0.26\textwidth}p{0.34\textwidth}}
+\toprule
+\textbf{Lever} & \textbf{Moved by} & \textbf{Status} \\
+\midrule
+Delivered price & \$1.2\,M/kg $\rightarrow$ \$211\,k/kg
+& The only lever that is not hostage to a fusion market --- but the
+audited price series has risen, not fallen (NASA 2024). \\
+Unit yield & 33\,kg/yr $\rightarrow$ 188\,kg/yr
+& Possible, but no evidence at all at present, and the modern design's
+throughput is unpublished. \\
+Helium-3 price & \$18.7\,M/kg $\rightarrow$ \$106\,M/kg
+& Not available: the market is 1.5\,kg a year, and a price that high
+would be set by an industry that does not exist. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The model reports the same result from a different direction. For the
+Mark II at the CLPS price it returns a break-even landed mass of 3,160\,kg
+for an 18-tonne machine --- that is, the unit must land for less than
+3.2\,tonnes --- and a break-even delivered price of \$211 per kilogram.
+For the modern 25-gram-per-year unit it returns a break-even landed mass
+of 2.4\,kilograms. That second number is the sharpest thing the model
+says, and it is not a modelling artefact: at \$1.2 million per kilogram,
+a machine that produces a quarter of a gram of helium-3 a year must land
+for two and a half kilograms.
+
+\begin{deeper}{The deficit factor is the same number three times, and that is the point}
+Three inputs, one factor. That is not a coincidence of the arithmetic; it
+is a statement that the model has one degree of freedom dressed as three.
+
+If the capital term is \(m \lambda\), where \(m\) is the landed mass
+of the unit, \(\lambda\) the delivered price per kilogram of hardware,
+and the capitalised revenue is \(y p a\), where \(y\) is the annual
+yield, \(p\) the price of the product and \(a\) the annuity factor, then
+the deficit is \(m\lambda/(ypa)\), and raising any one of \(m\),
+\(\lambda\) or \(y\) by the same factor reduces it by the same
+factor. The real quantity is not any of the three alone. It is the
+hardware-to-capacity ratio
+
+\[
+  \frac{m}{y} \quad
+  \text{kg of landed hardware per kg of helium-3 per year},
+\]
+
+and against the delivered price it is the product \(\lambda m / y\) that
+has to fall.
+
+For the Mark II, \(m/y = 18{,}000/33 = 545\) kg per (kg/yr). At
+\$1.2 million per kilogram the break-even ratio is about 96 kg per
+(kg/yr). The Mark II is over it by the same factor of 5.70. And the
+modern excavator, if it lands at anything like the Mark II's mass with the
+modern yield, is over it by a factor of about 7,500.
+
+So the engineering target for the whole subject is one sentence: \textbf{at
+\$1.2 million per kilogram to the surface, no more than about 96 kg of
+landed hardware may be spent per kilogram per year of helium-3 capacity.}
+Equivalently, for an 18-tonne machine, the delivered price must fall to
+about \$211 per kilogram. Every other framing of the problem is a
+restatement of that one.
+\end{deeper}
+
+\section{The measurement agenda, ranked by cost per unit of uncertainty removed}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{The five measurements that would move this book, ordered by
+cost per unit of uncertainty removed. The first three need no flight.}
+\label{tab:agenda}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.26\textwidth}
+>{\raggedright\arraybackslash}p{0.67\textwidth}}
+\toprule
+\textbf{Measurement\idx{measurement agenda}} & \textbf{What it settles, and what it costs} \\
+\midrule
+1.\enspace Gas release from returned soil and simulant at low
+temperature, in vacuum & Whether the thermal plant, the 12.3\,MW
+collector and the radiator exist at all --- the largest capital item
+after the landed mass. The glass-bubble route claims the helium is
+released by mechanical milling at ambient temperature (Li and others
+2022), and that claim is untested. \emph{Class: bench.} \\
+2.\enspace Seal, bearing and abrasion tests on returned soil & The wear
+model, and the maintenance allowance built on it. This is the only item
+on the list for which no primary measurement of any kind exists in this
+book's research. \emph{Class: bench.} \\
+3.\enspace Beneficiation of a few tonnes of simulant in vacuum & The
+enrichment ratio, which appears in the cost budget of
+Chapter~\ref{ch:cost} and is established by no published source; and
+the agglomeration and gas permeability of the fines. \emph{Class:
+vacuum facility.} \\
+4.\enspace A lander with a mass spectrometer and a drill, measuring
+helium-3 against depth at one candidate site & The depth profile, which
+is the driver of the twelve-fold inventory spread. All measurements to
+date are of the surface (Killen and others 2023) and the profile is a
+model (Shukla and others 2020). \emph{Class: flight --- a CLPS-class task
+order,
+\$70 to \$120 million for 90 to 150\,kg (NASA 2024).} \\
+5.\enspace Sample return of a few hundred grams from the same site & The
+same physics as rank 4, with better mass spectrometry on the ground. No
+lunar sample of any kind has been returned for helium-3 analysis.
+\emph{Class: flight --- lander plus return vehicle, the most expensive
+item on the list.} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The ordering is not a matter of taste. The three bench items cost a
+fraction of a single flight, and they close uncertainties that no amount
+of modelling can close: whether the furnace is needed, how the wear
+behaves, and what the beneficiation train actually achieves. The two
+flight items buy a better answer to a question that is already well
+posed --- how the concentration varies with depth --- and the lander
+buys most of that for a third of the price of the sample return. The
+benchmark for all of them is that the extraction work of the Apollo era
+was post-return bench work on a few tens of grams of soil (NASA 1989; Li
+and Wittenberg 1993), and that the first genuinely new datum in the
+subject in three decades came from a bench apparatus.
+
+\section{What would not change the conclusion}
+
+It is as important to say what to leave alone.
+
+\textbf{The concentration.} Moving from 2.4 to 26\,ppb changes the
+thermal duty by a factor of 10.8 and the regolith tonnage by the same
+factor, and it leaves the capital term completely untouched in the
+shipped model, because the yield is an input rather than a function of
+the grade (Chapter~\ref{ch:model}). And the physical coupling runs the
+other way: since the plant's throughput is fixed and the product is the
+helium contained in the soil, a lower grade at a fixed plant size means a
+lower yield, which means a higher capital cost per kilogram. The general
+relation is the one to hold: capital cost per kilogram scales inversely
+with yield, yield scales with grade, so capital cost per kilogram scales
+inversely with grade. Halving the concentration doubles the capital cost
+per kilogram of product. The concentration is worth measuring --- but it
+is not the variable that decides the case, and the model would not show it
+even if it were.
+
+\textbf{The fusion timetable.} A ten-year slip in fusion changes when
+the demand arrives. It does not change the factor of 5.70 by one per cent.
+
+\textbf{The co-products.} They may make the operation profitable. They
+do not make it a helium-3 business, and Chapter~\ref{ch:market} is
+about the helium-3 business.
+
+\textbf{A cheaper thermal route.} Replacing the furnace with milling at
+ambient temperature (Li and others 2022) would remove the collector, the
+radiator and the cryogenic plant from the design. It would not remove the
+excavator, the structure or the power system, and the published
+18\,t and 200\,kWe are totals for the machine, not for the thermal
+section alone (Kulcinski and others 1996). The thermal route is not what
+is expensive.
+
+\textbf{A higher terrestrial helium-3 price.} Even a ten-fold rise in the
+research quote leaves the buyer problem untouched: the world market is
+1.5\,kg a year, and a single Mark II-class unit would produce more than
+twenty times the entire current market every year.
+
+\textbf{And the one that does.} Landed hardware per unit of annual
+capacity. Everything else on this list is either already measured, already
+modelled, or irrelevant to the factor of 5.70.
+
+\begin{commonmyths}
+\item \textbf{"A higher helium-3 price fixes it."} It would, at
+\$106 million per kilogram, and no buyer at that price exists: the world
+market is 1.5\,kg a year and the price is set by research willingness to
+pay against substitutes (USGS 2026; GAO 2011).
+\item \textbf{"Finding richer regolith fixes it."} Richer regolith
+raises the yield, and a higher yield reduces the capital cost per
+kilogram. But the deficit is 5.70, and the concentration range spans
+10.8 --- in the wrong direction, because the plant's mass is not the
+variable that costs money.
+\item \textbf{"The landing price is the only thing that matters."} It is
+the only lever that is not hostage to a fusion market, and the audited
+record shows it rising, from a million dollars a kilogram in 2019 to
+1.2 million in 2023 (NASA 2024).
+\item \textbf{"A cheap thermal route would make the business work."} It
+would remove the furnace, the collector and the radiator. It would not
+remove the 18 tonnes that have to be landed, which is what the factor of
+5.70 is about.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item Four conditions are required: a fusion plant buying fuel
+commercially, a delivered price of a few hundred million dollars a tonne
+to the surface, a reconciled unit yield, or a different product entirely.
+\item At the measured \$1.2 million per kilogram, the Mark II is short by
+exactly a factor of 5.70: \$21.6 billion of capital against \$3.79
+billion of capitalised revenue.
+\item Because the model is linear in each input, the factor of 5.70 can
+be closed three ways --- price divided by 5.70, yield multiplied by 5.70,
+or product price multiplied by 5.70 --- and only the first is not hostage
+to a fusion market.
+\item The real degree of freedom is the hardware-to-capacity ratio: at
+\$1.2 million per kilogram, no more than about 96 kg of landed hardware
+per (kg/yr) of helium-3 capacity may be spent. The Mark II spends 545.
+\item Three of the five measurements that would move the subject need no
+flight at all; the lander buys the depth profile, which is the driver of
+the twelve-fold inventory spread, and a sample return buys the same
+physics at several times the price.
+\item The concentration does not decide the case: it changes the thermal
+term by 10.8-fold and, through the yield, makes the capital term worse
+rather than better.
+\item The fusion timetable, the co-products and a cheaper thermal route
+change the timing or the business model, not the 5.70.
+\end{keytakeaways}

@@ -1,0 +1,92 @@
+% =====================================================================
+%  Back cover — Mining Helium-3 on the Moon
+%  Typeset standalone at the 6 x 9 in trim, full bleed.
+% =====================================================================
+\documentclass{article}
+\usepackage[paperwidth=6in,paperheight=9in,margin=0pt]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+
+\setmainfont{Outfit}[
+  UprightFont={Outfit Regular}, BoldFont={Outfit Bold},
+  ItalicFont={Outfit Regular}, ItalicFeatures={FakeSlant=0.20},
+  BoldItalicFont={Outfit Bold}, BoldItalicFeatures={FakeSlant=0.20},
+  Ligatures={TeX}]
+\setsansfont{Outfit}[
+  UprightFont={Outfit Regular}, BoldFont={Outfit Bold},
+  ItalicFont={Outfit Regular}, ItalicFeatures={FakeSlant=0.20},
+  BoldItalicFont={Outfit Bold}, BoldItalicFeatures={FakeSlant=0.20},
+  Ligatures={TeX}]
+\setmonofont{DejaVu Sans Mono}[
+  UprightFont={DejaVu Sans Mono}, BoldFont={DejaVu Sans Mono Bold},
+  Ligatures={TeX}]
+
+\definecolor{ink}{HTML}{0B0E14}
+\definecolor{accent}{HTML}{6FD3E7}
+\definecolor{amber}{HTML}{E8A94E}
+\definecolor{txt}{HTML}{E8ECF2}
+\definecolor{dim}{HTML}{93A0B0}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=south west,inner sep=0] at (current page.south west)
+    {\includegraphics[width=\paperwidth,height=\paperheight]{../figures/cover_back_art.jpg}};
+
+  \node[anchor=south west,inner sep=0,text=accent] at ([xshift=0.55in,yshift=8.34in]current page.south west)
+    {\fontsize{9.2}{11}\selectfont\sffamily\bfseries
+     {\addfontfeatures{LetterSpace=12}MINING HELIUM-3 ON THE MOON}};
+
+  \fill[accent] ([xshift=0.55in,yshift=8.08in]current page.south west)
+         rectangle ([xshift=5.45in,yshift=8.10in]current page.south west);
+
+  \node[anchor=south west,inner sep=0,text=dim] at ([xshift=0.55in,yshift=7.76in]current page.south west)
+    {\fontsize{9.8}{12}\selectfont\sffamily Gerald Enrique Nelson Mc Kenzie};
+
+  \node[anchor=north west,inner sep=0,text=txt,align=left] at ([xshift=0.55in,yshift=7.32in]current page.south west)
+    {\fontsize{8.3}{11.6}\selectfont\sffamily
+     The Moon has helium-3. The claim has been made for thirty-five years,\\
+     and it has never once been checked against a kilogram of the stuff.\[10pt]
+     This book checks it. The concentration is not the tens of parts per\\
+     million that the literature repeats; it is a few parts per billion, and\\
+     the forty parts per million figure is the total helium in the soil. At\\
+     that concentration, one kilogram of fuel means ninety-one thousand\\
+     tonnes of regolith. The market is not millions of tonnes; it is about\\
+     1.5 kilograms a year, at a research-quantity price that no bulk\\
+     commodity has ever carried.\[10pt]
+     The engineering, meanwhile, is real and has been costed. A complete\\
+     lunar helium-3 mining concept exists, with a moving-bed solar-thermal\\
+     heat exchanger, a cryogenic separation train and a published capital\\
+     estimate. It is set out here, in detail, together with the hazards of\\
+     handling a thousand tonnes of abrasive, electrostatically charged dust\\
+     a day in vacuum.\[10pt]
+     \textbf{Twenty-three chapters: the engineering roadmap, the full}
+     \textbf{mass, energy and money budget, and what could kill the plant.} The
+     arithmetic is shipped as source code. Every figure in the book comes
+     from it.\[10pt]
+     The conclusion is not the exciting one. It is the one the numbers\\
+     support.};
+
+  \node[anchor=south west,inner sep=0,text=accent] at ([xshift=0.55in,yshift=2.10in]current page.south west)
+    {\fontsize{6.8}{8}\selectfont\sffamily\bfseries {\addfontfeatures{LetterSpace=18}INSIDE}};
+
+  \node[anchor=north west,inner sep=0,text=txt,align=left] at ([xshift=0.55in,yshift=1.96in]current page.south west)
+    {\fontsize{8.6}{11.8}\selectfont\sffamily
+     I \quad The Resource\\
+     II \quad The Plant\\
+     III \quad The Money\\
+     IV \quad Hazards of the Ground\\
+     V \quad Hazards of the Mission\\
+     VI \quad The Model and the Future};
+
+  \node[anchor=south west,inner sep=0,text=dim,align=left] at ([xshift=0.55in,yshift=0.62in]current page.south west)
+    {\fontsize{8.0}{11.4}\selectfont\sffamily
+     Published under the Apache License, Version 2.0.\\
+     The complete licence text is available at\\
+     www.apache.org/licenses/LICENSE-2.0};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,308 @@
+% =====================================================================
+%  Chapter 15
+% =====================================================================
+\chapter{Regolith as a Working Material}
+\label{ch:regolith}
+
+Every quantity in this book that describes helium-3 --- tonnes of regolith\idx{regolith}
+per kilogram of product, kilowatts of heat, square metres of radiator ---
+is a quantity that describes soil. The soil is not a detail of the problem;
+it is the problem, and it is the part the published design literature has
+treated most loosely. This chapter takes it apart: what the material is,
+what it does to surfaces, why it stops behaving like a powder in vacuum,
+why it sticks to everything, and what its thermal properties do to a
+moving bed.
+
+\section{What regolith actually is}
+
+Lunar regolith is not soil. There is no chemical weathering, no liquid
+water, no organic binder and no hydraulic sorting; there has not been a
+liquid water cycle on the Moon for more than two billion years. What there
+is, is a grinding product. The particles are agglutinates --- what NASA's
+curator glossary calls "comminuted rock, mineral, and glass fragments bonded
+together with glass", characteristically heterogeneous with dark-brown flow
+banding, containing "many vesicles ranging in size from less than a micron
+to 1\,cm and many minute, submicroscopic metallic Fe grains" (NASA 2026).
+That glass bonding and those vesicles are what lock the solar-wind gases
+into the soil. They are also what makes the grains sharp.
+
+The consequence for the mechanical\idx{mechanical properties} design is direct, and it is a classic
+stress criterion: for a dry cohesionless granular material the shear
+strength obeys the Mohr--Coulomb envelope,
+
+\[
+  \tau = c + \sigma_n \tan\phi ,
+\]
+
+where \(\tau\) is the shear stress on the failure plane, \(\sigma_n\) the
+normal stress, \(c\) the cohesion\idx{cohesion} intercept and \(\phi\) the angle of
+internal friction\idx{angle of internal friction}. For lunar regolith \(c\) is very nearly zero: there is
+no binder and no capillary bridge. But \(\phi\) is large, because the
+grains are angular and interlock rather than roll. The material therefore
+will not hold a vertical face \emph{and} will not flow --- two statements
+that are not in tension but the same statement about a medium with no
+cohesion and a high friction angle. In bulk-solids terms it is a very
+high-friction powder, not a free-flowing one.
+
+Its bulk density\idx{bulk density} is about 1,660\,kg\,m$^{-3}$ (Crawford 2014, after
+Carrier and others, 1991): the number to use for the inertial and
+gravitational loads in the plant.
+
+\section{Abrasiveness, and the loop it closes}
+
+Three-body abrasion is the mechanism: a hard, angular, glass-bonded grain\idx{grain size distribution}
+dragged between two surfaces cuts both. Lunar regolith is exceptionally
+good at this, because the population contains no rounded grains at all. The abrasive is not an impurity in the soil; the abrasive
+\emph{is} the soil.
+
+The places it acts in a mining plant are the working faces of the machine:
+bucket edges, screw flights, conveyor belts, pump impellers, valve seats,
+bearing races and every dynamic seal in the product and offgas path. A
+design that treats these as ordinary wear items is wrong, because the wear
+does not leave the system: it generates fresh angular fines, and the fines
+stay in the stream.
+
+And the fines are the product. Grains below 50\,$\mu$m are about 45 per
+cent of the mass of a mature soil and carry about 81 per cent of the
+helium; grains below 100\,$\mu$m are about 63 per cent of the soil and
+carry about 86 per cent (Li and Wittenberg 1993), and about 90 per cent of
+the helium in the Apollo 11 bulk sample 10084 sits in the sub-100\,$\mu$m
+fraction (Olson 2021). The plant is therefore obliged to retain, and to
+concentrate, exactly the fraction of the stream that its own machinery is
+manufacturing. Every gram of wear debris the excavator produces is a gram
+of product-bearing abrasive that goes back into the heat exchanger.
+
+An honest note on the evidence. No published measurement of the abrasivity
+of returned lunar soil --- no scratch-hardness index, no standardised
+abrasion test --- was located for this book, and neither was a study of
+seal or bearing failure caused by lunar dust; Apollo had no seals to fail.
+What \emph{is} documented is that dust control for surface habitats has
+been an identified NASA research gap since 1993 (Kenniss and Harris 1993),
+that it is now a formal requirement rather than a research topic (NASA
+2022), and that the Electrodynamic Dust Shield, the first flight
+demonstration of an active dust-mitigation system, removed regolith from
+multiple surfaces during the Blue Ghost Mission 1 in 2025 (NASA 2025). The
+mechanism is not in doubt. The numbers are absent, and the design has to
+carry a wear allowance without a wear rate.
+
+\begin{deeper}{The wear budget is a mass balance, not a wear rate}
+Because there is no measured abrasion index, the useful discipline is not
+to specify a wear rate but to specify a rule: any wear surface in the
+regolith stream must be replaceable without stopping the plant, and the
+replacement must be scheduled by throughput rather than by calendar.
+
+The reason is that the concentration of angular fines in the stream rises
+monotonically with operating time, because every wear event adds fines and
+nothing removes them. A plant run to a fixed calendar age has a fines
+stream whose character changes with age; a plant run to a fixed tonnage
+has a wear allowance that can be computed as a fraction of throughput.
+That is a small design change with a large effect on the maintenance plan.
+
+It also bounds what a demonstration can show: the interesting question is
+the fines stream after the first few thousand tonnes, which is a question
+about the second year, not the first quarter.
+\end{deeper}
+
+\section{Cohesion: why the fines are not a powder}
+
+In air, a fine powder flows because gravity overwhelms the surface forces
+holding its grains together. In vacuum, with no adsorbed water film and no
+gas to fluidise it, that balance inverts for the fine fraction.
+
+The scaling is simple. The surface force holding a grain of diameter
+\(d\) to its neighbours scales as \(F_s \sim \gamma d^2\), with
+\(\gamma\) a surface energy per unit area; its weight scales as
+\(W \sim \rho g d^3\). The ratio is therefore
+
+\[
+  \frac{F_s}{W} \sim \frac{\gamma}{\rho g d} ,
+\]
+
+which falls as \(1/d\). Using the regolith bulk density of
+1,660\,kg\,m$^{-3}$ (Crawford 2014) and the lunar gravitational
+acceleration of 1.62\,m\,s$^{-2}$, the crossover between the two
+dominations falls at the micrometre scale for any plausible \(\gamma\).
+The grains that carry the helium sit at and below that crossover. In
+vacuum they are not held together by a weak force; they are held together
+by a dominant one.
+
+The primary literature documents this as a design problem, not an
+inference. The 1993 mining study notes that electrostatic separation of
+lunar minerals "requires further research and testing because pristine
+grains of the fine regolith in the lunar environment may tend to
+agglomerate" (Li and Wittenberg 1993). The beneficiation train of the
+reference design contains an electrostatic sizer, and the material it is
+asked to sort is the material most likely to clump.
+
+The engineering consequences run through the whole plant. Bulk density
+becomes history-dependent, because a cohesive bed keeps the packing it was
+given. Hopper discharge stops being reliable at an aperture that would be
+trivial in air. Chutes and screw conveyors need a positive drive rather
+than a gravity head, because the arch over an opening is not broken by the
+weight of the column above it. Segregation becomes a stability problem
+rather than a mixing one: cohesive fines stay where they are put, so the
+design must arrange for them to go where they are wanted.
+
+\section{Charge, and the filter that every surface becomes}
+
+Three mechanisms charge the grains, and they operate in different
+regimes.
+
+Contact electrification is the persistent one. The soil is a mixture of
+silicates, oxides, glasses and metallic iron (NASA 2026), and the contact
+potential between dissimilar materials drives charge separation at every
+collision. In air that charge bleeds away continuously through the
+surrounding gas. In vacuum it has nowhere to go.
+
+Photoelectric charging is the second: in solar ultraviolet a surface
+charges until the photoemission is balanced by the conduction path.
+
+The third is the solar wind itself: ions arrive at 300 to 900\,km\,s$^{-1}$
+with an average flux of about $3\times10^{10}$ ion\,cm$^{-2}$\,s$^{-1}$,
+and helium-3 is about 0.002 per cent of that wind (Olson 2021).
+
+Once charged, the grains adhere by two additive mechanisms: Coulomb
+attraction and van der Waals attraction. The clause that matters is this:
+in vacuum there is no liquid or film lubrication and no atmospheric charge
+bleed, so electrostatic attraction and van der Waals adhesion dominate,
+and fines adhere to every surface they touch.
+
+The engineering consequence is that every surface in the plant is a
+filter: optics, radiator surfaces, seals, fins, cable insulation and the
+interior of every duct are collecting surfaces. Three requirements follow,
+and they are design items rather than housekeeping. Grounding and bonding
+paths must be continuous, because a floating surface accumulates charge
+and attracts fines preferentially. Cleaning must be scheduled by
+throughput, not by inspection. And the same force that makes the dust
+adhere to the housing makes the electrostatic sizer mis-sort.
+
+\section{Thermal properties and the moving bed}
+
+Regolith's specific heat\idx{specific heat capacity} is not a constant, and the design value is not a
+measurement. Differential scanning calorimetry on Apollo 17 sample 70161
+gives \(c_p = 0.573 \pm 0.018\)\,J\,g$^{-1}$\,K$^{-1}$ at 210\,K,
+rising to \(0.814 \pm 0.024\) at 366\,K, with a thermal conductivity\idx{thermal conductivity} of
+\(0.738 \pm 0.088\)\,W\,m$^{-1}$\,K$^{-1}$ (International Journal of
+Thermophysics 2025). The Mark-series design value of about
+0.78\,kJ\,kg$^{-1}$\,K$^{-1}$ is not measured but derived: heating
+157\,kg\,s$^{-1}$ of regolith from 30 to 700 degrees Celsius with no heat
+recovery requires 82\,MW (Olson 2021), and $82\times10^{6}/157 =
+522$\,kJ\,kg$^{-1}$ over a 670\,K rise gives \(c_p = 0.78\)
+kJ\,kg$^{-1}$\,K$^{-1}$.
+
+Two caveats follow. A linear interpolation inside the measured range gives
+about 0.72\,J\,g$^{-1}$\,K$^{-1}$ at the 303\,K design inlet --- about 8 per
+cent below the design constant, so the constant is optimistic for the cold
+end of the range. And the measurement stops at 366\,K, so the average the
+duty needs, over 303 to 973\,K, is an assumption beyond the data.
+
+The duty itself is the spine of the thermal plant:
+
+\[
+  Q = \dot{m}\, c_p\, (T_{out} - T_{in}) \left(1 - \eta_{rec}\right) .
+\]
+
+With \(\dot{m} = 157\)\,kg\,s$^{-1}$, \(\Delta T = 670\)\,K and the
+Mark-series recuperation of 85 per cent, the net solar input is 12.3\,MW
+and the unrecovered duty is 82\,MW (Olson 2021). The balance built on
+those two numbers is plotted in \figref{fig:energybalance}. It is the duty
+the collector has to deliver and the duty the radiator has to reject.
+
+The moving-bed geometry converts that duty into a design pressure. The
+reference heat exchanger is 5\,m long with the regolith flowing downward
+at 15\,cm\,s$^{-1}$ (Olson 2021), so the residence time is 33\,s and the
+solids inventory in the bed at any moment is $157 \times 33 =
+5{,}200$\,kg. Against the unrecovered duty that is 15.8\,kW of heat per
+kilogram of regolith in the bed, and against the recuperated duty,
+2.4\,kW\,kg$^{-1}$. The exchanger is a structure designed around a heat
+flux per unit of solids hold-up, not around a temperature\idx{temperature}.
+
+The published hardware matches that arithmetic. The exchanger uses 21,500
+heat pipes in 91 stages of 118 each, with working fluids stepped water,
+mercury, potassium and sodium (Olson 2021). The two published
+counts reconcile if each leg of the U-shaped pipe is counted:
+$91 \times 118 = 10{,}738$ pipes, or 21,476 legs. At 82\,MW that is
+3.8\,kW per leg, and the fluid ladder spreads that flux over a descending
+temperature range.
+
+Two limits close the window. The upper one is sintering: the fine,
+gas-permeable stream begins to become a coherent solid near 1,000 degrees
+Celsius (NASA 1989), and the design point is 700 degrees Celsius (NASA
+1990; Olson 2021), where about 86 per cent of the helium has been
+released (Li and Wittenberg 1993). The lower one is the inlet: at the
+poles the regolith starts near 40\,K (Olson 2021), so the span is 933\,K
+rather than 670\,K --- 39 per cent more --- and the heat capacity at 40\,K
+is well below the measured 0.573 at 210\,K, so the real penalty is larger
+than the span alone suggests.
+
+\begin{deeper}{The exchanger is a fluidised bed, and the fluidisation is a requirement}
+The Mark design holds 15\,kPa of evolved solar-wind hydrogen inside the
+process (Olson 2021). That number is usually read as a nuisance to be
+vented. Read it the other way and it is a specification of the bed.
+
+At 700\,K, hydrogen at 15\,kPa has a density of about 5\,g\,m$^{-3}$.
+For grains of diameter \(d\) the minimum fluidisation velocity in the
+Stokes regime is
+
+\[
+  u_{mf} \approx \frac{g d^2 (\rho_s - \rho_g)}{18 \mu} ,
+\]
+
+and with \(d = 100\,\mu\)\,m, \(\rho_s = 1{,}660\)\,kg\,m$^{-3}$,
+\(\mu \approx 2.2\times10^{-5}\)\,Pa\,s for hydrogen at 700\,K, that
+gives about 0.07\,m\,s$^{-1}$. The published downflow velocity of the
+regolith is 0.15\,m\,s$^{-1}$ --- roughly twice the minimum fluidisation
+velocity of a 100\,$\mu$m bed at the design pressure.
+
+So the reference exchanger is a counter-current fluidised bed, and it has
+to be. The fines agglomerate (Li and Wittenberg 1993), the evolved gas
+must escape through the bed, and the permeability of a cohesive powder
+sets the pressure the plant must hold. The internal pressure is a design
+variable coupling the thermal duty, the gas composition and the mechanics
+of the solids --- not a safety set-point to be relieved by a valve into a
+vacuum.
+\end{deeper}
+
+\begin{commonmyths}
+\item \textbf{"Regolith behaves like fine sand."} Sand flows because air
+carries it and gravity beats the surface forces. In vacuum the balance
+inverts for the fine fraction, and the fines agglomerate (Li and Wittenberg
+1993).
+\item \textbf{"Abrasion is a maintenance problem."} It is a product
+problem: the wear products are the valuable, sticky, abrasive fines, and
+they never leave the stream.
+\item \textbf{"Dust is a housekeeping issue."} With no atmospheric charge
+bleed the fines adhere permanently, and the problem has been a standard
+requirement since 2022 (NASA 2022), with a flight demonstration in 2025
+(NASA 2025).
+\item \textbf{"Specific heat is a constant you can look up."} It rises
+by 42 per cent between 210\,K and 366\,K (International Journal of
+Thermophysics 2025), and the design constant is a duty-derived inference
+that no measurement supports above 366\,K.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item Lunar regolith is a cohesionless granular material with a high
+friction angle: it will not hold a vertical face and it will not flow, and
+both facts follow from \(c \approx 0\) and a large \(\phi\).
+\item Its bulk density is about 1,660\,kg\,m$^{-3}$, and the material is
+glass-bonded and angular throughout --- there are no rounded grains, so it
+is a three-body abrasive by construction.
+\item Wear is a closed loop: wear makes angular fines, the fines carry
+81 per cent of the helium below 50\,$\mu$m, and the plant is obliged to
+retain what its own machinery destroys.
+\item No published abrasivity index and no seal or bearing failure study
+for lunar dust was located for this book; the wear allowance has to be
+designed without a wear rate, and the research gap dates from 1993
+(Kenniss and Harris 1993).
+\item Cohesion in vacuum is not capillary but surface-force dominated,
+because \(F_s/W \sim \gamma/(\rho g d)\) falls as \(1/d\); the grains
+that carry the helium sit at the crossover, and the primary literature
+documents their agglomeration as a design problem (Li and Wittenberg 1993).
+\item Charge is persistent in vacuum --- contact, photoelectric and solar
+wind --- so every surface in the plant is a filter, and the electrostatic
+sizer has to sort material that the same force makes stick.
+\item Specific heat rises with temperature, from 0.573\,J\,g$^{-1}$\,K$^{-1}$
+at 210\,K to 0.814 at 366\,K, which makes the 0.78\,kJ\,kg$^{-1}$\,K$^{-1}$
+design constant optimistic at the cold end and unmeasured above 366\,K.
+\end{keytakeaways}

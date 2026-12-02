@@ -1,0 +1,216 @@
+% =====================================================================
+%  Chapter 2
+% =====================================================================
+\chapter{Where It Comes From}
+\label{ch:origin}
+
+Helium-3 on the Moon is not primordial. It is a visitor, and it is
+accumulating at a known rate. Understanding where it comes from, why it stays,
+and how fast it is being lost is what turns a number in a table into a
+quantity with a mechanism behind it.
+
+\section{The solar wind}
+
+The Sun emits a plasma wind: electrons and protons, with a smaller fraction of
+helium\idx{helium} nuclei, streaming outward at roughly 400 to 800\,km/s. At the Earth-Moon
+distance the proton number flux is about $4.5\times10^{6}$\,cm$^{-2}$s$^{-1}$, which with the alpha-particle contribution is a mass flux of order $10^{-16}$\,kg\,m$^{-2}$s$^{-1}$. Every second, the
+Moon sweeps up a quantity of solar-wind material equivalent to a layer of
+ordinary matter a fraction of a nanometre deep across its entire surface.
+
+Almost all of it goes straight back into space. The solar wind\idx{solar wind} is a
+rarefied stream and the regolith is not a closed system; atoms bounce off the
+surface, and the ones that do stick are usually sputtered away again by the
+next arrivals. The fraction that survives to be buried is small, and that
+fraction is what makes the difference between a trace and an absence.
+
+\section{How helium-3 gets into the soil}
+
+Three mechanisms put solar-wind helium into the lunar regolith, and they
+dominate in different places.
+
+\subsection{Implantation}
+
+Helium ions strike the surface with enough energy to bury themselves a few
+tens of nanometres deep, stopping in the vacancies of the crystal lattice.
+The implantation\idx{solar wind implantation} depth is of the order of 26\,nm in ilmenite at
+1\,keV per atomic mass unit (Olson 2021).
+
+Implantation is the mechanism that matters most, and it has a consequence
+that is easy to miss: the helium is \emph{inside the grains}, not on them.
+It cannot be washed off, and it cannot be removed by any process that does not
+either volatilise the grain or break it open.
+
+\subsection{Chemical retention}
+
+The helium nucleus is inert, but it is also small, and it can be trapped in
+defect sites within a mineral lattice. Ilmenite, $\mathrm{FeTiO_3}$, is the
+most effective trapper among the common lunar minerals, because its structure
+carries a high density of vacancies. This is why helium-3 abundance
+correlates so strongly with titanium dioxide content in the soil: with a
+correlation coefficient of 0.944 across nine Apollo soils and 0.938 across
+twenty-five (Crawford 2014). The correlation is with maturity and with
+solar-wind fluence as well, and the three are themselves correlated.
+
+The practical expression of this is that the good sites for helium-3 are the
+mature, titanium-rich mare basalts --- and that those same sites are
+geologically young, so they have had the least time to be gardened over by
+micrometeorite bombardment.
+
+\subsection{Sequestration in vesicles}
+
+A third mechanism, identified recently, places helium in gas bubbles trapped
+in the glassy surface layers produced by micrometeorite melting. Bubble
+helium is estimated at 0.26\times10$^9$\,kg, which the authors of that work
+put at between one-tenth and one-quarter of the total (Li and others, 2022).
+
+If that estimate is right it matters enormously, because the gas is released
+by \emph{mechanical milling at ambient temperature} --- no 700-degree
+thermal cycle at all. Chapter~\ref{ch:release} returns to it.
+
+\section{Why it stays: the solar-wind abundance ratio}
+
+The fraction of the implanted helium that is helium-3 rather than helium-4 is
+set by the solar wind itself, and it is the single most useful constant in
+the subject. The measured ratio\idx{solar wind helium isotope ratio} is
+
+\begin{equation}
+\frac{{}^{3}\mathrm{He}}{{}^{4}\mathrm{He}} = (4.47\pm0.13)\times10^{-4},
+\label{eq:ratio}
+\end{equation}
+
+and it has not changed over the four billion years during which the regolith
+has been accumulating (Heber, Baur and Wieler, 2003). Chang'e-6's farside
+samples, returned in 2025, give $(4.16\pm0.15)\times10^{-4}$, which is
+consistent.
+
+The stability of that ratio is what makes the resource \emph{knowable}. If
+the solar-wind composition had drifted, the ratio of helium-3 to total
+helium in any given soil would carry no information about how long that soil
+had been exposed, and the entire inventory estimate would collapse into
+guesswork. Because it has not drifted, the ratio in a soil is a clock.
+
+\section{The depth profile, and why nobody has measured it}
+
+Helium-3 does not simply accumulate; it is also lost. Micrometeorite
+bombardment churns the upper surface, and grains are buried and excavated on
+a cycle. The depth profile is modelled as an exponential,
+
+\begin{equation}
+C(z) = C_0\exp(-0.347\,z),
+\label{eq:profile}
+\end{equation}
+
+with \$z\$ in metres, giving an e-folding depth of about 2.9\,m (Shukla and
+others, 2020).
+
+Here the book has to say something uncomfortable, because it bears directly
+on the owner's question. \textbf{Every published concentration measurement is
+a surface measurement.} The profile in Equation~\ref{eq:profile} is a model,
+fitted to surface data and to the physical expectation that gardening\idx{regolith gardening} mixes
+the soil to a certain depth. No study in the corpus states a
+\emph{percentage of the resource in the top \$N\$ metres}, because nobody has
+measured one.
+
+This is not a gap that a careful reader can dismiss. It means the vertical
+distribution of the resource --- which directly determines how deep a mine
+has to go --- is inferred rather than known, and the uncertainty in that
+inference is not included in most of the inventory estimates in Part I.
+
+\section{The losses nobody puts in the inventory}
+
+Four loss mechanisms operate between implantation and recovery, and each
+removes a fraction that the optimistic inventory figures omit.
+
+\subsection{Thermal loss}
+
+Helium begins to evolve out of the soil at temperatures above about
+200\,degrees Celsius (Pepin and others, 1970). The lunar surface reaches
+that temperature in the equatorial day, so the top few millimetres of
+sunlit soil are continuously losing helium to the sky. The effect on a
+resource measured in the top few metres is small, but it is not zero, and it
+is one reason why the concentration of helium-3 in a soil is not simply a
+function of its age.
+
+\subsection{Gardening}
+
+Micrometeorite bombardment reworks the surface to a depth of perhaps
+10\,cm and mixes it. The turnover rate is the dominant uncertainty in the
+inventory calculation, because it sets how much of the implanted helium has
+been buried deep enough to survive, and the published estimates span an order
+of magnitude on the turnover interval alone.
+
+\subsection{Handling loss}
+
+The Apollo samples were collected, sealed, returned and handled. The
+laboratory literature puts the loss during collection, transport and
+processing at \textbf{up to 40 percent} (Schmitt, 2006). This is the one
+loss mechanism that is entirely under human control, and it is the one that
+matters most for an \emph{industrial} operation, because an industrial
+operation handles vastly more material than a sample-return campaign.
+
+\subsection{Sub-surface indigenous helium}
+
+Mare basalts contain \emph{indigenous} noble gases, trapped when the basalt
+itself crystallised, which are not of solar-wind origin and are therefore not
+available to a solar-wind extraction process (Will and others, 2022). Their
+presence is small in the total, but it is a reminder that \emph{helium in
+lunar regolith} and \emph{helium-3 available for extraction} are not the same
+quantity.
+
+\section{The particle-size partitioning, and where the engineering goes}
+
+One last property, and it is the one that drives the plant design in Part II.
+
+Helium-3 is not distributed evenly through the soil by mass. It concentrates
+in the finest grains. Grains below 50\,micrometres are about 45 percent of
+the mass of a mature soil but carry about \textbf{81 percent of the helium};
+grains below 100\,micrometres are about 63 percent of the mass and carry
+about \textbf{86 percent}.
+
+That is a spectacular advantage if you can collect the fine fraction, and a
+spectacular problem if you cannot, because fine grains are exactly the
+material that is hardest to handle: they are cohesive, they stick to
+everything, they form a bow wave ahead of a wheel, and they will not lay
+down.
+
+The entire beneficiation train in Chapter~\ref{ch:beneficiate} exists to
+capture that 81 percent, and the reason the plant's hardest problem is
+handling powder rather than moving dirt is established right here, in the
+physics of where the gas sits.
+
+\begin{keytakeaways}
+\item Helium-3 is a solar-wind visitor, implanted about 26\,nm into
+regolith grains and trapped in mineral lattice vacancies. Ilmenite traps it
+best, which is why helium-3 abundance tracks titanium dioxide with a
+correlation of about 0.94.
+\item The solar-wind helium-3 to helium-4 ratio, $(4.47\pm0.13)
+\times10^{-4}$, has been constant for four billion years. That stability is
+what makes the inventory calculable at all.
+\item The depth profile is modelled, not measured: every published
+concentration figure is a surface measurement, and no study states a
+percentage of the resource in the top \$N\$ metres.
+\item Losses between implantation and recovery include thermal escape above
+200\,degrees Celsius, micrometeorite gardening, up to 40 percent lost
+during Apollo sample handling, and indigenous noble gases that no extraction
+process can reach.
+\item Helium-3 concentrates in the finest grains: material below 50
+micrometres is about 45 percent of the mass and carries about 81 percent of
+the gas. Capturing that fraction is the plant's central engineering problem,
+and it is a powder-handling problem, not a digging problem.
+\end{keytakeaways}
+
+\begin{commonmyths}
+\item \textbf{"Helium-3 builds up in the soil like a deposit."} It does
+not. It accumulates at a few tens of nanometres depth in individual grains,
+and the grains are continuously churned.
+\item \textbf{"Older soil has more helium-3."} Older soil has had more
+time to be gardened, which buries the implanted helium deeper and lowers the
+concentration in the top metre. Maturity helps and age hurts, and the net
+effect is what the models in Chapter~\ref{ch:inventory} have to carry.
+\item \textbf{"We know how much is in the top few metres."} We know the
+surface concentration from returned samples and we model the profile. The
+vertical distribution has never been measured.
+\item \textbf{"Helium-3 is evenly spread through the soil."} It is
+strongly concentrated in the finest fraction, which is the part of the soil
+that is hardest to handle.
+\end{commonmyths}

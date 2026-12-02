@@ -1,0 +1,358 @@
+% =====================================================================
+%  Chapter 21
+% =====================================================================
+\chapter{The Model}
+\label{ch:model}
+
+A book that quotes numbers has to say where they come from, and a book
+that quotes numbers which move has to be able to move them again. This
+chapter describes the machinery that does that: one Python file, about
+four hundred lines, which is the computational core of the volume. Every
+quantity in Parts I and III is produced by it, and every figure\idx{the generated figures} in the book
+is drawn from it.
+
+\section{One file, and the discipline inside it}
+
+The model is \texttt{model.py\idx{the shipped model}}, in the \texttt{code/} directory of the book
+repository. It has two halves. The first is a Monte Carlo\idx{Monte Carlo} over the lunar
+helium-3 resource. The second is a cost model that takes a concentration,
+a processing architecture and a delivered price and returns the delivered
+cost of a kilogram, the energy balance and the conditions under which the
+operation breaks even.
+
+Every constant in the file carries its source in a comment or in an
+accompanying string, and every input\idx{model inputs} set is classified in the same
+vocabulary the research ledger uses: MEASURED, MODEL, EXTRAPOLATION,
+VENDOR, COMPUTED. That vocabulary is the point. A reader who wants to know
+whether a number can be moved is looking at a classification, not at a
+footnote; and a reader who wants to know what the number means is looking
+at a source string that names the paper, the report or the price list it
+came from. The file is deliberately dull in this respect. There are no
+defaults that hide a physical assumption, and the few genuinely arbitrary
+choices are marked as such in the comments.
+
+\section{What it computes}
+
+The \texttt{summary()} function returns one dictionary with eight blocks.
+\tabref{tab:modelout} lists what they contain, with the values the shipped
+model produces.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{The eight blocks returned by the model's summary function, with
+the values produced by the shipped inputs.}
+\label{tab:modelout}
+\begin{tabular}{p{0.30\textwidth}p{0.50\textwidth}}
+\toprule
+\textbf{Block} & \textbf{Contents} \\
+\midrule
+physics & Energy per kilogram, volume at STP, and the reaction
+\(Q\) in MeV. \\
+concentration & The eight published concentrations, each with its
+source string. \\
+inventory & The four published inventory estimates, each with its
+source string. \\
+prices\_usd\_per\_kg & Three delivered prices: the 2025 research
+quote, the 1990 base case, the D-T crossover. \\
+launch\_usd\_per\_kg & Six delivery prices, from Falcon 9 rideshare to
+the 2023 CLPS surface price. \\
+mass\_amplification & Tonnes of regolith per kilogram of helium-3, and
+the Earth-return cost at every delivery price. \\
+energy\_balance & Heating duty with and without recuperation, against
+the fusion energy recovered. \\
+cost\_model & Earth-return break-even launch price, in-situ unit
+economics for three cases, fusion fuel demand and fuel cost in cents per
+kilowatt-hour. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The physical output\idx{model outputs} is worth stating precisely, because everything else is
+built on it. The model computes the fusion energy from the reaction
+\(D + {}^{3}He \to {}^{4}He + p\) with
+\(Q = 2.9409\times10^{-12}\)\,J, the molar mass
+\(3.01602932265\times10^{-3}\)\,kg\,mol$^{-1}$ and Avogadro's number:
+\[
+  E_{kg} = \frac{N_A}{M}\, Q = 5.872\times10^{14}\ \mathrm{J/kg}
+         = 1.631\times10^{8}\ \mathrm{kWh/kg} .
+\]
+At STP that is 7,432 litres per kilogram. A 1\,GWe plant at 40 per cent
+net efficiency consumes 134\,kg of helium-3 a year, or 54\,kg per
+gigawatt of thermal power, and at the 2025 research price of
+\$18.7 million per kilogram the fuel bill is 28.7 cents per kilowatt-hour
+of electricity --- more than a plausible entire cost of fusion.
+
+\section{What it takes as input}
+
+The inputs are listed in \texttt{CONCENTRATION\_PPB}, \texttt{INVENTORY\_KG},
+\texttt{PRICE\_USD\_PER\_KG} and \texttt{LAUNCH\_USD\_PER\_KG}, each a
+dictionary mapping a short key to a value and a source string. The
+concentration set runs from 2.4\,ppb (the low end of the USGS range) to
+26\,ppb (the high end), and includes the Apollo 11 bulk-sample mean of
+11.8\,ppb, the same sample's range of 9.22 to 17.9\,ppb, the 2021
+design value of 10\,ppb, the effective value of 7.1\,ppb used by the 1993
+mining study after losses, and the 24\,ppb modelled peak over Mare
+Tranquillitatis (USGS 2023; Olson 2021; Li and Wittenberg 1993; Fa and Jin
+2007).
+
+The inventory set is the four published estimates, from 2.2\times10$^8$\,kg
+for the outer two metres of the maria only (Fegley and Swindle 1991) to
+1.6\times10$^9$\,kg implied by the glass-bubble work (Li and others 2022),
+with the NASA task force value of 10$^9$\,kg (NASA 1990) and the modern
+global value of 6.6\times10$^8$\,kg (Fa and Jin 2010).
+
+Four thermal and architectural constants complete the set: the regolith
+specific heat of 780\,J\,kg$^{-1}$\,K$^{-1}$, the extraction temperature
+of 700 degrees Celsius from a 30 degree Celsius inlet, a recuperation
+efficiency of 85 per cent, the Mark-series throughput of 157\,kg\,s$^{-1}$,
+the Mark II landed mass of 18\,t and yield of 33\,kg per year, and the
+modern excavator yield of 25 grams per year (Interlune 2026).
+
+\section{Running it}
+
+\begin{verbatim}
+python3 code/model.py                 # a summary
+python3 code/model.py --json          # result set
+python3 code/model.py --mc --json     # the sampler
+python3 code/model.py --mc --json \
+     --samples 50000 --seed 7         # sampler controls
+\end{verbatim}
+
+The dependency is numpy\idx{numpy} and nothing else. The summary output is the quick
+way to check that the model is intact, and it starts like this:
+
+\begin{verbatim}
+Helium-3 from the Moon -- model output
+
+  fusion energy      5.872e+14 J/kg (1.631e+08 kWh/kg)
+  volume at STP      7432 L/kg
+  reaction Q         18.36 MeV
+\end{verbatim}
+
+One detail is worth knowing before it wastes an afternoon. The
+\texttt{-{}-mc} flag adds the Monte Carlo block to the result dictionary, but
+the human-readable print path ignores that block, so \texttt{-{}-mc} on its
+own produces output that is identical to the run without it. The
+combination to use is \texttt{-{}-mc -{}-json\idx{JSON output}}. Likewise, \texttt{-{}-samples} and
+\texttt{-{}-seed\idx{random seed}} affect the sampler only; the default is 20,000 samples at
+seed 20261202.
+
+\section{How every figure in the book is made}
+
+The figures are generated by \texttt{build/make\_figures.py}, which puts
+\texttt{code/} on the module path, imports the model as \texttt{M}, and
+writes eight figures to the \texttt{figures/} directory as both PDF and
+PNG. Nothing in the figure script contains an independent calculation of a
+book number. The concentration ladder is \figref{fig:concentration}, the
+inventory spread is \figref{fig:inventory}, the mass amplification is
+\figref{fig:massamp}, the Earth-return break-even is \figref{fig:breakeven},
+the energy balance is \figref{fig:energybalance}, the market is
+\figref{fig:market} and the yield gap is \figref{fig:yieldgap}.
+
+The mapping is worth stating explicitly, because four of the eight figures
+carry at least one value typed in by hand rather than taken from the
+model.
+
+\begin{itemize}
+\item \texttt{fig\_concentration} --- the popular 40\,ppm claim, the
+15\,ppm total-helium row and the global average are typed in by hand;
+nothing comes from the model.
+\item \texttt{fig\_inventory} --- fed by \texttt{INVENTORY\_KG} and
+\seqsplit{monte\_carlo\_resource}; nothing typed in by hand.
+\item \texttt{fig\_mass\_amplification} --- fed by
+\texttt{CONCENTRATION\_PPB} and
+\seqsplit{regolith\_t\_per\_kg\_he3}; nothing typed in by hand.
+\item \texttt{fig\_breakeven} --- fed by
+\seqsplit{earth\_return\_breakeven\_launch\_price}; the launch-price
+table is duplicated locally rather than read from the model.
+\item \texttt{fig\_energy\_balance} --- fed by
+\seqsplit{heating\_energy\_kwh\_per\_tonne}; nothing typed in by hand.
+\item \texttt{fig\_market} --- the 1.5\,kg/yr market, the 134.3\,kg/yr
+GWe figure and the 2008 peak are typed in by hand.
+\item \texttt{fig\_yield\_gap} --- fed by \texttt{MARK\_YIELD\_KG\_YR}
+and \texttt{MODERN\_YIELD\_KG\_YR}; nothing typed in by hand.
+\item \texttt{fig\_coproducts} --- the seven co-product ratios are typed
+in by hand.
+\end{itemize}
+
+The duplication in \texttt{fig\_breakeven} is the one that matters in
+practice: that figure reads a local dictionary of launch prices rather than
+\texttt{M.LAUNCH\_USD\_PER\_KG}, so a change to a delivery price in the
+model does not propagate to it. The other four hand-entered figures are
+deliberate --- they show a popular claim, a ledger release ratio and a
+market size, none of which is a model output --- but they are the figures
+to re-check when the underlying published number changes.
+
+\section{How the Monte Carlo is built}
+
+The sampler is deliberately simple, and it is important to understand why
+before reading its output. The published inventory estimates differ by
+about a factor of twelve, and they differ because of how each study
+modelled the solar wind fluence, the regolith turnover and the helium
+retention. That spread is not a sampling error and it is not reducible by
+drawing more samples: it is the honest width of what is known.
+
+So the sampler does not sample a posterior. It fits a log-normal through
+the published set, by taking the mean and the standard deviation of the
+logarithms of the four inventory estimates, and does the same for the eight
+concentration values. It then draws the two independently, and computes
+the regolith mass implied by the pair. The default is 20,000 draws at seed
+20261202.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{The Monte Carlo output at the shipped settings: 20,000 draws,
+seed 20261202.}
+\label{tab:montecarlo}
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Quantity} & \textbf{5th} & \textbf{25th} & \textbf{Median}
+& \textbf{75th} & \textbf{95th} \\
+\midrule
+Inventory (kg) & $1.71\times10^{8}$ & $3.92\times10^{8}$ &
+$6.94\times10^{8}$ & $1.23\times10^{9}$ & $2.80\times10^{9}$ \\
+Concentration (ppb) & 3.15 & 6.53 & 10.95 & 18.39 & 39.19 \\
+Regolith per kg (t) & $2.55\times10^{4}$ & $5.44\times10^{4}$ &
+$9.13\times10^{4}$ & $1.53\times10^{5}$ & $3.18\times10^{5}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two features of that table deserve comment, because both would be
+misread if the sampler were taken for a probability model. The median
+inventory of $6.94\times10^{8}$\,kg sits within 5 per cent of the Fa and
+Jin value of $6.6\times10^{8}$\,kg (Fa and Jin 2010), which is a
+coincidence of the log-normal fit and not an independent confirmation of
+anything. And the median concentration of 10.95\,ppb is well above the
+global average of 4.2\,ppb (Crawford 2014), because the concentration set
+is dominated by the high-grade Apollo values and by the USGS range, and
+not by the global mean; the sampler cannot know that the 4.2\,ppb figure
+carries a different status from the others.
+
+\section{What the Monte Carlo cannot do}
+
+Five limitations, each of which a reader should hold on to when quoting
+the output.
+
+\textbf{It cannot narrow the uncertainty.} The width of the distribution
+is set by the inputs, not by the number of draws. Running with 50,000
+samples and a different seed moves the median inventory by about one per
+cent --- from $6.94\times10^{8}$\,kg at the shipped seed to
+$6.87\times10^{8}$\,kg at seed 7 --- and leaves the 5th and 95th
+percentiles where they were.
+
+\textbf{It is not a posterior.} There is no likelihood, no prior and no
+model of what the Moon actually contains. Each published estimate is
+treated as one equally plausible reading of the evidence, and a
+log-normal is fitted through the resulting points. That is a device for
+propagating a spread, and it is honest as long as it is not described as
+a probability distribution over the Moon.
+
+\textbf{It mixes measurements with model outputs.} The concentration set
+contains measured values from returned Apollo samples and, at the top
+end, the 24\,ppb peak of a remote-sensing model (Fa and Jin 2007). Drawing
+them from a single distribution treats a model prediction and a laboratory
+measurement as the same kind of object, and it is why the upper tail runs
+to 39\,ppb.
+
+\textbf{Its implied regolith mass is an artefact.} The model reports the
+total regolith mass implied by each pair of draws, and that quantity
+ranges from $9.5\times10^{12}$ to $4.2\times10^{14}$ tonnes. No published
+source states a total lunar regolith mass; the number is the quotient of
+two independently drawn quantities whose scopes differ --- the smallest
+inventory counts the outer two metres of the maria, the largest is global
+and model-based. It should be read as a consistency indicator and
+nothing more.
+
+\textbf{It does not contain the mechanisms that are known to matter.} The
+exponential depth profile with a 2.9\,m e-folding depth (Shukla and others
+2020), the
+micrometeoroid turnover, the loss of helium by heating above 200 degrees
+Celsius, the handling loss of up to 40 per cent argued by Schmitt (2006),
+the indigenous helium fraction in mare basalts (Will and others 2022) and
+the entirely unknown polar concentrations are all outside the sampler.
+Several of them push in the same direction, and none of them is in the
+model.
+
+\begin{deeper}{The model is a resource-and-capital model, not a plant model}
+It is worth being explicit about the couplings the model does \emph{not}
+have, because the temptation to use it for plant questions is the main
+risk in shipping it.
+
+The yield per unit is an input, not a function of the concentration. The
+model therefore holds the Mark II at 33\,kg per year whether the regolith
+carries 4.2\,ppb or 26\,ppb, and it holds the modern excavator at 25
+grams per year at any grade. Since the physical yield must scale with
+the concentration, this is a deliberate simplification, and it flatters
+the low-concentration cases and penalises the high ones --- a reader who
+believes the yield should scale should apply that scaling to the yield
+input, by hand.
+
+There is no beneficiation enrichment parameter, even though the delivered
+cost budget in Chapter~\ref{ch:cost} contains an enrichment term and no
+published source establishes the ratio it would take. There is no thermal
+recovery fraction, no radiator, no dust transport, no maintenance model,
+no 14-day lunar night in the duty cycle, and no allowance for the
+cryogenic plant, which in the reference design is the most demanding piece
+of hardware in the chain.
+
+And the modern unit in the cost model is given the modern \emph{yield} on
+the Mark II's 18-tonne \emph{mass}, because the model holds no landed
+mass for the modern machine. The consequence is visible and severe: the
+model reports that a modern-yield unit must land for less than
+2.4\,kilograms of hardware to break even at the CLPS price. That is not a
+model error. That is the model reporting, correctly and without
+flattery, what a 25-gram-per-year yield means when hardware costs
+\$1.2 million a kilogram.
+
+The model answers four questions well: how much regolith, how much heat,
+how much capital at a given delivery price, and what the break-even
+delivery price is. It does not answer the question the plant designer
+asks, which is what the thing costs to build. For that, the literature
+has to be read, and Chapter~\ref{ch:capital} and Chapter~\ref{ch:cost}
+are where that reading is set out.
+\end{deeper}
+
+\begin{commonmyths}
+\item \textbf{"The Monte Carlo gives the probability that the Moon holds
+X."} It gives the shape of a spread fitted through four published numbers
+and eight more, and nothing about probability.
+\item \textbf{"More samples tighten the answer."} Changing the seed
+moves the median by about one per cent and leaves the tails alone.
+\item \textbf{"The model is the plant design."} It is a resource and
+capital model with a fixed yield, a fixed mass and no enrichment ratio,
+and its own output for a modern unit --- break even at 2.4\,kilograms of
+landed hardware --- is an indictment, not a design.
+\item \textbf{"The figures are independent illustrations."} They are
+generated from the model, and four of them contain values typed in by
+hand that will not update if the published source changes.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item One file, \texttt{code/model.py}, produces every quantity in Parts I
+and III; every constant in it carries a source string and a class in the
+ledger's vocabulary.
+\item It computes the fusion energy (5.872\times10$^{14}$\,J/kg,
+1.631\times10$^8$\,kWh/kg), the mass amplification, the heating duty, the
+Earth-return cost and break-even launch price, the in-situ unit economics
+and the fuel cost in cents per kilowatt-hour.
+\item Run it with \texttt{python3 code/model.py}, \texttt{-{}-json} for the
+full result set and \texttt{-{}-mc -{}-json} for the Monte Carlo; \texttt{-{}-mc}
+alone prints nothing extra, because the human-readable path ignores the
+Monte Carlo block.
+\item \texttt{build/make\_figures.py} generates all eight figures from the
+model; four of them carry hand-entered values, and \texttt{fig\_breakeven}
+duplicates the delivery-price table rather than reading it from the model.
+\item The Monte Carlo fits a log-normal through four inventory estimates
+and eight concentrations and draws them independently; it is a spread
+propagator, not a posterior, and more samples do not narrow it.
+\item Its median inventory of 6.94\times10$^8$\,kg is within 5 per cent
+of the Fa and Jin value by coincidence, and its implied total regolith
+mass is an artefact of two independently drawn quantities.
+\item The yield is an input, not a function of the concentration, and there
+is no enrichment parameter, no recovery fraction and no radiator in the
+model; it answers resource and capital questions, not plant questions.
+\end{keytakeaways}

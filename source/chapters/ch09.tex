@@ -1,0 +1,139 @@
+% =====================================================================
+%  Chapter 9
+% =====================================================================
+\chapter{The Two Architectures}
+\label{ch:architectures}
+
+There are exactly two ways to get helium-3 from the Moon to a customer, and
+they differ by a factor of about ten thousand in the mass that has to move.
+The choice is forced by arithmetic before it is forced by engineering, and
+this chapter makes the argument in one page so that Part III can be read as
+a cost analysis rather than an adventure.
+
+\section{Architecture A: bring the soil home}
+
+Process the regolith on Earth\idx{Earth return}. Mine it on the Moon, somehow concentrate it,
+launch it, and recover the helium-3 in a terrestrial plant.
+
+The arithmetic is immediate. At the Apollo 11 mean concentration of
+11.8\,ppb, one kilogram of helium-3 requires 84,700 tonnes of regolith
+(Equation~\ref{eq:massamp}). At a \$6,868 per kilogram rideshare price to
+low Earth orbit, that is \textbf{\$5.8$\times10^{8}$} per kilogram of
+helium-3. At the \$1.2 million per kilogram that NASA's commercial
+delivery contracts actually pay for putting mass \emph{on the lunar surface\idx{lunar surface delivery}}
+(NASA OIG, IG-24-013), it is \textbf{\$10$\times10^{11}$} per kilogram.
+
+Against a helium-3 price of \$18.7 million per kilogram, the first figure is
+thirty times too expensive and the second is five thousand times too
+expensive.
+
+There is an obvious repair, and it is the architecture\idx{extraction architectures} that gets proposed
+when people think about this seriously: ship a \emph{concentrate} rather
+than raw soil. If beneficiation enriches the helium-3 by a factor of 100,
+then the mass to be launched falls by the same factor --- 847 tonnes per
+kilogram of product --- and the launch cost falls to \$5.8$\times10^{6}$ per
+kilogram of helium-3 at rideshare\idx{rideshare launch} prices. That is cheaper than the
+terrestrial helium-3 it would replace.
+
+Which is exactly why the enrichment ratio is the most consequential
+unmeasured number in the subject. The architecture hinges on it, and no
+primary source establishes it in a form that would support a business case.
+Chapter~\ref{ch:beneficiate} returns to this.
+
+\section{Architecture B: do everything on the Moon}
+
+Mine, beneficiate, heat, separate and liquefy on the lunar surface, and
+launch only the helium-3.
+
+The mass that has to move is then the \emph{plant}, not the soil. Using the
+Mark II reference design: 18 tonnes of hardware, producing 33\,kg\idx{mass of the hardware} of helium-3
+a year. The product is 1.8 parts per thousand of the landed mass.
+
+At the \$1.2 million per kilogram surface delivery price, an 18-tonne unit
+costs \textbf{\$21.6 billion} to land, against \$618 million of annual
+revenue at the current research-grade price. At the 1990s assumption of
+\$3,000 per kilogram to the surface, the same unit costs \textbf{\$54
+million} --- and that is the arithmetic that made the 1990s case work on
+paper.
+
+\section{The comparison that decides it}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig_breakeven.pdf}
+  \caption{The launch price at which Earth-side processing of lunar regolith
+  would break even, against the launch prices that exist. The break-even
+  figure is \emph{per kilogram of regolith}, and it is three to four orders
+  of magnitude below anything that has ever flown.}
+  \label{fig:breakeven}
+\end{figure}
+
+Figure~\ref{fig:breakeven} makes the point that needs no argument. The
+break-even launch price for shipping regolith to Earth for processing is
+\textbf{\$0.22 per kilogram} at the Apollo 11 mean concentration, and
+\textbf{\$0.04} per kilogram at the low end of the measured range. The
+best launch price\idx{launch price} ever achieved is about \$1,400 per kilogram. The most
+optimistic announced target, Starship's, is \$100.
+
+The gap is between three and four orders of magnitude. There is no launch
+architecture on the drawing board, or likely to be, that closes it.
+
+So the choice is not really a choice. Architecture A is dead on arrival at
+any launch price that will exist this century, and the reason is not that
+regolith is expensive to launch --- \$6,868 per kilogram is cheap --- but
+that there is an absurd quantity of it.
+
+\section{What survives}
+
+Architecture B survives, and it survives because of an asymmetry that is
+worth stating cleanly:
+
+\begin{quote}
+\small
+Moving 84,700 tonnes of soil to Earth would cost about \$5.8$\times10^{8}$
+per kilogram of product. Moving \emph{one kilogram} of helium-3 back costs
+about \$10,000 --- which is 0.05 percent of its value. The regolith must
+stay on the Moon; the helium-3 can leave.
+\end{quote}
+
+That asymmetry is the whole engineering case for in-situ processing, and it
+is not an argument from taste. It is division.
+
+\section{And yet the cost is still not closed}
+
+It would be a mistake to read the previous section as an endorsement.
+
+In-situ processing solves the \emph{logistics} of the mass amplification\idx{mass amplification}.
+It does not solve the \emph{capital cost}, because the plant has to be landed
+and the landing price is \$1.2 million per kilogram. Chapter~\ref{ch:capital}
+takes up the specific quantity: at today's prices, a commercially viable
+modern unit must land for less than about 2.4 tonnes.
+
+\begin{keytakeaways}
+\item There are only two architectures, and they differ by four orders of
+magnitude in launched mass.
+\item Earth-side processing breaks even at about \$0.22 per kilogram of
+regolith launched, against a best-ever price of about \$1,400 and an
+announced target of \$100. The gap cannot be closed.
+\item Shipping a beneficiated concentrate is the obvious repair and it works
+only if the enrichment ratio is what people assume. No primary source
+establishes it.
+\item In-situ processing survives, and it survives because moving one
+kilogram of product back costs 0.05 percent of its value while moving the
+soil would cost thirty times the value.
+\item In-situ processing solves the logistics, not the capital cost. At
+today's landing price the plant still has to arrive for less than about
+2.4 tonnes.
+\end{keytakeaways}
+
+\begin{commonmyths}
+\item \textbf{"The choice is between architectures."} It is between one
+architecture and no architecture. The other one is excluded by division.
+\item \textbf{"We could ship the concentrate instead."} Possibly, and it
+is the right idea --- but it depends on the one number in this subject that
+nobody has measured.
+\item \textbf{"Processing on the Moon is automatically cheaper."} It is
+automatically \emph{possible}. Whether it is cheaper depends on what a
+tonne of hardware costs to land, and Chapter~\ref{ch:capital} shows the
+answer is uncomfortably close to the edge.
+\end{commonmyths}

@@ -1,0 +1,226 @@
+% =====================================================================
+%  Chapter 5
+% =====================================================================
+\chapter{From the Ground Up}
+\label{ch:excavation}
+
+A helium-3 extraction plant is not a chemistry problem. It is a bulk-solids
+handling problem wearing a chemistry problem's clothes, and almost every
+design decision follows from the fact that lunar regolith\idx{regolith} is a powder, in
+vacuum, that must be moved at a rate of a thousand tonnes an hour.
+
+\section{What the plant has to do}
+
+The reference design for this book is the Mark series of lunar helium-3
+miners, developed at the Fusion Technology Institute of the University of
+Wisconsin and published in 1996 (Kulcinski and others, AIAA-96-0490). It is
+the only complete, costed, published engineering concept for a helium-3
+extraction operation, and Part III of this book leans on it heavily, because
+there is nothing else to lean on.
+
+Its specification is the right place to start.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Mark II lunar helium-3 miner, as specified in Kulcinski and others
+(1996) and restated in Olson (2021).}
+\label{tab:mark2}
+\begin{tabular}{lr}
+\toprule
+\textbf{Parameter} & \textbf{Value} \\
+\midrule
+Landed mass & 18\,t \\
+Electrical power\idx{power budget} & 200\,kWe \\
+Regolith throughput\idx{throughput} & $\sim$5 million t/yr \\
+Excavation rate & 1,630\,t/hr \\
+Advance rate & 23\,m/hr \\
+Footprint & $\sim$1\,km$^2$ \\
+Helium-3 yield & 33\,kg/yr per miner \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Those are the numbers to hold on to. A single unit is eighteen tonnes of
+hardware that has to be landed, that digs a square kilometre of the lunar
+surface, and that produces thirty-three kilograms of helium-3 a year.
+
+Read that last pair of numbers together and the shape of the whole problem
+appears. Eighteen tonnes of hardware for thirty-three kilograms of product
+per year. Over a ten-year life, that is 330\,kg of product from 18 tonnes
+of machine, a ratio of about one to fifty-five.
+
+Chapter~\ref{ch:capital} returns to that ratio and shows why it is the
+number that decides the business.
+
+\section{Regolith handling in vacuum}
+
+Every material-handling intuition from Earth is wrong here, and it is worth
+being specific about how.
+
+\subsection{There is no atmosphere to carry anything}
+
+On Earth, excavating soil produces a dust cloud that disperses, and a
+ventilation system removes what remains. On the Moon there is no
+atmosphere, so every grain liberated from the soil stays in the working
+volume, and it stays there for the duration of the operation.
+
+For a plant moving 1,630 tonnes an hour, the working volume is whatever
+enclosure, duct or hood the design provides, and the liberated fines
+accumulate in it. The design constraint is not \emph{whether} there is dust;
+it is \emph{where the dust goes}, and the answer is nowhere.
+
+\subsection{The fines are the problem, and they are the product}
+
+The particle-size partitioning from Chapter~\ref{ch:origin} is the pivot of
+the entire plant. Grains below 50\,micrometres are about 45 percent of the
+mass of a mature soil and carry about 81 percent of the helium; below
+100\,micrometres the figures are about 63 percent and 86 percent.
+
+So the useful fraction of the resource is concentrated in exactly the
+material that is most difficult to handle. Fine regolith is cohesive, it
+adheres to surfaces, it forms a bow wave ahead of a wheel, and it does not
+pile at a natural angle of repose. Handling it in vacuum, where there is no
+air to fluidise it, is the defining engineering difficulty of the whole
+exercise.
+
+\subsection{It is abrasive, and it is charged}
+
+Lunar soil grains are angular and fractured, not rounded, and they cut.
+Two consequences follow: exposed surfaces --- bucket\idx{bucket-wheel excavator} edges, conveyor
+belts, screw flights, pump impellers --- wear, and the wear produces more
+angular fines, which accelerates the wear.
+
+Separately, in the absence of an atmosphere the grains acquire electrostatic
+charge, and charged dust adheres to surfaces with an enthusiasm that
+uncharged dust does not. Chapter~\ref{ch:dust} takes this apart; the
+engineering consequence here is that every surface in the plant is a filter
+that will clog unless it is designed to be cleaned.
+
+\section{Excavation}
+
+Three approaches appear in the literature, and the choice matters less than
+might be expected, because the excavation rate is not the binding
+constraint.
+
+\subsection{The scoop}
+
+A simple bucket or scoop\idx{scoop excavation}, dumping onto a conveyor. This is the Mark II
+arrangement, and its virtue is that it is a bulk earthmoving machine with
+four decades of terrestrial precedent and nothing clever in it. At 1,630
+tonnes an hour, it is a large machine: the Mark II footprint of about one
+square kilometre is what a year of digging at that rate looks like.
+
+\subsection{The auger and the drill}
+
+A rotating auger or coring drill\idx{drilling} raises material from depth. The advantage
+is that it can reach \emph{below} the gardened layer, into older, less
+mixed material. The disadvantage is that the material arrives as a slurry
+rather than a powder, and there is no air to carry the fines away from the
+bit.
+
+\subsection{The in-situ enclosure}
+
+A third approach deserves separate mention because it is the most interesting
+in the corpus: rather than excavating and hauling, enclose the soil and heat
+it \emph{in place}, gathering the gas as it evolves. The Chinese glass-bubble
+concept goes further still and proposes releasing the trapped gas by
+\emph{mechanical milling at ambient temperature} (Li and others, 2022),
+which would remove the thermal plant from the design entirely.
+
+Both of these are attractive for the same reason: they avoid moving the soil.
+If the resource can be extracted in place, the mass amplification stops being
+a logistics problem and becomes a drill problem.
+
+\section{Conveyance}
+
+Once liberated, the soil has to move. The Mark II design heats 556 tonnes
+an hour while excavating 1,630 tonnes an hour, which means beneficiation
+removes about two-thirds of the mass before the material reaches the
+thermal stage. That ratio is the plant's design signature and it is worth
+understanding, because it is the reason the plant is not simply a very large
+furnace.
+
+Conveying regolith is a specialist problem. The material is abrasive, it is
+partly cohesive, and it may be partly fluidised by the gas it releases as
+it heats --- which helps, and which is also a hazard, because the same
+behaviour in a sealed vessel is a pressure event.
+
+\section{Footprint and advance}
+
+The Mark II advances at 23\,m/hr, so a unit working continuously covers
+about 200\,km of trench\idx{trenching} per year. That has two consequences worth stating.
+
+The first is that the operation is a \emph{long thin strip}, not a pit.
+That is the right shape for a resource that is more or less uniformly
+distributed at the working concentration: there is no reason to dig deep
+where the resource is shallow and evenly spread, and every reason to keep
+moving.
+
+The second is that the excavated volume grows without bound. At 5 million
+tonnes a year, a unit running for ten years has moved 50 million tonnes and
+has dug a trench 200\,km long. At the modelled peak concentration, that
+trench covers about 2\times10$^6$\,km$^2$ of the best lunar real estate,
+which is to say a substantial fraction of it.
+
+\begin{deeper}{What the plant produces besides helium-3}
+The Mark II's volatile release is not a pure helium-3 stream. Heating
+lunar regolith to 700 degrees drives off the whole solar-wind gas inventory
+along with it, and the published release ratios are, per kilogram of
+helium-3: hydrogen 6,100\,kg, water 3,300\,kg, helium-4 3,100\,kg, carbon
+monoxide 1,900\,kg, carbon dioxide 1,700\,kg, methane 1,600\,kg and
+nitrogen 500\,kg (NASA 1990; Olson 2021).
+
+Two things follow, and they pull in opposite directions.
+
+The first is that the co-products dwarf the product. For every kilogram of
+helium-3, the plant produces more than three tonnes of water. Water is
+\emph{the} commodity that a lunar base camp buys first, and a helium-3
+plant that delivers 3,300\,kg of water per kilogram of product is, in
+water terms, a water mine with a helium-3 side product.
+
+The second is that the separation problem is far harder than \emph{separate
+helium-3 from everything else}. It is \emph{separate helium-3 from
+helium-4} --- and everything else in that gas stream has to be condensed
+first. Chapter~\ref{ch:capture} returns to this.
+
+It is worth stating plainly that the co-products may be the more valuable
+output. A 66\,kg-per-year helium-3 pilot, producing 215 tonnes of water a
+year, is a quite different proposition from the same plant valued only on
+its helium-3.
+\end{deeper}
+
+\begin{keytakeaways}
+\item The Mark II reference design is 18\,t landed, 200\,kWe, advancing at
+23\,m/hr, digging 1,630\,t/hr, and producing 33\,kg of helium-3 per year.
+\item Eighteen tonnes of hardware for thirty-three kilograms a year is a
+one-to-fifty-five ratio, and it is the ratio that decides the business.
+\item Vacuum removes every terrestrial handling assumption: liberated fines
+do not disperse, they accumulate.
+\item The helium is concentrated in the finest grains, which are also the
+hardest to handle, so the plant's central problem is powder handling.
+\item Excavation rate is not the binding constraint. Beneficiation removes
+about two-thirds of the mass before the thermal stage, and that ratio is the
+plant's design signature.
+\item The plant also produces 3,300\,kg of water, 6,100\,kg of hydrogen
+and 3,100\,kg of helium-4 per kilogram of helium-3 --- and the water alone
+may be worth more than the helium-3.
+\item One unit running for ten years digs a 200\,km trench, covering a
+meaningful fraction of the best lunar real estate.
+\end{keytakeaways}
+
+\begin{commonmyths}
+\item \textbf{"Extraction is a chemistry problem."} It is a bulk-solids
+handling problem. The chemistry is a single thermal step in a stream of
+powder.
+\item \textbf{"Dust is manageable with a vacuum."} Vacuum removes the air;
+it does not remove the dust, which stays in the working volume and adheres
+to everything.
+\item \textbf{"Digging deeper gets more helium-3."} It gets helium-3 that
+has been buried by gardening, and the concentration profile falls
+exponentially with depth at about 2.9\,m e-folding. There is a depth beyond
+which the concentration is worse than the surface, and it is shallow.
+\item \textbf{"The co-products are a nuisance."} They are three tonnes of
+water per kilogram of product, and water is the commodity a lunar base camp
+actually buys.
+\end{commonmyths}

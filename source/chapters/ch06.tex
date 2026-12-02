@@ -1,0 +1,189 @@
+% =====================================================================
+%  Chapter 6
+% =====================================================================
+\chapter{Beneficiation}
+\label{ch:beneficiate}
+
+Between the excavator and the furnace sits the stage that decides whether the
+plant is viable, and it is the stage about which the published record is
+thinnest. Beneficiation\idx{beneficiation} is the process of separating the helium-rich fine
+fraction from the bulk of the soil, and everything downstream --- the size of
+the thermal plant, the mass that has to be moved, the mass that has to be
+landed --- depends on how well it works.
+
+\section{Why separate at all}
+
+The reason is mass. The Mark II excavates 1,630 tonnes an hour and heats 556
+tonnes an hour. That two-to-three ratio is beneficiation at work: roughly
+two-thirds of the excavated mass is removed before the expensive step.
+
+If the fine fraction carries 81 percent of the helium in 45 percent of the
+mass, then a perfect separation\idx{separation} of the fines\idx{fines} would deliver the same helium
+from 45 percent of the soil --- a factor of about 2.2 in throughput, and a
+factor of 2.2 in thermal plant size.
+
+The arithmetic looks good. The engineering is the hard part.
+
+\section{The trains that have been proposed}
+
+\subsection{Electrostatic separation}
+
+The electrostatic\idx{electrostatic sizer} sizer is the standard train. Regolith grains carry
+electrostatic charge in the vacuum of the Moon, and fine particles respond
+more strongly to an electric field than coarse ones because their charge-to-
+mass ratio is higher. A coarse sieve\idx{sieving} followed by electrostatic separation
+therefore enriches the fine fraction without any consumable other than
+power.
+
+This is the most attractive route for a lunar plant, and the reason is not
+chemical. It needs no reagents, it needs no water, and it needs no
+separation of minerals by composition --- only by size. In an environment
+where every consumable must be imported or made from the regolith itself,
+a train that uses only power is a large advantage.
+
+The weakness is that the same physics that makes the separation work also
+makes the material stick to everything. The 1993 study that examined the
+beneficiation question warned that fine grains \emph{may tend to
+agglomerate}, and noted that the study chose to keep small particles of all
+minerals rather than risk separating out an ilmenite fraction, precisely
+because of that behaviour (Li and Wittenberg, 1993).
+
+\subsection{Magnetic separation of ilmenite}
+
+Ilmenite, $\mathrm{FeTiO_3}$, is the best helium trap among the common
+lunar minerals, and it is also magnetic. Separating it magnetically would
+concentrate the helium by a much larger factor than a size separation can,
+because it selects the mineral rather than the grain size.
+
+The catch is the same one that defeats electrostatic separation, and it is
+worse. Ilmenite makes up perhaps 10 to 30 percent of the regolith of some
+mare regions --- so a magnetic separation removes at most a few tens of
+percent of the mass, not two-thirds of it. And the concentration of
+helium-3 in the ilmenite fraction is not well established: the ilmenite-rich
+samples reach 180\,ppm of \emph{total} helium (Ehrenberg and others, 1972),
+but no source in the corpus states what fraction of the \emph{helium-3} sits
+in the ilmenite. This is an open question, and it is an expensive one to
+leave open, because it is the difference between a factor of two and a factor
+of ten in plant scale.
+
+\subsection{Simple sieving}
+
+Coarse sieving alone is remarkably effective, precisely because of the
+particle-size partitioning. A screen that passes 50\,micrometres and retains
+the rest removes about 55 percent of the mass while retaining only about 19
+percent of the helium --- so the retained coarse fraction is a waste stream
+carrying little helium, and the passed fraction is a helium-bearing powder
+that is much harder to handle than the original soil.
+
+This is the central irony of beneficiation. The material you want is a
+powder.
+
+\subsection{What the heat does}
+
+Heating alone releases the gas, and the Mark series design heats only the
+beneficiated fraction for exactly this reason: less mass through the
+furnace, less energy in the furnace, and the furnace is the expensive part.
+
+\section{The route that skips the furnace}
+
+The most interesting proposal in the corpus does not heat anything.
+
+If the helium in the glassy surface layers is trapped in gas bubbles --- as
+Li and others (2022) argue --- then it can be released by breaking the
+bubbles open, and breaking a bubble open can be done by \emph{milling the
+soil at ambient temperature}. The same work that concentrates the fines also
+releases the gas.
+
+If that is right, the plant changes shape entirely. There is no 700-degree
+thermal stage, no 12.3\,MW solar-thermal collector, and no radiator sized in
+hundreds of square metres. There is a mill, a collector, and a separation
+train.
+
+It is not yet established. The estimate of 0.26\times10$^9$\,kg in bubbles
+is a model of a mechanism that has been proposed and not yet demonstrated at
+scale, and the engineering of milling a powder in vacuum and capturing the
+gas it releases has not been designed. But it is the direction the evidence
+points, and a book that ignored it would be describing a dead end.
+
+\section{The number nobody has}
+
+There is a figure that appears throughout the economic literature and that no
+primary source establishes: the \emph{enrichment\idx{enrichment ratio} ratio} of lunar
+beneficiation. How much does concentrating the fines increase the helium-3
+concentration?
+
+Chapter~\ref{ch:capital} shows that the entire business case of Earth-return
+of a beneficiated concentrate depends on it --- and that no primary study
+establishes it in a form that would support a business case. The honest
+position, which the model in this book adopts, is that enrichment is
+\emph{plausible} and \emph{unquantified}, and that a cost estimate that
+assumes a specific value for it is an estimate of a hypothetical.
+
+\begin{deeper}{Why the fines are the whole problem}
+It is easy to read the particle-size partitioning as a convenient number
+that makes the arithmetic work. It is worth looking at what it does
+mechanically.
+
+A fine regolith grain is small, irregular and angular. It has a high
+specific surface area and a low shear strength relative to its weight. In
+air, a thin gas film around each grain --- or, in a humid environment, a
+capillary bridge --- lets grains slide past one another and gives a bulk
+material that flows. On the Moon there is no film and no bridge, and the
+cohesion that holds a fine powder together is real and is not a
+subtraction from the measured strength; it \emph{is} the measured strength.
+
+The consequence is that lunar regolith behaves as a cohesive granular
+material in the regime where terrestrial regolith behaves as a
+free-flowing powder. Every handling step in a terrestrial design --- screw
+conveyors, pneumatic transfer, chute flow, bin discharge --- depends on
+flow properties that do not exist here.
+
+This is why the electrostatic route is attractive despite the agglomeration
+warning: it does not need the material to flow. It needs it to be
+accelerated in a field, and a charged grain in an electric field is
+accelerated whether or not it would have flowed.
+
+It is also why the book does not present a shovel-and-furnace design as
+settled. The plant that works may look nothing like the Mark II, and the
+1996 design should be read as the best-documented \emph{arithmetic} rather
+than the best \emph{engineering}.
+\end{deeper}
+
+\begin{keytakeaways}
+\item Beneficiation removes about two-thirds of the excavated mass before
+the thermal stage, and that ratio is what makes the thermal plant
+affordable.
+\item Electrostatic separation is the most attractive route for a lunar
+plant because it uses power rather than reagents, and its weakness ---
+agglomeration of fine grains --- is the same weakness the material has
+everywhere else.
+\item Magnetic ilmenite separation would enrich more strongly but removes
+only a few tens of percent of the mass, and no published source states what
+fraction of the helium-3 actually sits in the ilmenite.
+\item Simple sieving is remarkably effective, because the helium is
+concentrated in the fines --- and it produces a powder, which is the
+hardest thing to move.
+\item The glass-bubble route releases the gas by milling at ambient
+temperature and removes the furnace, the collector and the radiator from the
+design. It is unproven but it is the direction the evidence points.
+\item The enrichment ratio of lunar beneficiation appears throughout the
+economic literature and is established by no primary source. A cost estimate
+that assumes a value for it is an estimate of a hypothetical.
+\end{keytakeaways}
+
+\begin{commonmyths}
+\item \textbf{"Beneficiation is just screening."} Screening is the easiest
+part of it. The difficulty is handling the resulting powder in vacuum
+without a gas to fluidise it.
+\item \textbf{"Ilmenite carries most of the helium."} Ilmenite is the best
+trap, and it carries a lot of \emph{total} helium, but no published source
+quantifies the helium-3 fraction, and ilmenite is only a few tens of percent
+of the mass.
+\item \textbf{"We know how much enrichment is possible."} We do not. This
+is the least-supported number in the entire economic literature, and it is
+the one that most changes the answer.
+\item \textbf{"More processing means more energy."} More processing means
+less mass through the furnace, and the furnace is where the energy is. The
+right comparison is mass-heated per kilogram of product, not energy per
+kilogram of soil.
+\end{commonmyths}

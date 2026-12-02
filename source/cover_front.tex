@@ -1,0 +1,83 @@
+% =====================================================================
+%  Front cover — Mining Helium-3 on the Moon
+%  Typeset standalone at the 6 x 9 in trim, full bleed.
+% =====================================================================
+\documentclass{article}
+\usepackage[paperwidth=6in,paperheight=9in,margin=0pt]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+
+\setmainfont{Outfit}[
+  UprightFont={Outfit Regular}, BoldFont={Outfit Bold},
+  ItalicFont={Outfit Regular}, ItalicFeatures={FakeSlant=0.20},
+  BoldItalicFont={Outfit Bold}, BoldItalicFeatures={FakeSlant=0.20},
+  Ligatures={TeX}]
+\setsansfont{Outfit}[
+  UprightFont={Outfit Regular}, BoldFont={Outfit Bold},
+  ItalicFont={Outfit Regular}, ItalicFeatures={FakeSlant=0.20},
+  BoldItalicFont={Outfit Bold}, BoldItalicFeatures={FakeSlant=0.20},
+  Ligatures={TeX}]
+\setmonofont{DejaVu Sans Mono}[
+  UprightFont={DejaVu Sans Mono}, BoldFont={DejaVu Sans Mono Bold},
+  Ligatures={TeX}]
+
+\definecolor{ink}{HTML}{0B0E14}
+\definecolor{accent}{HTML}{6FD3E7}
+\definecolor{amber}{HTML}{E8A94E}
+\definecolor{txt}{HTML}{E8ECF2}
+\definecolor{dim}{HTML}{93A0B0}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=south west,inner sep=0] at (current page.south west)
+    {\includegraphics[width=\paperwidth,height=\paperheight]{../figures/cover_front_art.jpg}};
+
+  \node[anchor=south west,inner sep=0,text=accent] at ([xshift=0.55in,yshift=8.42in]current page.south west)
+    {\fontsize{7.0}{8.4}\selectfont\sffamily\bfseries
+     \addfontfeatures{LetterSpace=18}A SELF-CONTAINING RESOURCE};
+
+  \node[anchor=south west,inner sep=0,text=txt] at ([xshift=0.55in,yshift=8.00in]current page.south west)
+    {\fontsize{26.5}{31}\selectfont\sffamily\bfseries MINING HELIUM-3};
+
+  \node[anchor=south west,inner sep=0,text=txt] at ([xshift=0.55in,yshift=7.58in]current page.south west)
+    {\fontsize{26.5}{31}\selectfont\sffamily\bfseries ON THE MOON};
+
+  \fill[accent] ([xshift=0.55in,yshift=7.22in]current page.south west)
+         rectangle ([xshift=5.45in,yshift=7.245in]current page.south west);
+
+  \node[anchor=south west,inner sep=0,text=txt,align=left] at ([xshift=0.55in,yshift=7.00in]current page.south west)
+    {\fontsize{9.4}{12.2}\selectfont\sffamily
+     An Engineering Roadmap, a Full Cost Budget,\\
+     and What Could Kill the Plant};
+
+  \node[anchor=south west,inner sep=0,text=amber,align=left] at ([xshift=0.55in,yshift=6.52in]current page.south west)
+    {\fontsize{8.6}{11.5}\selectfont\sffamily\itshape
+     Ninety-one thousand tonnes of soil per kilogram.\\
+     The market is 1.5 kilograms a year.};
+
+  \node[anchor=south west,inner sep=0,text=accent] at ([xshift=0.55in,yshift=2.06in]current page.south west)
+    {\fontsize{8.4}{10}\selectfont\sffamily\bfseries On the arithmetic of a lunar mine};
+
+  \node[anchor=south west,inner sep=0,text=txt] at ([xshift=0.55in,yshift=1.82in]current page.south west)
+    {\fontsize{12.4}{14.5}\selectfont\sffamily\bfseries GERALD ENRIQUE};
+
+  \node[anchor=south west,inner sep=0,text=txt] at ([xshift=0.55in,yshift=1.61in]current page.south west)
+    {\fontsize{12.4}{14.5}\selectfont\sffamily\bfseries NELSON MC KENZIE};
+
+  \fill[accent] ([xshift=0.55in,yshift=1.34in]current page.south west)
+         rectangle ([xshift=1.11in,yshift=1.362in]current page.south west);
+
+  \node[anchor=south west,inner sep=0,text=dim,align=left] at ([xshift=0.55in,yshift=0.60in]current page.south west)
+    {\fontsize{8.4}{11.8}\selectfont\sffamily
+     \textcopyright\ 2026 Gerald Enrique Nelson Mc Kenzie\\
+     Tico Internet LLC\\
+     2026 First Edition\\
+     Apache License 2.0\\
+     DOI 10.5281/zenodo.24757821};
+\end{tikzpicture}
+\end{document}

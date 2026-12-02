@@ -1,0 +1,230 @@
+% =====================================================================
+%  Front matter
+% =====================================================================
+
+% ---- Half title -------------------------------------------------------
+\thispagestyle{empty}
+\null
+\vfill
+\begin{center}
+  {\sffamily\bfseries\fontsize{20}{24}\selectfont\color{txt}\bookTitle\par}
+  \vspace{12pt}
+  {\sffamily\fontsize{10.6}{13}\selectfont\color{txtdim}\bookSubtitle\par}
+\end{center}
+\vfill
+\null
+\newpage
+
+% ---- Title page -------------------------------------------------------
+\thispagestyle{empty}
+\null
+\vfill
+\begin{center}
+  {\ttfamily\fontsize{8.4}{10}\selectfont\color{accent}\MakeUppercase{Tico Internet LLC}\par}
+  \vspace{22pt}
+  {\sffamily\bfseries\fontsize{26}{30}\selectfont\color{txt}\bookTitle\par}
+  \vspace{14pt}
+  {\sffamily\fontsize{11.4}{14.5}\selectfont\color{txtdim}\bookSubtitle\par}
+  \vspace{30pt}
+  {\textcolor{accent}{\rule{1.9in}{1.2pt}}\par}
+  \vspace{22pt}
+  {\sffamily\fontsize{12.4}{15}\selectfont\color{txt}\bookAuthor\par}
+  \vspace{8pt}
+  {\ttfamily\fontsize{9.4}{12}\selectfont\color{txtdim}\bookEdition\par}
+  \vspace{8pt}
+  {\ttfamily\fontsize{9.4}{12}\selectfont\color{txtdim}DOI \bookDOI\par}
+\end{center}
+\vfill
+\null
+\newpage
+
+% ---- Copyright page ---------------------------------------------------
+\thispagestyle{plain}
+\noindent
+{\sffamily\fontsize{9.4}{13}\selectfont\color{txt}
+\textbf{Copyright}\hfill\bookCopyright\par
+\vspace{10pt}
+\textbf{Publisher}\hfill\bookImprint\par
+\textbf{Edition}\hfill\bookEdition\par
+\textbf{Licence}\hfill\bookLicense\par
+\textbf{DOI}\hfill\bookDOI\par
+\vspace{16pt}
+
+\noindent
+This book is published under the Apache License, Version 2.0. The complete licence
+text is available at \url{https://www.apache.org/licenses/LICENSE-2.0}.\par
+\vspace{12pt}
+
+\noindent
+\textbf{Public content notice.} The content of this book is public and
+non-classified. Every fact, figure, measurement, and quotation presented here is
+drawn from published and openly available sources \textemdash{} peer-reviewed
+papers, government technical reports, mission documentation, and manufacturer
+datasheets \textemdash{} each identified in the source ledger and, where the
+claim is load-bearing, cited in the text with its primary reference. Nothing in
+this volume is derived from restricted, proprietary, or export-controlled
+material. It is published under an open licence for free educational and
+research use.\par
+\vspace{12pt}
+
+\noindent
+\textbf{Scope and safety.} The extraction concepts described here are
+engineering studies and laboratory work. None has been operated at industrial
+scale, and no design in this book has been flight-qualified, tested in
+vacuum, or operated on the Moon. A helium-3 extraction plant handles
+regolith at a rate of a thousand tonnes an hour, in vacuum, with a powder that
+is abrasive, electrostatically charged and toxic to breathe. The hazard
+sections in Part IV and Part V are written to be read as engineering
+requirements, not as reassurance.\par
+\vspace{12pt}
+
+\noindent
+\textbf{Facts current as of} \bookFactsDate. Prices, launch rates and the
+state of the market move; the arithmetic in this book does not, but the
+inputs do. Chapter~\ref{ch:model} carries the model, and the model carries
+its own inputs.\par
+\vspace{12pt}
+
+\noindent
+\textbf{Reproduction and verification.} Every figure in this book is generated
+from a named, inspectable data source by a script carried with the manuscript.
+The resource and cost model is shipped as source code in \texttt{code/}.
+Chapter~\ref{ch:model} states where each input came from and how it may be
+re-derived.\par
+\vspace{12pt}
+
+\noindent
+\textbf{Notation.} Vectors are bold; scalars are italic. $\mathrm{m}$, $\mathrm{s}$,
+$\mathrm{kg}$, $\mathrm{N}$, $\mathrm{W}$, $\mathrm{J}$ and $\mathrm{A}$ are SI units
+throughout. Concentrations of helium-3 in regolith are given in parts per
+billion by mass and written \ppb. Angles are in degrees unless the text
+says otherwise.\par
+}
+\newpage
+
+% ---- Dedication -------------------------------------------------------
+\thispagestyle{empty}
+\null
+\vfill
+\begin{center}
+\begin{minipage}{0.78\textwidth}
+\centering
+\begin{epigraph}
+The Moon has more than anyone needs and less than anyone can reach, and the
+distance between those two facts is the entire subject.
+\end{epigraph}
+\end{minipage}
+\end{center}
+\vfill
+\null
+\newpage
+
+% ---- Contents ---------------------------------------------------------
+\pagenumbering{roman}
+\setcounter{page}{1}
+\tableofcontents
+\newpage
+
+% ---- List of figures --------------------------------------------------
+\listoffigures
+\newpage
+
+% ---- List of tables ----------------------------------------------------
+\listoftables
+\newpage
+
+% ---- Preface ----------------------------------------------------------
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+
+This book answers a question with a number in it. How much helium-3 is on the
+Moon, and what would it take to get it out safely. The question sounds
+simple and the answer is not, for a reason that is worth stating at the
+outset: \emph{the answer is a set of numbers rather than a figure}, and the
+numbers disagree with each other, and the disagreements are informative.
+
+The resource is real. Between 220,000 tonnes and 2.6 billion tonnes, with a
+modern global estimate of about 660,000 tonnes, depending on how the solar
+wind fluence, the regolith turnover and the helium retention are modelled.
+The extraction engineering is understood, in outline and in places in detail,
+and the best-documented concept --- the Mark-series miner of the University of
+Wisconsin --- was costed, in full, in 1996.
+
+What this book finds is that the popular account of both facts is wrong in a
+consistent direction, and wrong by large factors. The concentration is in
+parts per billion and not parts per million, which makes the mass of soil
+that must be processed per kilogram of product between 38,000 and 417,000
+tonnes rather than the few tonnes that the popular figures imply. The market
+is about 1.5 kilograms a year and about twenty-five million dollars, not
+thousands of tonnes and trillions. The price that circulates in 2025 and 2026
+press coverage is a research-quantity quote from a company announcement.
+And the capital cost, which is the number that decides the matter, has moved
+against the project by a factor of about twelve hundred since 1990, because
+the price of putting a kilogram on the lunar surface is now a measured thing
+and in 1990 it was an assumption.
+
+None of that makes the subject dull. It makes it an engineering subject
+rather than a treasure subject, and the engineering is genuinely hard and
+genuinely open. The powder handling of a cohesive, abrasive, electrically
+charged granular material in vacuum is a problem nobody has solved at scale.
+The separation of helium-3 from helium-4 is a laboratory technique being
+asked to work at a hundred kilograms a second. The thermal plant is a
+12\,MW solar-thermal moving-bed heat exchanger that has never been run hot.
+And the most interesting possibility in the literature --- that the helium
+is in gas bubbles and can be released by milling at ambient temperature, which
+would remove the furnace, the collector and the radiator from the design
+entirely --- is unproven and almost entirely unexploited.
+
+The book is organised as an argument rather than as a catalogue. Part I
+establishes what is known and how well it is known. Part II builds the plant
+and explains why the only architecture that survives arithmetic is the one
+that never moves the soil at all. Part III puts a price on it, from the mass
+amplification through the energy budget to the delivered cost per kilogram
+and the market that would have to exist. Parts IV and V take the hazards
+seriously, because a plant that handles a thousand tonnes of regolith an hour
+in vacuum is a safety problem before it is an engineering one. Part VI ships
+the model and says what would have to be true for the conclusion to change.
+
+A word on tone. The numbers in the popular literature on this subject have
+been wrong by three to six orders of magnitude for thirty years, and they
+have been wrong in the direction that makes the project look better. That
+pattern is worth naming rather than quietly correcting, so this book states
+its sources, marks what could not be verified, and shows the arithmetic rather
+than the conclusion.
+
+\newpage
+
+% ---- How to use this book -----------------------------------------------
+\chapter*{How to Use This Book}
+\addcontentsline{toc}{chapter}{How to Use This Book}
+
+The book has six parts and can be read in more than one order.
+
+\textbf{Parts I to III --- the argument.} Chapters 1 to 4 establish the
+resource: what helium-3 is, where it comes from, how much there is, and
+what the concentration actually is. Chapters 5 to 9 build the plant.
+Chapters 10 to 14 cost it. A reader who wants the conclusion and its basis
+should read Chapter 1, then Chapter 10, then Chapter 12, then Chapter 14.
+
+\textbf{Parts IV and V --- the hazards.} Chapters 15 to 20 cover what can
+hurt the plant and what can hurt the people running it: the regolith as a
+material, the vacuum it lives in, the dust, the fourteen-day night, the
+cryogenic end, and the failure modes. These are written as engineering
+requirements.
+
+\textbf{Part VI --- the model.} Chapter 21 explains the shipped code and
+how to run it. Chapter 22 sets out what would have to change for the book's
+conclusion to be wrong, and which measurement would settle each open
+question.
+
+Three conventions are worth knowing in advance. First, every number carries
+its provenance: a measured quantity is cited to its source, a fitted quantity
+to the fit, and an extrapolated quantity is drawn past a visible boundary in
+the figure. Second, the book distinguishes what has been \emph{flown} from
+what has been \emph{proposed}; a great deal of the lunar resource
+literature is the second kind. Third, where the literature disagrees, the
+disagreement is reported rather than resolved by assertion \textemdash{} and
+Chapter 11 is devoted to the single largest unresolved conflict in the
+subject.
+
+\newpage

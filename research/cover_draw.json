@@ -1,0 +1,39 @@
+{
+  "pool": [
+    "retro sci-fi pulp",
+    "minimalist geometric",
+    "vaporwave",
+    "blueprint technical drawing",
+    "watercolour",
+    "art deco",
+    "cyberpunk neon",
+    "vintage NASA poster",
+    "Swiss International style",
+    "paper-cut layers",
+    "holographic gradient",
+    "woodcut linocut",
+    "isometric 3D",
+    "ink and line art"
+  ],
+  "seed": 1052821254757821,
+  "seed_source": "digits of the book DOI 10.5281/zenodo.24757821",
+  "draw_order": [
+    "art deco",
+    "minimalist geometric",
+    "Swiss International style",
+    "blueprint technical drawing",
+    "cyberpunk neon",
+    "vintage NASA poster",
+    "ink and line art",
+    "retro sci-fi pulp",
+    "woodcut linocut",
+    "watercolour",
+    "isometric 3D",
+    "holographic gradient",
+    "paper-cut layers",
+    "vaporwave"
+  ],
+  "chosen": "art deco",
+  "date": "2026-12-02",
+  "note": "drawn by random draw from the house pool for this title; seed recorded"
+}

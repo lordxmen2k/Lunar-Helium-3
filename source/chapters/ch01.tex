@@ -1,0 +1,208 @@
+% =====================================================================
+%  Chapter 1
+% =====================================================================
+\chapter{The Question and the Answer}
+\label{ch:question}
+
+\begin{epigraph}
+Every number in this subject was measured on the wrong side of the Moon, or
+modelled from something that was, and the difference between those two facts
+is the whole book.
+\end{epigraph}
+
+There is a story that has been told for thirty-five years, and it is nearly
+all true. The Moon has helium-3\idx{helium-3}. Helium-3 would fuel a kind of fusion
+reactor that produces electricity without a neutron\idx{neutrons} and without radioactive
+waste. The resource is worth trillions of dollars. What stops us is
+engineering: the helium-3 is spread so thinly through the soil that getting
+a kilogram means moving a mountain, and nobody has built the machine that
+does it.
+
+Almost every part of that is right. What is wrong is the scale, and the
+scale runs in a direction nobody expects.
+
+\section{What helium-3 is, and why anyone wants it}
+
+Helium-3 is the heaviest stable isotope\idx{isotopes} of helium: two protons, one
+neutron. Its interest is not in what it does but in what it does \emph{not}
+do.
+
+The deuterium-tritium\idx{deuterium-tritium fusion}\idx{tritium} fusion reaction that most fusion programmes pursue
+sends out 14.1\,MeV neutrons. Those neutrons strike the reactor's first
+wall and make it radioactive, so the structure must be replaced on a
+maintenance schedule, and the activation products are somebody else's disposal
+problem. Helium-3 fusion sends out a proton and an alpha particle instead:
+\begin{equation}
+\mathrm{D} + {}^{3}\mathrm{He} \rightarrow {}^{4}\mathrm{He} + p + 18.35\,\mathrm{MeV}.
+\label{eq:reaction}
+\end{equation}
+There are no neutrons, so no activation of the vessel, and the only
+radioactive waste is the deuterium and the helium-3 itself. The reaction is
+also what makes it \emph{hard}: the reacting species must be held at a far
+higher temperature than deuterium-tritium fusion requires, because the
+Coulomb barrier\idx{Coulomb barrier} between a deuteron and a helium-3 nucleus is larger than
+between two deuterons.
+
+The reward is energy density\idx{energy density}. Equation~\ref{eq:reaction} releases
+18.35\,MeV per reaction. Divide by the molar mass of helium-3 and the
+arithmetic is not subtle. Writing $E_{\mathrm{reac}}$ for the energy released per reaction, $N_A$ for Avogadro's number and $M$ for the molar mass:
+
+\begin{equation}
+\begin{aligned}
+E_{3\mathrm{He}} & = \frac{N_A}{M}\ E_{\mathrm{reac}}\\
+  & = \frac{6.022\times10^{23}}{3.016\times10^{-3}}\ \times 2.941\times10^{-12}
+  & = 5.87\times10^{14} \mathrm{J/kg}.
+\end{aligned}
+\label{eq:energy}
+\end{equation}
+
+That is 163\,GWh of fusion heat in a kilogram. For comparison, a kilogram
+of natural uranium\idx{uranium} burned in a light-water reactor yields roughly 45\,MWh,
+and a kilogram of coal\idx{coal} about 6.2\,kWh. Helium-3 carries about
+\textbf{3,600 times the energy of the uranium} and about
+\textbf{26 million times the energy of the coal}, per kilogram.
+
+Those are the numbers that make the story worth telling. They are also the
+numbers that make people stop counting.
+
+\section{What the story leaves out}
+
+Here is what a kilogram of helium-3 actually requires, and the arithmetic is
+not in dispute because it is not a matter of opinion. It is division.
+
+Helium-3 reaches the lunar surface as a trace constituent of the solar wind,
+and it accumulates in the regolith at a concentration measured on returned
+Apollo and Luna samples. The measured range is \textbf{2.4 to 26 parts per
+billion by mass}, and the best-documented single figure is the Apollo 11 bulk
+sample, which averaged 11.8\,ppb (Olson 2021). The global average across
+the returned samples is about 4.2\,ppb (Crawford 2014).
+
+So to obtain one kilogram of helium-3 from regolith at the Apollo 11 mean
+concentration, you must process
+
+\begin{equation}
+m_{\text{regolith}} = \frac{1\ \mathrm{kg}}{11.8\times10^{-9}}
+= 8.47\times10^{7}\ \mathrm{kg} \approx 85{,}000\ \mathrm{tonnes}.
+\label{eq:amplification}
+\end{equation}
+
+Eighty-five thousand tonnes of lunar soil, per kilogram of product. At the
+global-average concentration it is 240,000 tonnes. At the low end of the
+measured range it is 417,000 tonnes.
+
+That is the number that should govern every subsequent argument, and it is
+the number the popular account never states. \emph{Many tonnes of regolith
+must be processed to obtain one gram of helium-3} is a sentence that appears
+in encyclopedia articles about this subject; the version that survives
+arithmetic replaces \emph{gram} with \emph{kilogram} and moves the
+concentration from \emph{ppm} to \emph{ppb}, and those two edits change the
+answer by four orders of magnitude.
+
+\section{The answer, stated plainly}
+
+The book is going to argue a position, and it is better to state it in the
+first chapter than to let it emerge over thirty pages.
+
+\begin{quote}
+\small
+The helium-3 is there. The engineering to extract it is understood in
+outline and has been worked out in detail at least once. What has never
+existed is a buyer at scale, and the resource turns out to be \emph{dilute}
+rather than \emph{scarce}: the constraint on lunar helium-3 is not how much
+there is, but how much soil has to be moved to get it, and who is willing to
+pay for the moving.
+\end{quote}
+
+Everything in Parts I to III follows from that. Part I establishes the
+resource and, more importantly, establishes how much of it is actually known
+rather than assumed. Part II builds the plant: what it has to do, what the
+published engineering actually looks like, and why the only architecture that
+survives arithmetic is the one that never moves the soil at all. Part III
+puts a price on it, from the mass amplification through the energy budget to
+the delivered cost per kilogram, and then asks who would buy that kilogram.
+Parts IV and V take the hazards seriously, because a plant that handles
+1,258 tonnes of regolith an hour in vacuum is a safety problem before it is
+an engineering one. Part VI gives you the model, so that every number in the
+book can be recomputed, and then asks what would have to change.
+
+\section{The three corrections this book makes}
+
+Before the argument, the corrections, because they are the reason the
+argument is worth making.
+
+\subsection{The concentration is in parts per billion, not parts per million}
+
+The most repeated figure in the popular literature is that lunar soil
+contains about 40\,ppm of helium-3. That number is wrong, and it is wrong
+in an instructive way: it is the figure for \emph{total helium}, the
+sum of helium-3 and helium-4, in mare soils. The total is genuinely in that
+range, from 5 to 50\,ppm, and high-titanium mare material reaches 180\,ppm
+in ilmenite-rich samples (Ehrenberg and others, 1972). But the helium-3
+fraction of that total is set by the solar-wind abundance ratio, which is
+$(4.47\pm0.13)\times10^{-4}$ and has been constant over the four billion
+years of implantation (Heber, Baur and Wieler, 2003), and Chang'e-6's
+farside samples confirm it at $(4.16\pm0.15)\times10^{-4}$.
+
+Multiply the two and you get the truth: helium-3 in mare regolith at single
+digits to low tens of parts per billion.
+
+\subsection{The reaction does not produce a neutron}
+
+The popular description of helium-3 fusion sometimes mentions a 14.1\,MeV
+neutron. That is deuterium-tritium. The helium-3 reaction produces a
+14.7\,MeV proton and a 3.5\,MeV alpha particle, and the total is
+18.35\,MeV. The distinction matters because the absence of neutrons is the
+entire reason helium-3 was proposed in the first place.
+
+\subsection{The popular price has no primary source}
+
+There is no NASA, DOE or academic study that puts the price of lunar
+helium-3 at \$28 per kilogram and terrestrial helium-3 at \$60 per
+kilogram. The 1990s primary studies cost the fuel at \$1,000 to \$2,000
+\emph{per gram}, which is \$1 million to \$2 million per kilogram. The
+\$28 figure is the price of gold, in dollars per gram, and the \$60 figure
+is the industrial price of helium-4, a different isotope entirely. The
+familiar \$3 trillion total value is press arithmetic on a rounded
+inventory and an assumed price, and in 2026 versions of it have appeared
+with an explicitly machine-generated derivation attached.
+
+These are not pedantic corrections. Each of them moves a number by three to
+six orders of magnitude, and a reader who has absorbed the popular version
+will not be able to follow the argument in Part III.
+
+\begin{keytakeaways}
+\item One kilogram of helium-3 yields 163\,GWh of fusion heat, about
+3,600 times a kilogram of natural uranium and 26 million times a kilogram of
+coal.
+\item At the measured concentration of 2.4 to 26\,ppb, one kilogram of
+helium-3 requires between 38,000 and 417,000 tonnes of regolith. The
+constraint on the resource is dilution, not scarcity.
+\item The popular \emph{40\,ppm} figure is total helium, not helium-3.
+The solar-wind helium-3 to helium-4 ratio, $(4.47\pm0.13)\times10^{-4}$,
+has been constant for four billion years.
+\item The helium-3 reaction produces no neutron. That is the entire reason
+it was proposed.
+\item The familiar \$28/kg and \$60/kg prices have no primary source. The
+1990s studies cost the fuel at \$1,000 to \$2,000 per \emph{gram}.
+\item The position this book defends: the helium-3 is real and the
+engineering is understood, but the market that would justify a fleet does
+not exist, and the resource is diluted rather than scarce.
+\end{keytakeaways}
+
+\begin{commonmyths}
+\item \textbf{"Helium-3 is the fuel of the future."} It is a candidate
+fuel, one of several, whose difficulties include a plasma\idx{plasma} roughly four and
+a half times hotter than deuterium-tritium fusion requires and a triple
+product around fifty times harder to achieve (Wurzel and Hsu, 2021).
+\item \textbf{"The Moon is full of it."} It is full of soil, thinly
+dusted with helium-3, in a concentration measured only on returned samples
+taken at low latitude on the near side. There is no measurement of helium-3
+on the Moon itself.
+\item \textbf{"It is worth trillions."} The value depends entirely on a
+price that has never been paid at scale and on a demand that does not
+currently exist. Chapter~\ref{ch:market} puts the actual market at about
+1.5\,kg per year worldwide.
+\item \textbf{"The obstacle is engineering."} The obstacle is arithmetic.
+The engineering was worked out in the 1990s. The arithmetic has not changed,
+and the launch cost has gone up relative to what those studies assumed.
+\end{commonmyths}

@@ -1,0 +1,298 @@
+% =====================================================================
+%  Chapter 16
+% =====================================================================
+\chapter{Working in Vacuum}
+\label{ch:vacuum}
+
+Chapter~\ref{ch:regolith} dealt with the material. This chapter deals with
+the environment, and the environment is the other half of the handling
+problem. A terrestrial plant design is a set of decisions taken with four
+services from the atmosphere running in the background. On the Moon, all
+four are absent, and none of the four was ever noticed as a service,
+because nobody has ever costed its replacement.
+
+\section{Four services an atmosphere provides}
+
+\textbf{Convection.} On Earth, almost every hot surface rejects its heat
+to the air. Radiators are used only where air is unavailable or the
+temperature is too high for it. On the Moon, radiation is the only
+mechanism, and radiator area becomes a structural quantity that sets the
+size and the mass of the plant.
+
+\textbf{Dispersion.} A dust cloud on Earth is a local problem that the
+atmosphere dilutes and a ventilation system removes. In vacuum\idx{vacuum}, every
+grain liberated stays in the working volume for as long as the operation
+runs, and then sticks to the first surface it meets.
+
+\textbf{Dilution.} A leak on Earth is a leak into a large, well-mixed
+reservoir whose composition nobody is watching. The same leak in a sealed
+volume on the Moon is a monotonic pressure rise with a deadline.
+
+\textbf{Breathable air.} And beneath all three, the assumption that the
+machine is surrounded by a working fluid --- for lubrication\idx{lubrication in vacuum}, for cooling
+bearings, for carrying heat away from a shaft --- that can be pumped
+somewhere harmless.
+
+None of these is a convenience. Each one is load-bearing\idx{bearings} in a design that
+was drawn up on Earth, and each one has to be replaced by something.
+
+\section{What a leak means when nothing carries it away}
+
+For a rigid vessel of volume \(V\) containing gas at temperature \(T\),
+a leak of molar flow rate \(\dot{n}\) raises the pressure at a rate
+fixed by the ideal gas law,
+
+\[
+  \frac{dp}{dt} = \frac{\dot{n} R T}{V} \quad
+  \Longleftrightarrow \quad
+  \frac{dp}{dt} = \frac{\dot{m} R T}{M V} ,
+\]
+
+where \(R\) is the universal gas constant and \(M\) the molar mass. The
+integrated form, \(\Delta p = \dot{n} R T \Delta t / V\), is the whole
+engineering statement: in a sealed volume the pressure rise is
+\emph{linear in time and does not stop}. There is no atmospheric dilution
+to set a ceiling, and no wind to carry the leak away. The only question is
+how long the leak rate can be sustained before the pressure reaches the
+limit the vessel was designed for.
+
+The reference design gives us that limit. The Mark-series heat exchanger is
+held internally at 15\,kPa of evolved solar-wind hydrogen (Olson 2021).
+That is the design pressure of a process volume, and it converts directly
+into a leak budget.
+
+\begin{deeper}{A leak budget of a few nanograms a second}
+Take one cubic metre of process volume at 700\,K and 15\,kPa of hydrogen.
+The gas it contains is
+
+\[
+  n = \frac{pV}{RT} = \frac{15{,}000 \times 1}{8.314 \times 700}
+    = 2.58\ \mathrm{mol},
+\]
+
+which is 2.58 times 2.016\,g\,mol$^{-1}$, or about 5.2 grams of hydrogen
+in the whole cubic metre.
+
+Now hold that pressure for the length of a lunar night\idx{the lunar night}, 14 days, or
+1,209,600 seconds, and the entire leak allowance of that cubic metre is
+
+\[
+  \frac{5.2\ \mathrm{g}}{1.2096\times10^{6}\ \mathrm{s}}
+    \approx 4.3\ \mathrm{ng\,s^{-1}} .
+\]
+
+Four nanograms a second, per cubic metre, for fourteen days. That is the
+number a vacuum engineer actually works to, and it is a number that cannot
+be checked with a leak detector on the ground and cannot be allowed for on
+the Moon.
+
+On Earth the same leak is a non-event. It disperses, the partial pressure
+of the leaked species above background is irrelevant, and there is no
+concept of a dangerous pressure for a leak of this size. The entire
+difference between the two cases is the absence of the fourth service.
+\end{deeper}
+
+The scale makes the problem worse, because the plant is not only a vessel
+but a gas source. For every kilogram of helium-3 recovered, the process
+liberates about 10,000 kilograms of co-products: 6,100\,kg of hydrogen,
+3,300\,kg of water, 3,100\,kg of helium-4, 1,900\,kg of carbon
+monoxide, 1,700\,kg of carbon dioxide, 1,600\,kg of methane and
+500\,kg of nitrogen (NASA 1990; Olson 2021). None of that can be vented,
+because there is nowhere to vent it to. It has to be captured, condensed
+and separated --- which is why the process chain ends in a cryogenic
+separation below 5\,K (NASA 1990) and why the Mark design uses a palladium
+diffuser for the hydrogen (Olson 2021).
+
+There is a second consequence that has nothing to do with pressure and
+everything to do with chemistry. The evolved stream contains hydrogen,
+carbon monoxide and methane. On Earth a leak of that mixture into a
+ventilated volume is diluted to safe concentration by the very air that
+the leak itself displaces. In a sealed volume there is no dilution at all,
+so the composition of the process volume has to be managed by design ---
+purged, diluted with a working gas, or kept below the concentrations at
+which an ignition source becomes credible. The design pressure and the
+design composition are one problem, not two.
+
+The standard has already caught up with this. NASA requires contamination
+monitoring and alerting for toxic releases, systems leaks and externally
+originated events, before, during and after an event, with both local and
+remote crew alerting (NASA 2022). That requirement is written for exactly
+the regime described above.
+
+\section{Tribology without a fluid film}
+
+Metal-on-metal contact in vacuum is not metal-on-metal contact on Earth,
+for two separate reasons, and a regolith plant sits on top of both.
+
+The first is the lubricant. In air or in oil, a fluid film separates the
+surfaces and carries the load. In vacuum, the lubricant evaporates: the
+vapour pressure that keeps a film stable at ambient pressure is exactly
+what removes it at low pressure. The practical consequences are standard:
+organic lubricants are unusable, seals have to be designed around
+elastomer contact with low-outgassing\idx{outgassing} materials, and the design life of
+any dynamic joint is set by an evaporation rate rather than by a fatigue
+allowance.
+
+The second is the metal itself. Where two clean metals touch without an
+oxide layer or an adsorbed film, the contact can weld: the metallic
+bonds across the interface reform and the joint becomes one piece of
+metal. Lunar regolith changes the picture, because the third body is not
+a lubricant but an abrasive, and the third body is glass-bonded and
+angular. But the abrasive is made of the same material that the process
+makes, so the closed loop returns --- bearing races and seals wear\idx{wear rate}, the
+wear products are glassy angular fines, and those fines are the most
+abrasive material in the stream and the most strongly charging.
+
+The evidence available for this chapter is thin and the book does not
+pretend otherwise. No primary measurement of lunar regolith abrasivity,
+and no study of seal\idx{seals} or bearing failure caused by lunar dust, was located
+for this book; Apollo had no seals to fail. What is documented is that
+dust control has been an identified NASA research gap since 1993 (Kenniss
+and Harris 1993) and is now a formal requirement (NASA 2022). So the
+mechanism is certain and unquantified.
+
+There is a second-order effect that is equally certain and equally
+unquantified. With no air, there is no forced convection at a bearing, no
+convection across a seal face, and no convective heat path out of a
+motor housing. Every rotating and sliding element in the plant sits on a
+conduction path to a radiator, and that conduction path passes through
+regolith-adjacent hardware. Thermal management stops being a heat-exchanger
+problem and becomes a routing problem, and the routing is constrained by
+the same dust that is constraining everything else.
+
+\section{Rejecting heat by radiation only}
+
+Radiation is the only mechanism available, so the sizing equation is the
+Stefan--Boltzmann law and there is no alternative to fall back on:
+
+\[
+  Q_{rad} = \varepsilon \sigma A \left( T_{rad}^{4} - T_{sink}^{4} \right)
+  \qquad \Longrightarrow \qquad
+  A = \frac{Q}{\varepsilon \sigma \left( T_{rad}^{4} - T_{sink}^{4} \right)} ,
+\]
+
+with \(\sigma = 5.6704\times10^{-8}\)\,W\,m$^{-2}$\,K$^{-4}$. Every
+term in that expression is awkward on the Moon. \(\varepsilon\) is a
+surface that will be coated in charged, adhering dust within the first
+working period. \(T_{sink}\) is not the 3\,K of deep space on the day
+side, because the radiator also sees the lunar surface; near the equator
+the surface sits at about the 30 degrees Celsius of the design inlet, and
+at the poles it starts near 40\,K. And the denominator's fourth power
+means that the difference between a good radiator and a poor one is a
+factor of four in temperature, not a factor of four in area.
+
+The published anchor for the scale is in the 1988 NASA conference volume,
+which gives the radiator area needed to condense the evolved volatiles as
+about 830\,m$^2$ per kilogram of helium-3 per lunar month (NASA 1989).
+At the Mark II's published yield of 33\,kg per year (Kulcinski and
+others, 1996), that is 2.7\,kg of product per lunar month and therefore
+about 2,300\,m$^2$ of radiator for a single miner. That is a deployable
+structure. It is of the same order as the miner's own square kilometre of
+excavation footprint, and it has to survive the same dust and the same
+thermal cycling, and it has to do it in the dark for fourteen days at a
+time.
+
+There is one published number in the thermal design that will not hang
+together, and a reader who builds a plant from it should know which one.
+The 2021 restatement of the Mark series specifies a 12.3\,MW collector
+with 85 per cent recuperation, a 10\,m collector and a 110\,m heliostat
+(Olson 2021). A 10\,m aperture has an area of about 79\,m$^2$, and
+12.3\,MW over 79\,m$^2$ is 157\,kW\,m$^{-2}$. No concentrator achieves
+that: even focusing the entire 110\,m heliostat onto the 10\,m
+aperture is an eleven-fold concentration, which against a solar constant of
+1.36\,kW\,m$^{-2}$ gives about 15\,kW\,m$^{-2}$. The two numbers cannot
+both describe the flux density of the same aperture, and the 12.3\,MW must
+be read as the duty of the collector assembly rather than of the 10\,m
+aperture alone. Taking them separately is an order-of-magnitude error, and
+it is the kind of error that survives precisely because both numbers are
+published.
+
+\section{Which assumptions transfer, and which fail quietly}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Earth plant assumptions that transfer silently, and those that
+fail silently. The right-hand column is not a list of difficulties; each
+entry replaces a service that no longer exists.}
+\label{tab:vacuum}
+\begin{tabular}{p{0.44\textwidth}p{0.44\textwidth}}
+\toprule
+\textbf{Transfers unchanged} & \textbf{Fails silently} \\
+\midrule
+Conservation of mass, momentum and energy. & Atmospheric dispersion of
+liberated fines. \\
+The ideal gas law, and therefore every leak and pressure calculation. &
+Buoyancy, and every pressure load and structural case that used it. \\
+Radiation heat transfer --- the physics is identical; only the boundary
+conditions change. & Convective heat rejection to ambient. \\
+Bulk-solids flow principles, with the parameters changed rather than the
+principles discarded. & Lubricant films, and every duty cycle that assumed
+one. \\
+Structural mechanics of the frame, modulo thermal cycling. & Dilution of
+leaks, and the resulting absence of a pressure deadline. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+None of this depends on the scale of the operation, which is set by the
+mass amplification of \figref{fig:massamp}: between 38,000 and 417,000
+tonnes of regolith for every kilogram of helium-3, handled in a working
+volume that has to be closed.
+
+One entry in the right-hand column deserves expanding, because it changes
+the handling design rather than merely the safety case. Gravity is 1.62\,
+m\,s$^{-2}$ on the Moon, not 9.81. A conveyor's drive torque from the
+weight of its fill therefore falls by a factor of six, while the torque
+needed to break a cohesive arch does not fall at all, because cohesive
+strength is a surface force and surface forces do not care about \(g\).
+Every powder-handling machine in the plant is therefore relatively six
+times harder to drive than the same machine on Earth, in a soil whose
+fill weight is six times lighter. That is the sense in which vacuum makes
+the material harder rather than easier, and it is a term the terrestrial
+design rule books do not contain.
+
+\begin{commonmyths}
+\item \textbf{"A leak in vacuum is the same as a leak on Earth."} On
+Earth it is diluted to irrelevance. In a sealed volume it is a linear
+pressure rise with a deadline set by the vessel, and the deadline for the
+reference design is about 4.3\,nanograms per second per cubic metre.
+\item \textbf{"Radiators are smaller in vacuum, because there is no
+atmosphere to dirty them."} Radiation is the only mechanism left, and the
+published figure is about 2,300\,m$^2$ per miner.
+\item \textbf{"The dust problem is solved by the electrodynamic shield."}
+It was demonstrated on the lunar surface in 2025 (NASA 2025). Demonstrated
+is not deployed, and it is a mitigation for one surface, not a material
+handling strategy for a plant moving a thousand tonnes an hour.
+\item \textbf{"The 12.3\,MW collector figure can be combined with the
+10\,m aperture."} Together they imply 157\,kW\,m$^{-2}$, which no
+concentrator reaches.
+\end{commonmyths}
+
+\begin{keytakeaways}
+\item An atmosphere supplies four services --- convection, dispersion,
+dilution and breathable air --- and a terrestrial design consumes all four
+without noticing any of them.
+\item In a sealed volume a leak raises the pressure linearly and without
+limit; the 15\,kPa process design point of the Mark series converts into
+a leak budget of about 4.3 nanograms per second per cubic metre over a
+fourteen-day lunar night.
+\item The plant is also a gas source: about 10,000\,kg of co-products per
+kilogram of helium-3 (Olson 2021), none of which can be vented, and a
+hydrogen--carbon monoxide--methane stream that cannot be diluted by the
+air it displaces.
+\item Lubricant films evaporate in vacuum and clean metal contact can
+weld, so the regolith third body is an abrasive rather than a lubricant ---
+and its wear products are the fine, helium-bearing, strongly charging
+fraction of the stream.
+\item There is no published abrasivity measurement and no seal or bearing
+failure study for lunar dust; the wear allowance must be designed without a
+wear rate.
+\item Radiation is the only heat-rejection mechanism, so radiator area
+scales as $1/(\varepsilon \sigma \Delta T^4)$; the 1988 design figure
+of 830\,m$^2$ per kilogram of helium-3 per lunar month (NASA 1989) is
+about 2,300\,m$^2$ per Mark II miner.
+\item Gravity is six times weaker while cohesive strength is unchanged, so
+powder-handling machines are relatively six times harder to drive in
+vacuum than the terrestrial rule books account for.
+\end{keytakeaways}

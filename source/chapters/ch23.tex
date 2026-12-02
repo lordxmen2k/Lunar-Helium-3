@@ -1,0 +1,410 @@
+% =====================================================================
+%  Chapter 23
+%  Body file inserts this with:
+\chapter{How to Build It}\label{ch:roadmap}
+%    \input{chapters/ch23}
+% =====================================================================
+
+This chapter is the one a builder would turn to first and a sceptic would
+turn to last, because it is where the book stops describing what is known
+and starts specifying what should be built, in what order, and with whose
+money.
+
+\section{Why a programme and not a plant}
+
+The temptation, when a subject has a clean engineering story and a clean
+economic story, is to draw the plant. This book has shown that the economic
+story does not close --- the market is about 1.5\,kg a year and the capital
+cost of a Mark-II-scale operation is several times the lifetime revenue of
+everything that could be bought with it --- and that the engineering story
+has an unreconciled factor of a thousand in it (Chapter~\ref{ch:capital}).
+Drawing the plant anyway would be drawing a plant for a customer that does
+not exist, built on a yield that has not been demonstrated.
+
+A programme\idx{engineering programme} is the honest alternative, and it is not a retreat. A programme
+is a sequence of decisions, each of which is cheap relative to the one
+after it, and each of which buys enough information to justify the next.
+The test of a programme is not whether it ends in a mine. It is whether each
+step, taken on its own, is worth taking.
+
+This chapter lays out five phases, from a bench\idx{bench experiment} experiment that costs less
+than a used car to a demonstration\idx{end-to-end demonstration} that costs a few hundred million dollars.
+Each phase\idx{the five phases} has an entry condition\idx{entry condition}, a deliverable and a kill criterion\idx{kill criterion}. The
+kill criterion matters most, because a programme that cannot be stopped is a
+programme that will eventually be stopped by the money.
+
+\begin{keytakeaways}
+\item The programme has five phases, and the first three need no flight
+and no landing. Together they close the two largest uncertainties in the
+subject for a small fraction of the cost of a single lander\idx{lander}.
+\item The entry condition for each phase is a measurement, not a
+milestone. A phase that ends in a delivered system has not passed its
+gate; a phase that ends in a number has.
+\item Every phase carries an explicit kill criterion, and in three of
+them the criterion can be written down today, from the numbers already in
+this book.
+\item The whole programme is cheaper than one Mark-II mine at today's
+delivery prices, which is itself the argument for doing it in this order
+rather than that one.
+\end{keytakeaways}
+
+\section{Phase 0: the bench}
+
+The cheapest phase, and the one with the highest ratio of uncertainty
+removed to money spent. It needs no spacecraft. It needs a vacuum chamber,
+a mass spectrometer, a few kilograms of Apollo simulant and, ideally, a few
+grams of returned lunar soil.
+
+Three experiments sit in this phase, and they are ranked by how much of the
+design they decide.
+
+\subsection{0.1: Does the gas come out without a furnace?}
+
+The glass-bubble work claims that the helium is held in vesicles in the
+glassy surface layer of ilmenite, and that mechanical milling\idx{milling} at ambient
+temperature liberates it (Li and others 2022). If that is right, the
+thermal plant, the 12.3\,MW collector and the radiator\idx{radiator} --- the three
+largest capital items after the landed mass itself --- all disappear from
+the design.
+
+This is the highest-leverage experiment in the subject and the cheapest
+one. The published Apollo-era work heated samples on a schedule and
+measured the gas that came off (Pepin and others 1970; Gibson and others
+1971; Camer and others 1987), which establishes the thermal release curve
+and says nothing about mechanical release at room temperature. A milled
+simulant tested under vacuum, with a mass spectrometer on the gas line,
+settles it either way.
+
+The negative result is more valuable than a positive one, and this is worth
+stating plainly: if milling at ambient temperature does not liberate the
+helium, then the furnace is real, and the radiator area of roughly 830\,m$^2$
+per kilogram of helium-3 per lunar month --- about 833\,m on a side ---
+comes back into the design (NASA 1989). Those two outcomes lead to
+different plants, and the difference in capital cost is larger than the
+cost of the experiment by orders of magnitude.
+
+\subsection{0.2: What does the soil do to a machine?}
+
+The wear\idx{wear model} model is the one item in this book with no primary measurement of
+any kind behind it. Lunar regolith is glass-bonded, angular and cohesive,
+and it is expected to be abrasive; but no seal, bearing or wear test on
+returned lunar soil is in the published record.
+
+The test is cheap and unglamorous: seals, bearings, drive-train components
+and cutting tools, run in vacuum against returned soil and against simulant,
+with mass loss and profile measured. What comes out is a wear rate, which
+converts into a replacement interval, which converts into the maintenance
+crew size and the number of spares that must be landed.
+
+\subsection{0.3: Does beneficiation work in vacuum?}
+
+The enrichment ratio appears in the cost budget of Chapter~\ref{ch:cost} and
+is established by no published source. The question is whether a sieve and a
+gas classifier can separate the fine, helium-bearing fraction from the bulk
+in a vacuum, where there is no air to carry fines away and no liquid to
+lubricate the machine, and where electrostatic charging makes fines adhere to
+every surface they touch.
+
+A few tonnes of simulant through a vacuum beneficiation train would answer
+it, and would also give the agglomeration and gas permeability of the fines
+--- which is to say, whether the bed can be fluidised at all.
+
+\begin{deeper}{What Phase 0 costs}
+This is a construction from public laboratory prices, not a published
+figure, and the book marks it as such. A vacuum chamber with a
+roughing-to-high-vacuum string and a quadrupole mass spectrometer suitable
+for evolved-gas analysis is a six-figure item. Simulant is cheap by the
+kilogram. Returned soil is a sample request --- the Apollo samples are
+curated at NASA Johnson Space Center and allocation is a review process, not
+a purchase.
+
+The honest range for Phase 0 is therefore \textbf{\$0.5 million to \$3
+million} over about two years, across all three experiments, with the
+capital cost dominated by the vacuum and mass-spectrometry equipment and
+the schedule dominated by sample curation. The upper end assumes the
+return of a small sample of soil from a recently landed mission.
+
+Against that, the 1990s NASA case study assumed a \$3,000 per kilogram
+landing price and costed a mine at Mark-II scale in the billions. Phase 0
+costs less than the design work that would precede the mine.
+\end{deeper}
+
+\section{Phase 1: the depth profile}
+
+Every published concentration figure is a surface measurement. The depth
+profile --- how helium-3 varies with depth --- is a model, not a
+measurement, and it is the driver of the twelve-fold spread in the
+inventory (Chapter~\ref{ch:inventory}; Shukla and others 2020).
+
+The Apollo 17 deep drill core showed that hydrogen abundance tracks
+maturity and exposure rather than depth within the surface (Gibson and
+others 1988), which is a reason to expect a shallow profile and a reason to
+measure it rather than assume it.
+
+A lander carrying a mass spectrometer and a drill, operating at one
+candidate site in a mare, would produce the profile directly. A CLPS-class
+task order runs \$70 million to \$120 million for 90 to 150\,kg (NASA
+2024), so this is the first phase that costs real money and the first one
+that requires a spacecraft.
+
+The alternative --- sample return of a few hundred grams from the same
+site, for better mass spectrometry on the ground --- buys the same physics
+at substantially higher cost, because it adds a return vehicle. No lunar
+sample of any kind has been returned for helium-3 analysis, so this would
+be the first.
+
+\subsection{The entry condition}
+
+Do not launch the profiler until Phase 0 has established that the surface
+assay can be trusted. The published surface concentrations span 2.4 to
+26\,ppb (USGS 2023), and if the spread is dominated by assay technique
+rather than by geology, then a depth profile measured with the same
+technique would inherit the spread and add a dimension to it without
+reducing it.
+
+The work that resolves this is Phase 0 work: split Apollo samples that have
+already been measured by different laboratories, and run them on the same
+mass spectrometer. It costs nothing beyond the Phase 0 budget.
+
+\section{Phase 2: the end-to-end demonstration}
+
+Everything before this is characterisation. This is the phase where a
+machine is landed, operated across more than one lunar day, and returns a
+measurable quantity of helium-3 to Earth.
+
+The composition is: one lander, one excavation and processing unit, a
+power system, a thermal control system, a storage and transfer stage, and a
+return vehicle. The published cost of the lander alone is \$70 million to
+\$120 million, and the equipment to be operated on the surface has to be
+designed, integrated and tested in a way no one has done for this
+application.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{The five phases of the programme, with the entry condition that
+must be satisfied before the phase begins and the deliverable that closes
+it. The costs are order-of-magnitude constructions from public contract
+prices, not published study figures.}
+\label{tab:programme}
+\begin{tabular}{p{0.10\textwidth}p{0.29\textwidth}p{0.27\textwidth}p{0.22\textwidth}}
+\toprule
+\textbf{Phase} & \textbf{Entry condition} & \textbf{Deliverable} &
+\textbf{Order of cost} \\
+\midrule
+0 & None; the questions are open & A release measurement, a wear rate and
+an enrichment ratio, each from returned soil or simulant in vacuum &
+\$0.5--3\,M \\
+1 & Phase 0 has established that the surface assay is trustworthy & A
+helium-3 profile against depth at one mare site, from a lander &
+\$70--120\,M \\
+2 & Phase 1 has established a depth profile and Phase 0 has settled the
+extraction route & Grams of helium-3 returned to Earth from a landed,
+operated extraction unit & \$150--400\,M \\
+3 & Phase 2 has produced helium-3 at a rate consistent with the design &
+A demonstration plant operating continuously through a lunar night and a
+lunar month & \$0.5--2\,B \\
+4 & Phase 3 has closed the yield gap by a factor of a thousand & A
+commercial operation supplying the existing contract book & \$1\,B+ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Why grams and not kilograms}
+
+A demonstration that returns grams is sufficient for its purpose and
+ruinous if it tries to do more. The point of Phase 2 is to close the
+system: the excavation, the heating or milling, the gas handling, the
+separation, the storage, the transfer and the return. Each of those can be
+wrong, and each is cheap to fix at gram scale and expensive at kilogram
+scale.
+
+It is also the point at which the yield question becomes an engineering
+question rather than a literature question. The 1990s design assumed 33\,kg
+a year from an 18\,tonne unit; the 2026 excavator design assumes 25 to 30
+grams a year (Kulcinski and others 1996; Interlune 2026). That is a factor
+of about a thousand. Phase 2 does not need to resolve the whole factor ---
+it needs to produce a number that is on the right side of it.
+
+\section{Phase 3: the plant, and the yield gap}
+
+This is where the money is, and where the book has to be blunt about the
+arithmetic.
+
+At Mark-II scale, eight units produce 262\,kg of helium-3 a year alongside
+about 1,700 tonnes of liquid hydrogen (Kulcinski and others 1996). The
+hardware is 144 tonnes. Landed at the measured 2023 commercial delivery
+price of \$1.2 million per kilogram, that is \$173 million of launch
+services alone, and the all-in figure with power, maintenance and return is
+\$0.5 to 2 billion.
+
+The lifetime revenue of that output, at the research price of \$18.7 million
+a kilogram, is about \$3.8 billion over ten years at a 10 percent discount
+rate --- and the capital is larger than the revenue at the high end of the
+cost estimate. The shipped model puts it more precisely: at the CLPS\idx{CLPS task order}
+delivery price a single Mark-II unit carries \$21.6 billion of capital
+against \$3.8 billion of lifetime revenue, and breaks even only if it lands
+about 3,160\,kg --- which it does not, because it is 18\,t.
+
+Two readings are possible and the book should not choose between them. One
+is that the plant is unaffordable at today's prices and will stay so until
+the delivery price falls by roughly two orders of magnitude. The other is
+that the design is obsolete: the Mark II unit was a 1996 concept, it has
+never been built, and a 2026 design with a different architecture might do
+the same job for less mass.
+
+\begin{deeper}{The delivery price is the whole argument}
+The break-even launch price for Earth-side processing, computed in
+Chapter~\ref{ch:cost} and in the shipped model, is about \$0.22 per
+kilogram of regolith at the Apollo 11 mean concentration --- and the best
+launch price ever achieved to low Earth orbit, by any means, for any
+payload, is on the order of \$1,400 per kilogram. The gap is three and a
+half orders of magnitude.
+
+That comparison is the cleanest statement of the problem in the book. The
+break-even is not \$28 per kilogram of helium-3 or \$60 or \$3,000; it
+is twenty-two cents per kilogram of \emph{regolith}, and it is on the
+wrong side of the best number in the launch business by a factor of
+several thousand.
+
+It is also a moving target in the right direction. Starship is intended to
+bring the cost of a payload to orbit down by orders of magnitude, and
+nothing about the helium-3 case requires the launch price to fall --- but
+nothing about it works either without the launch price falling, if the
+Earth-return route is taken at all.
+\end{deeper}
+
+\subsection{The kill criterion for Phase 3}
+
+It can be written down today. If a demonstration unit, operated through a
+full lunar month, does not produce a helium-3 yield at least a hundred
+times the 2026 excavator's 25 to 30 grams a year, then the modern
+architecture is not the Mark II architecture, the 1990s capital cost
+structure does not apply to it, and the cost budget of
+Chapter~\ref{ch:cost} has to be rebuilt from the measured yield rather
+than from the design study.
+
+That is not a reason not to fly the demonstration. It is a reason to fly it
+early and cheaply, which is what Phase 2 is for.
+
+\section{Phase 4: the commercial operation, and who pays}
+
+The last phase is the one with no natural customer. The existing order
+book is about 1.3\,kg a year --- roughly ten thousand litres a year to
+Bluefors, deliveries from 2028 to 2037 --- and the single largest customer
+in the entire ecosystem, the Department of Energy Isotope Program, wants
+three litres.
+
+Sustaining 1.3\,kg a year with 2026-class units at 25 to 30 grams each
+needs 45 to 50 units, about 850 tonnes of hardware, and roughly \$1 billion
+of delivered mass at today's prices --- to serve a customer whose annual
+purchase is about \$25 million.
+
+That is the structural problem in one sentence, and it is not solvable by
+engineering. The plausible funders are NASA, through its lunar technology
+programmes and commercial task orders; the Department of Energy, as a
+research customer and a research funder; the Department of Defense, for
+cryogenics; and private capital. Interlune has raised about \$18 million
+of equity against roughly \$500 million of customer purchase orders, which
+is the shape of the business as it currently stands: the orders are real and
+the capital is not yet sufficient to fill them.
+
+\subsection{The alternative customer}
+
+If Phase 0 settles the milling route, the co-products\idx{co-products} become the business
+rather than the excuse. Every kilogram of helium-3 from the Mark-series
+design carries about 18.2 tonnes of volatiles with it --- 6,100\,kg of
+hydrogen, 3,300\,kg of water, 3,100\,kg of helium-4, 1,900\,kg of carbon
+monoxide, 1,700\,kg of carbon dioxide, 1,600\,kg of methane and
+500\,kg of nitrogen (NASA 1990). Hydrogen and water are worth more per
+kilogram than the helium-3 in most of the plausible markets, and neither
+needs the helium-3.
+
+So the honest version of the commercial case is that helium-3 extraction is
+a lunar propellant and life-support business that carries a helium-3
+embargo on the side, and the helium-3 is the part with no customer. This is
+the argument the industry makes, and it is structurally sound --- but it is
+also an argument that has nothing to do with fusion fuel, and the fusion
+narrative is what brings the money.
+
+\section{What the programme looks like as a whole}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{The programme costed as a sequence. The Phase 0 line is the
+cheapest part of the entire subject and it is the part that decides the
+design of everything above it.}
+\label{tab:programmecost}
+\begin{tabularx}{\textwidth}{@{}L{0.27\textwidth}rL{0.13\textwidth}L{0.33\textwidth}@{}}
+\toprule
+\textbf{Item} & \textbf{Cost} & \textbf{Share} & \textbf{Decides} \\
+\midrule
+Phase 0 bench programme & \$0.5--3\,M & <1\% & The extraction route, the
+wear model, the enrichment ratio \\
+Phase 1 depth profiler & \$70--120\,M & 3--6\% & The vertical profile and
+the inventory spread \\
+Phase 2 end-to-end demonstration & \$150--400\,M & 8--18\% & The yield, at
+gram scale \\
+Phase 3 plant demonstration & \$0.5--2\,B & 25--50\% & The capital cost of
+the plant, at plant scale \\
+Phase 4 commercial operation & \$1\,B+ & rest & Whether there is a
+business at all \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Three things about that table are worth stating plainly.
+
+First, the order is not a preference; it is a consequence of the fact that
+the cheap experiments decide the expensive designs. The furnace question
+alone moves the capital cost by more than the entire Phase 0 budget.
+
+Second, Phase 3 dominates, and it dominates because of the delivery price
+rather than because of anything about helium-3. At the 1990 target of
+\$3,000 per kilogram the same 144 tonnes costs \$0.43 million, which is
+to say trivial. The difference between that and \$173 million is the
+entire economic content of the subject, and it is a launch cost, not a
+mining cost.
+
+Third, the programme does not require the market to exist. Phases 0 to 2
+are worth running whether or not a fusion plant is ever built, because they
+produce knowledge about a resource that is a plausible input to lunar
+propellant and life support, where the demand is real and immediate.
+Only Phase 4 requires the helium-3 to have a market.
+
+\section{The honest summary}
+
+A programme like this does not produce a mine. It produces a decision. And
+the decision it produces, on the evidence currently available, is that the
+helium-3 is real, the extraction is tractable, the capital cost at today's
+delivery prices is prohibitive, and the market is two orders of magnitude
+too small to support the plant that the resource would justify.
+
+That is not a failure of the resource or of the engineering. It is a
+description of a subject in which the popular account has been wrong by
+three to six orders of magnitude for thirty years, always in the direction
+that flatters the project, and in which the fastest way to a correct answer
+is not to build the thing but to measure the three things nobody has
+measured.
+
+\begin{commonmyths}
+\item \textbf{"A helium-3 programme needs fusion to be justified."} No.
+The first three phases are justified by lunar propellant and life support
+demand, which exists now, and by science, which the United States has
+bought samples for in every decade since 1969.
+\item \textbf{"You have to send the mining hardware to the Moon before
+you know anything useful.} No. The three Phase 0 experiments cost less than
+one commercial lander and decide the design of everything above them.
+\item \textbf{"The yield gap means the resource is not there.} No. The
+gap is between two designs, neither of which has been built, and both of
+which are consistent with the same measured concentrations. It is a gap in
+engineering, not in geology.
+\item \textbf{"A cheaper launch price would make the business work.} It
+would make the \emph{landed} business work, and it is necessary for it. It
+does not create a market for 134\,kg a year of helium-3 per gigawatt of
+fusion when the world buys 1.5\,kg a year for cryogenics.
+\item \textbf{"The programme is a delaying tactic.} It is a sequence of
+measurements, each of which is cheap, each of which decides something, and
+the first of which is cheaper than the design study that precedes the mine.
+\end{commonmyths}
