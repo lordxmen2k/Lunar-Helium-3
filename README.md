@@ -66,6 +66,16 @@ experiment that costs less than a used car to a demonstration that costs a
 few hundred million dollars — with an entry condition and a kill criterion
 for every phase. Three of the five need no flight at all.
 
+The hazards are taken seriously and in two separate parts: the regolith as
+a working material, the vacuum it lives in, the dust, the fourteen-day
+night, the cryogenic end at 1.5 K, and the failure modes that arrive first.
+The last of these closes with the question the 1990s literature never
+answered: not one of the plant's wear rates has ever been measured, and the
+first three failure modes would be found in the first months of operation.
+
+205 pages, 23 chapters in 6 parts, 8 original figures, 16 tables, a
+145-headword index, and the model that computes them.
+
 ## Contents
 
 ```

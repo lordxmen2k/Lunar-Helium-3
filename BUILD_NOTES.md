@@ -20,14 +20,16 @@ and the cover all read it from there, so a swap is one edit.
 
 | Property | Value |
 |---|---|
-| Pages | see `output/Helium-3-from-the-Moon.pdf` |
+| Pages | 205, including the front and back cover leaves |
+| Body word count | 48,838 |
 | Chapters | 23, in 6 parts |
 | Figures | 8, all computed from the shipped model |
-| Tables | 20 |
-| Index headwords | see `source/main.ind` |
-| PDF bookmarks | see the verification report |
+| Tables | 16 |
+| Index headwords | 145 |
+| PDF bookmarks | 158 |
 | Trim | 6 x 9 in |
 | Type 3 fonts | 0 |
+| Overfull boxes | 0 |
 
 ## The DOI appears in seven places
 
